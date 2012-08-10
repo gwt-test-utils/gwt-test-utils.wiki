@@ -3,12 +3,12 @@ Therefore, the purpose of this page is to help you setting up **gwt-test-utils**
 
 If you're not familiar with GWT yet... well, it would be hard to have a GWT app and some unit tests working in 5 minutes ! You should consider the [GWT official Getting Started](http://code.google.com/intl/fr-FR/webtoolkit/gettingstarted.html) before continuing with **gwt-test-utils**.
 
-= Creating the GWT "Hello World !" application =
+# Creating the GWT "Hello World !" application #
 
 Let's create an out-of-the-box GWT application with the [GWT plugin for eclipse](http://code.google.com/intl/fr-FR/eclipse/docs/getting_started.html) : 
  
  * Select **File > New > Web Application Project** from the Eclipse menu.
- * In the **New Web Application Project** wizard, enter a name for your project : //GwtTestSample// and a java package name  : //com.example.mywebapp//. 
+ * In the **New Web Application Project** wizard, enter a name for your project : _GwtTestSample_ and a java package name  : _com.example.mywebapp_. 
  * Be sure **Generate GWT sample code** is checked 
 
  * Click **Finish**.
@@ -27,8 +27,7 @@ Because it would be a non-sense to test the client user-agent or server internal
 	public String greetServer(String input) throws IllegalArgumentException {
 		// Verify that the input is valid.
 		if (!FieldVerifier.isValidName(input)) {
-			// If the input is not valid, throw an IllegalArgumentException back to
-			// the client.
+			// If the input is not valid, throw an IllegalArgumentException back to the client.
 			throw new IllegalArgumentException("Name must be at least 4 characters long");
 		}
 
@@ -38,32 +37,29 @@ Because it would be a non-sense to test the client user-agent or server internal
 		return "Hello, " + input + "!";
 	}
 
-Time to test
-============
+# Time to test #
 
 Ok, you now have a very simple "Hello World !" application. The most logical way to test it would be something like :
 
  * **Arrange :** Fill the textbox
  * **Act :** Click the 'Send' button
  * **Assert :** Check the dialogbox is shown and its html is like expected
-\\
-\\
 
 But testing it with ``GWTTestCase`` would not be so simple. You would have to :
 
  * Launch a jetty instance. Ok, this is done behind the scene by ``GWTTestCase``, but it's very, very slow...
  * Design your unit test to be compatible with the asynchronous server call, e.g., tell ``GWTTestCase`` to wait x milliseconds for server response..
- * Manually cleanup the DOM after each @Test method by overriding the [[gwtTearDown() | http://google-web-toolkit.googlecode.com/svn/javadoc/1.6/com/google/gwt/junit/client/GWTTestCase.html#gwtTearDown()]] method.
+ * Manually cleanup the DOM after each @Test method by overriding the [gwtTearDown()](http://google-web-toolkit.googlecode.com/svn/javadoc/1.6/com/google/gwt/junit/client/GWTTestCase.html#gwtTearDown()) method.
 
  
-=== Let's do this with gwt-test-utils ===
+# Let's do this with gwt-test-utils #
 
 1) Add all librairies required by gwt-test-utils : 
 
- * //gwt-test-utils-X.jar//
- * //javassist-3.12.1.GA+.jar//
- * //junit-4.5+.jar//
- * //slf4j-api-1.6+.jar//
+ * _gwt-test-utils-X.jar_
+ * _javassist-3.12.1.GA+.jar_
+ * _junit-4.5+.jar_
+ * _slf4j-api-1.6+.jar_
 
 2) Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
 
@@ -147,14 +143,13 @@ But you could make them private if you want and use java reflection to access th
 
  * The test class **must** extend ``GwtTest``, which is the **gwt-test-utils** alternative to GWT ``GWTTestCase``.
 
- * You must provide the full qualified name of the current tested module by implementing the ``getModuleName()`` method. **Be carefull to use a module you've declared in your ``META-INF/gwt-test-utils.properties``** with the 'module-file' key/value pair. Otherwise, an exception would be thrown.
+ * You must provide the full qualified name of the current tested module by implementing the ``getModuleName()`` method. **Be carefull** to use a module you've declared in your ``META-INF/gwt-test-utils.properties`` with the 'module-file' key/value pair. Otherwise, an exception would be thrown.
 
  * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The "pre assertions" show you that the DOM is automatically reinitialize between two tests :-)
 
  * Finally, your test method which check the result of a click with a 5 characters long string is pretty straightfoward. Use the ``Browser`` class to simulate any DOM event of your choice.
 
-More tests, pleaaase !
-======================
+# More tests, pleaaase ! #
 
 Now that you have our first green test, you may want write some others, because having a lot of green tests is cool ! So, let's check an error is displayed when filling a less than 4 character String in the textbox :
 
@@ -173,8 +168,7 @@ Now that you have our first green test, you may want write some others, because 
 
 Very simple, isn't it ?
 
-Simulating complex DOM events ? Easy win !
-==========================================
+# Simulating complex DOM events ? Easy win ! #
 
 You may have noticed that the generated sample code handle a "press enter" action, which also send the text to the server. You may want to automatically test it :
 
@@ -202,8 +196,7 @@ You may have noticed that the generated sample code handle a "press enter" actio
 **NOTE :** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)
 
 
-Conclusion
-==========
+# Conclusion #
 
 Well, this was just an introduction about what **gwt-test-utils** is able to do. If you are interesed in the many other features the framework provides, you should considere reading the complete [User Guide](http://code.google.com/p/gwt-test-utils/wiki/UserGuide) :-)
 
