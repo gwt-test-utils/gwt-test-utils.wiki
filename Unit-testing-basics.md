@@ -1,0 +1,83 @@
+== A simple GWT test ==
+
+Let's create a simple GWT composite widget, which contains a button and a label :
+
+{{{
+public class SimpleComposite extends Composite {
+
+   private Button button = new Button();
+   private Label label = new Label();
+
+   public SimpleComposite() {
+
+      button.setHTML("display something");
+
+      // The wrapper panel
+      VerticalPanel vPanel = new VerticalPanel();
+      vPanel.setWidth("100%");
+      vPanel.setHorizontalAlignment(VerticalPanel.ALIGN_CENTER);
+      vPanel.add(button);
+      vPanel.add(label);
+
+      // All composites must call initWidget() in their constructors.
+      initWidget(vPanel);
+
+      VerticalPanel dialogVPanel = new VerticalPanel();
+      dialogVPanel.setWidth("100%");
+      dialogVPanel.setHorizontalAlignment(VerticalPanel.ALIGN_CENTER);
+
+      // Add click handlers to the button
+      button.addClickHandler(new ClickHandler() {
+
+         public void onClick(ClickEvent arg0) {
+            label.setText("The button was clicked !");
+         }
+			
+      });
+   }
+}
+}}}
+
+When the button is clicked, the label displays "_The button was clicked !_". This is very simple and works great when the {{{SimpleComposite}}} is added to GWT {{{RootPanel}}}.
+
+Now, we want to write a unit test to ensure that clicking the button will always display "_The button was clicked !_" in the label :
+
+{{{
+public class SimpleCompositeTest extends GwtTest {
+
+   // the tested composite
+   private SimpleComposite composite;
+
+   @Override
+   public String getModuleName() {
+      // return the full qualifed name of your GWT module
+      return "com.example.mywebapp.GwtTestSample";
+   }
+
+   @Before
+   public void init() throws Exception {
+      // instanciate the composite
+      composite = new SimpleComposite();
+   }
+	
+   @Test
+   public void checkClick() {
+      // With this helper method, we can get private Widget in the composite
+      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
+      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
+		
+      // ensure label is empty
+      Assert.assertEquals(null, label.getText());
+		
+      // simule the click event with AbstractGwtTest method
+      Browser.click(button);
+		
+      // assert the label has been filled
+      Assert.assertEquals("The button was clicked !", label.getText());
+   }
+}
+}}}
+
+Note that the test class *must* extends {{{GwtTest}}}, which provides the mecanism to allow the instanciation of GWT component in the JVM.
+
+The {{{Browser}}} class provides some helpful methods to simulate user events, such as click, double-click, blur, etc.

@@ -1,0 +1,143 @@
+= Using mock objects =
+
+Sometimes, you may be writing unit tests for a class that has dependencies to other classes, and that interact with them via method calls. In this case, you might want to use mock objets instead of real objects for these classes : they allow you to test that the right method calls were made, instead of testing the actual behavior of the objects.
+
+gwt-test-utils allows you to write unit tests that use mock objects, using either the [http://easymock.org/ EasyMock] or the [http://mockito.org/ Mockito] mocking framework.
+
+Mocking support in gwt-test-utils consists in three main features :
+
+  * *Obtaining mock objets when using deferred binding* : when declaring mock objects in your test class, you're telling gwt-test-utils that {{{GWT.create(Class clazz)}}} calls made in your application code should return the mock object of the corresponding type, declared in test class.
+  * *RPC calls/callbacks stubbing* : shortcut methods that ease the mocking of RPC calls and the handling of callbacks in tests
+  * *Helper methods* : a few methods to ease some mocking operations, particularly when using EasyMock
+
+= Using EasyMock =
+
+First, you have to add the easymock maven dependency :
+
+{{{
+<dependency>
+   <groupId>org.easymock</groupId>
+   <artifactId>easymock</artifactId>
+   <version>3.0</version>
+   <scope>test</scope>
+</dependency>
+}}}
+
+In order to use the EasyMock mocking framework, your tests need to extend  {{{GwtTestWithEasyMock}}}.
+
+Then, declare your mock objets using *gwt-test-utils's own @Mock annotation*.
+
+{{{
+public class MyUnitTestWithMocks extends GwtTestWithEasyMock {
+
+   @Mock
+   private Foo fooMock;
+
+   private MyComposite composite;
+
+   @Override
+   public String getModuleName() {
+      // return the full qualifed name of your GWT module
+      return "com.example.mywebapp.GwtTestSample";
+   }
+
+   @Before
+   public void init() throws Exception {
+      composite = new Composite();
+   }
+
+   @Test
+   public void checkCallingFoo() {
+      //Setup
+      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
+      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
+
+      fooMock.sayHello(EasyMock.eq("OCTO"));
+      EasyMock.expectLastCall().andReturn("mocked call");
+      replay();
+
+      // Precondition
+      Assert.assertEquals(null, label.getText());
+
+      // test call to mock object
+      Browser.click(button);
+
+      // Assert
+      verify();
+      Assert.assertEquals("mocked call", label.getText());
+   }
+
+}
+}}}
+
+*{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using EasyMock.
+
+*{{{replay()}}}* will call {{{EasyMock.replay(..)}}} on each declared {{{@Mock}}} in the test class.
+
+*{{{verify()}}}* will call {{{EasyMock.verify(..)}}} on each declared {{{@Mock}}} in the test class.
+
+Of course, you can also use the EasyMock API rather than methods provided by GwtTestWithEasyMock.
+
+*Warning* :  mock objects not declared using the @Mock annotation (e.g. objects instantiated by calling directly the {{{EasyMock.createMock()}}} method) should be added to the test context using the  {{{GwtTestWithMocks#addMockedObject()}}} method.
+
+= Using Mockito =
+
+First, you have to add the mockito maven dependency :
+
+{{{
+<dependency>
+   <groupId>org.mockito</groupId>
+   <artifactId>mockito-core</artifactId>
+   <version>1.8.5</version>
+   <scope>test</scope>
+</dependency>
+}}}
+
+In order to use the Mockito mocking framework, your tests need to extend  {{{GwtTestWithMockito}}}.
+And then, things are really straightforward : declare your mock objects using the *standard Mockito @Mock annotation*, and you're good to go !
+
+{{{
+public class MyUnitTestWithMocks extends GwtTestWithMockito {
+
+   @Mock
+   private Foo fooMock;
+
+   private MyComposite composite;
+
+   @Override
+   public String getModuleName() {
+      // return the full qualifed name of your GWT module
+      return "com.example.mywebapp.GwtTestSample";
+   }
+
+   @Before
+   public void init() throws Exception {
+      composite = new Composite();
+   }
+
+   @Test
+   public void checkCallingFoo() {
+      //Setup
+      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
+      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
+
+      when(fooMock).sayHello("OCTO").thenReturn("mocked call");
+
+      // Precondition
+      Assert.assertEquals(null, label.getText());
+
+      // test call to mock object
+      Browser.click(button);
+
+      // Assert
+      verify(fooMock).sayHello("OCTO");
+      Assert.assertEquals("mocked call", label.getText());
+   }
+
+}
+}}}
+
+
+*Warning* :  mock objects not declared using the {{{@Mock}}} annotation (e.g. objects instantiated by calling directly the {{{Mockito.mock()}}} method) should be added to the test context using the  {{{GwtTestWithMocks#addMockedObject()}}} method.
+
+_You can also use the gwt-test-utils {{{@Mock}}} annotation to declare your Mockito objects, it works the same :-)_
