@@ -1,24 +1,51 @@
-= Getting gwt-test-utils =
+## Getting gwt-test-utils
 
-_gwt-test-utils_ is an open source framework composed of several modules you can combine :
+#### With Maven
 
- * *gwt-test-utils-X.jar* : the core module of gwt-test-utils. It enables to execute GWT client classes in a standalone JVM.
+Simply add the following dependency :
 
- * *gwt-test-utils-csv-X.jar* : use this module if you want [http://code.google.com/p/gwt-test-utils/wiki/HowToWriteCsvScenario to write complex test scenario easily]
+```
+  <dependency>
+    <groupId>com.googlecode.gwt-test-utils</groupId>
+    <artifactId>gwt-test-utils</artifactId>
+    <version>X</version>
+  </dependency>
+```
 
- * *gwt-test-utils-gxt2-X.jar* : use this module if you want to test UI designed with the popular third-party components librairy [http://www.sencha.com/products/gxt/ GXT 2.x]
+Some other modules are available, listed here by theirs artifactId :
 
- _Note : GXT 3.0 support is not ready yet, but will come soon ! _
+ * **gwt-test-utils-csv** : use this module if you want [to write complex test scenario easily](http://code.google.com/p/gwt-test-utils/wiki/HowToWriteCsvScenario).
+ * **gwt-test-utils-gxt2** : use this module if you want to test UI designed with the popular [GXT 2.x](http://www.sencha.com/products/gxt/) librairy.
 
-Note that those modules all directly depend on *gwt-test-utils-X.jar* and can be combined in your project {{{pom.xml}}}. However, *you should always use the same version* when combining them in a single project.
+ _Note : GXT 3.0 support is not ready yet, but will come soon !_
 
-== Without Maven == 
+Note that those artifact all directly depend on **gwt-test-utils-X** core. You could add them all if your project needs it. However, **you should always use the same version** when combining them in a single project.
 
-You can download _gwt-test-utils_ X version jars through the [http://code.google.com/p/gwt-test-utils/downloads/list Download section].
+##### Snapshots configuration
+
+_gwt-test-utils_ snapshot versions are hosted on Sonatype OSS Maven repository. 
+If you need to use of them, you'll have to add the following repository : 
+
+```
+  <repository>
+    <id>sonatype-snapshots</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+    <releases>
+      <enabled>false</enabled>
+    </releases>
+  </repository>
+```
+
+#### Without Maven 
+
+All artifacts are available in the [Download section](http://code.google.com/p/gwt-test-utils/downloads/list).
 
 The framework requiers some third-party librairies you should add to your project test classpath :
 
-==== gwt-test-utils : ====
+##### gwt-test-utils :
 
  * gwt-user-2.0.1+.jar
  * gwt-servlet-2.0.1+.jar
@@ -35,112 +62,59 @@ If you are interested in using a java mocking framework, _gwt-test-utils_ has be
  * easymock-3.0.jar
  * mockito-core-1.8.5.jar
 
-If you are interested in testing a GWT + Spring application with _gwt-test-utils_, you'll need to add *spring-test-2.5+* and all its related dependencies in your test classpath.
+If you are interested in testing a GWT + Spring application with _gwt-test-utils_, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
 Or, if it's the Guice feature you're interested in, you'll need
 
  * guice-3.0.jar
  * guice-servlet-3.0.jar
 
-==== gwt-test-utils-csv : ====
+##### gwt-test-utils-csv :
 
 Same dependencies as _gwt-test-utils_ module  plus :
 
  * antlr-runtime-3.1.1.jar
 
 
-==== gwt-test-utils-gxt2 : ====
+##### gwt-test-utils-gxt2 :
 
 Same dependencies as _gwt-test-utils_ module plus :
 
  * gxt-2.2.x.jar
 
-== With Maven ==
-
-=== Pom releases configuration ===
-
-First, you have to setup the required dependency in the _pom.xml_ :
-
-{{{
-<dependencies>
-   ...
-   <dependency>
-      <groupId>com.googlecode.gwt-test-utils</groupId>
-      <artifactId>gwt-test-utils</artifactId>
-      <version>X</version>
-      <scope>test</scope>
-   </dependency>
-   ...
-</dependencies>   
-}}}
 
 
-Other modules are listed by theirs artifactId :
+## Configure gwt-test-utils
 
- * {{{gwt-test-utils-csv}}}
- * {{{gwt-test-utils-gxt2}}}
+### General project configuration
 
-== POM snapshots configuration ==
+_gwt_test_utils_ **requiers** a `META-INF/gwt-test-utils.properties` configuration file in your project test classpath.
 
-Sometimes, it could be helpfull to get the lastest snapshot. It's done with the following configuration :
+You'll have to declare in this file all modules you want to test : 
 
+```
+com.example.mywebapp.YourModule1 = gwt-module
+com.example.mywebapp.YourModule2 = gwt-module
+```
 
-{{{
-<dependencies>
-   ...
-   <dependency>
-      <groupId>com.googlecode.gwt-test-utils</groupId>
-      <artifactId>gwt-test-utils</artifactId>
-      <version>X+1-SNAPSHOT</version>
-      <scope>test</scope>
-   </dependency>
-   ...
-</dependencies> 
+Each module declared here will be parsed by gwt-test-utils to build the set of classes which will be compiled in JavaScript and operated some magic modifications on them.
 
-...
+Note that you won't have to declare modules which are inherited by the module you've declared in _gwt-test-utils.properties_ file. 
+So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declare `YourModule1` in your configuration file.
 
-<repositories>
-   ...
-   <repository>
-      <id>sonatype-snapshots</id>
-      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-      <snapshots>
-         <enabled>true</enabled>
-      </snapshots>
-      <releases>
-         <enabled>false</enabled>
-      </releases>
-   </repository>
-   ...
-</repositories>
-}}}
+### Test classes configuration
 
+With _gwt-test-utils_, your test classes should look like this :
 
-= Configure gwt-test-utils =
-
-=== General project configuration ===
-
-_gwt_test_utils_ *requiers* a {{{META-INF/gwt-test-utils.properties}}} configuration file in your project test classpath.
-
-Add at least one 'module-file' property in it, just like this : 
-
-{{{
-com/example/mywebapp/YourModule1.gwt.xml = module-file
-com/example/mywebapp/YourModule2.gwt.xml = module-file
-}}}
-
-Each module file declared here will be parsed by gwt-test-utils to know which classes are supposed to by compiled in JavaScript? and operated some magic modifications on them.
-
-Note that you won't have to declare .gwt.xml files from modules which are inherited by the module you've declared in gwt-test-utils.properties file. 
-So, if {{{YourModule2}}} was inheriting {{{YourModule1}}}, it would be useless to declare {{{YourModule1}}} in your {{{gwt-test-utils.properties}}} file.
-
-=== Test classes configuration ===
-
-All your GWT test classes *must* inherits {{{GwtTest}}} or one of its subclasses instead of the standard {{{GWTTestCase}}}.
-
-Like {{{GWTTestCase}}}, you'll have to override a {{{GwtTest.getModuleName()}}} method to provide the full qualified name of the current tested module by implementing the getModuleName() method. 
-
-*Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties* with the '{{{module-file}}}' key/value pair. Otherwise, an exception would be thrown.
+```
+@GwtModule("com.example.mywebapp.YourModule1")
+public abstract class GwtTestTest extends GwtTest {
+  ...
+}
+```
+ * Test classes **must** inherits `GwtTest` or one of its subclasses instead of the standard `GWTTestCase`.
+                       
+ * Test classes **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
 
 
 = Running your tests = 
