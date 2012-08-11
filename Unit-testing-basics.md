@@ -57,18 +57,17 @@ public class SimpleCompositeTest extends GwtTest {
   
   @Test
   public void checkClick() {
-      // With this helper method, we can get private Widget in the composite
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
+    // With this helper method, we can get private Widget in the composite
+    Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
+    Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
+    // ensure label is empty
+    Assert.assertEquals(null, label.getText());
 		
-      // ensure label is empty
-      Assert.assertEquals(null, label.getText());
-		
-      // simule the click event with AbstractGwtTest method
-      Browser.click(button);
-		
-      // assert the label has been filled
-      Assert.assertEquals("The button was clicked !", label.getText());
+    // simule the click event with AbstractGwtTest method
+    Browser.click(button);
+    // assert the label has been filled
+    assertThat(label).textEquals("The button was clicked !");
+    assertThat(widget("my-widget-id").ofType(Label.class))
    }
 }
 ```
