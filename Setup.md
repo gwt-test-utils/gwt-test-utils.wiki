@@ -64,11 +64,6 @@ If you are interested in using a java mocking framework, _gwt-test-utils_ has be
 
 If you are interested in testing a GWT + Spring application with _gwt-test-utils_, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
-Or, if it's the Guice feature you're interested in, you'll need
-
- * guice-3.0.jar
- * guice-servlet-3.0.jar
-
 ##### gwt-test-utils-csv :
 
 Same dependencies as _gwt-test-utils_ module  plus :
@@ -117,35 +112,31 @@ public abstract class GwtTestTest extends GwtTest {
  * Test classes **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
 
 
-= Running your tests = 
+## Running your tests
 
 _gwt_test_utils_ tests are standard JUnit tests :-)
 
-But, since it can be memory expensive (to test GWT in a simple JVM has a cost ;-)), you may have to increase the memory available.
+But, since simulating complex DOM structures can be memory expensive, you may have to increase the memory available.
 
-== Under Eclipse == 
+### Under Eclipse
 
 Just open a new JUnit Run configuration, and specify in the "JVM Arguments" text area the amount of memory you'll need for your tests. For example :
 
-{{{
+```
 -Xmx512M -XX:MaxPermSize=128M
-}}}
+```
 
 
-== With Maven ==
+### With Maven
 
-In your project {{{pom.xml}}}, configure the [http://maven.apache.org/plugins/maven-surefire-plugin/ maven-surefire-plugin] to increase the amount of memory available :
+In your pom.xml, configure the [maven-surefire-plugin](http://maven.apache.org/plugins/maven-surefire-plugin/)  to increase the amount of memory available :
 
-{{{
-<plugins>
-   ...
-   <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-surefire-plugin</artifactId>
-      <configuration>
-         <argLine>-Xmx512M -XX:MaxPermSize=128M</argLine>
-      </configuration>
-   </plugin>
-   ...
-</plugins>
-}}}
+```
+  <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <configuration>
+      <argLine>-Xmx512M -XX:MaxPermSize=128M</argLine>
+    </configuration>
+  </plugin>
+```
