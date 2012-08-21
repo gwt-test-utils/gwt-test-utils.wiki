@@ -1,5 +1,3 @@
-## Getting gwt-test-utils
-
 #### With Maven
 
 Simply add the following dependency :
