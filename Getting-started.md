@@ -3,12 +3,12 @@ Therefore, the purpose of this page is to help you setting up **gwt-test-utils**
 
 If you're not familiar with GWT yet... well, it would be hard to have a GWT app and some unit tests working in 5 minutes ! You should consider the [GWT official Getting Started](http://code.google.com/intl/fr-FR/webtoolkit/gettingstarted.html) before continuing with **gwt-test-utils**.
 
-# Creating the GWT "Hello World !" application #
+## Creating the GWT "Hello World !" application
 
 Let's create an out-of-the-box GWT application with the [GWT plugin for eclipse](http://code.google.com/intl/fr-FR/eclipse/docs/getting_started.html) : 
  
  * Select **File > New > Web Application Project** from the Eclipse menu.
- * In the **New Web Application Project** wizard, enter a name for your project : _GwtTestSample_ and a java package name  : _com.example.mywebapp_. 
+ * In the **New Web Application Project** wizard, enter a name for your project : _GwtTestSample_ and a java package name  : _com.sample.mywebapp_. 
  * Be sure **Generate GWT sample code** is checked 
 
  * Click **Finish**.
@@ -19,25 +19,10 @@ Launch the generated 'GwtTestSample' application. It is very basic :
  * one textbox
  * one 'Send' button
 
-Fill the textbox with 'World', and click the button. The client calls the server which validate the text has at least 4 characters and fill a DialogBox with server-side generated HTML //'Hello, World!'//. This is a typical GWT use case.
-
-Because it would be a non-sense to test the client user-agent or server internal information in automatic tests, modify the server side HTML construction (``GreetingServiceImpl.greetServer(...)`` function``) :
+Fill the textbox with 'World', and click the button. The client calls the server which validate the text has at least 4 characters and fill a DialogBox with server-side generated HTML _'Hello, World!'_. This is a typical GWT use case.
 
 
-	public String greetServer(String input) throws IllegalArgumentException {
-		// Verify that the input is valid.
-		if (!FieldVerifier.isValidName(input)) {
-			// If the input is not valid, throw an IllegalArgumentException back to the client.
-			throw new IllegalArgumentException("Name must be at least 4 characters long");
-		}
-
-		// Escape data from the client to avoid cross-site script vulnerabilities.
-		input = escapeHtml(input);
-
-		return "Hello, " + input + "!";
-	}
-
-# Time to test #
+## Time to test
 
 Ok, you now have a very simple "Hello World !" application. The most logical way to test it would be something like :
 
@@ -52,7 +37,7 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
  * Manually cleanup the DOM after each @Test method by overriding the [gwtTearDown()](http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/junit/client/GWTTestCase.html) method.
 
  
-# Let's do this with gwt-test-utils #
+## Let's do this with gwt-test-utils
 
 1) Add all librairies required by gwt-test-utils : 
 
@@ -60,96 +45,139 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
  * _javassist-3.12.1.GA+.jar_
  * _junit-4.5+.jar_
  * _slf4j-api-1.6+.jar_
+ * _fest-assert-core-2.0M7+_
+ * _fest-util-1.2.2+_
 
 2) Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
 
 ``
-com/example/mywebapp/GwtTestSample.gwt.xml = module-file
+com.sample.mywebapp.GwtTestSample = gwt-module
 ``
 
-Each module file declared here will be parsed by gwt-test-utils to know which classes are supposed to by compiled in JavaScript and operated some magic modifications on them.
+You have to declare all your modules this way to let _gwt-test-utils_ know which classes it will have to operate bytecode transformations on.
 
-Note that you won't have to declare ``.gwt.xml`` files from modules which are inherited by the module you've declared in ``gwt-test-utils.properties`` file. 
-In your sample application, it would be **useless** to declare this : ``com/google/gwt/user/theme/standard/Standard.gwt.xml = module-file`` since you have the corresponding inherit declaration in your GwtTestSample.gwt.xml.
+Note that you won't have to declare inherited modules. 
+In your sample application, it would be **useless** to declare ``com.google.gwt.user.User = gwt-module`` since you have the corresponding inherits declaration in your GwtTestSample.gwt.xml.
 
-3) In GwtTestSample.java, declare all widgets which will be instanciated as class variable, so you can access them in your test :
+3) At the end of ``GwtTestSample.onModuleLoad`` method, add an HTML id to each widget you'll need an easy access on :
 
-
-	public class GwtTestSample implements EntryPoint {
+```
+public class GwtTestSample implements EntryPoint {
   
-		Button sendButton;
-		TextBox nameField;
-		Label errorLabel;
-		DialogBox dialogBox;
-		Button closeButton;
-		Label textToServerLabel;
-		HTML serverResponseLabel;
-		...
-		
-		public void onModuleLoad() {
-			sendButton = new Button("Send");
-			nameField = new TextBox();
-			errorLabel = new Label();
-			dialogBox = new DialogBox();
-			closeButton = new Button("Close");
-			textToServerLabel = new Label();
-			serverResponseLabel = new HTML();
-			...
-		}
-	}
+  public void onModuleLoad() {
+    
+    ...
+  
+    sendButton.getElement().setId("sendButton");
+    nameField.getElement().setId("nameField");
+    errorLabel.getElement().setId("errorLabel");
+    dialogBox.getElement().setId("dialogBox");
+    textToServerLabel.getElement().setId("textToServerLabel");
+    serverResponseLabel.getElement().setId("serverResponseLabel"); 
+  }
+}
+```
 
 This is absolutely not mandatory, you could retrieve each widget directly from the RootPanel instance where it is registered. For Example : ``TextBox nameField = (TextBox) RootPanel.get("nameFieldContainer").getWidget(0);``. But it would not be very flexible : your test would need to know your exact DOM structure. Changing it would break your test.
 
-Also note those widgets are declared as "package-protected" class properties to be accessible directly in the test you are gonna write (in the same package).
-But you could make them private if you want and use java reflection to access them without any GWT constraint ;-)
-
-4) Now, you can create the test class, like this :
+In real projects, you also could set debug ids instead not to pollute your production's code with real ids.
 
 
-	public class GwtTestSamleTest extends GwtTest {
-		
-		private GwtTestSample app;
-		
-		@Override
-		public String getModuleName() {
-			return "com.example.mywebapp.GwtTestSample";
-		}
-		
-		@Before
-		public void setupGwtTestSample() {
-			app = new GwtTestSample();
-			app.onModuleLoad();
-			
-			// Some pre-assertions
-			Assert.assertFalse(app.dialogBox.isShowing());
-			Assert.assertEquals("", app.errorLabel.getText());
-		}
-		
-		@Test
-		public void checkClickOnSendMoreThan4chars() {
-			// Arrange
-			Browser.fillText(app.nameField, "World");
-			
-			// Act
-			Browser.click(app.sendButton);
-			
-			// Assert
-			Assert.assertTrue(app.dialogBox.isShowing());
-			Assert.assertEquals("", app.errorLabel.getText());
-			Assert.assertEquals("Hello, World!", app.serverResponseLabel.getHTML());
-			Assert.assertEquals("Remote Procedure Call", app.dialogBox.getText());
-		}
-	}
+4) Now, you can start writing your first test class, in the `com.sample.mywebapp.client`package :
+
+
+```
+import static com.googlecode.gwt.test.assertions.GwtAssertions.assertThat;
+import static com.googlecode.gwt.test.finder.GwtFinder.object;
+
+@GwtModule("com.sample.mywebapp.GwtTestSample")
+public class GwtTestSampleTest extends GwtTest {
+
+  private GwtTestSample app;
+  
+  @Before
+  public void before() {
+    app = new GwtTestSample();
+    app.onModuleLoad();
+
+    // Some pre-assertions
+    assertThat(dialogBox()).isNotShowing();
+    assertThat(errorLabel()).isVisible().textEquals("");
+  }
+  
+  private DialogBox dialogBox() {
+    return object("dialogBox").ofType(DialogBox.class);
+  }
+  
+  private Label errorLabel() {
+    return object("errorLabel").ofType(Label.class);
+  }
+
+}
+```
 
  * The test class **must** extend ``GwtTest``, which is the **gwt-test-utils** alternative to GWT ``GWTTestCase``.
 
- * You must provide the full qualified name of the current tested module by implementing the ``getModuleName()`` method. **Be carefull** to use a module you've declared in your ``META-INF/gwt-test-utils.properties`` with the 'module-file' key/value pair. Otherwise, an exception would be thrown.
+ * You also must annotate your test class with ```GwtModule``` to tell **gwt-test-utils** which module is under test. **Be carefull** to use a module you've declared in your ``META-INF/gwt-test-utils.properties`` with the 'gwt-module' key/value pair. Otherwise, an exception would be thrown.
 
- * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The "pre assertions" show you that the DOM is automatically reinitialize between two tests :-)
+ * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The simple "pre assertions" illustrate three important things :
+  *  the DOM is automatically reinitialize between two tests :-)
+  *  You can use the ```GwtFinder.object(...)``` API to retrieve Widget instances very easily, based on their DOM id for example.
+  * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the awesome [fest-assert](https://github.com/alexruiz/fest-assert-2.x) library).
+   
+   _**Note :** for a confortable use of those APIs under Eclipse, you may add both `GwtFinder` and `GwtAssertions` as favorite static types, so you'll have completion on theirs static methods. Can be done through **Preferences > Java > Editor > Content Assist > Favorites > "New Type"**_
+              
+Now it's time to write the test we were talking about :
 
- * Finally, your test method which check the result of a click with a 5 characters long string is pretty straightfoward. Use the ``Browser`` class to simulate any DOM event of your choice.
+```
+  @Test
+  public void checkClickOnSendMoreThan4chars() {
+  
+    // Arrange : Fill the textbox
+    Browser.fillText(nameField(), "World");
 
-# More tests, pleaaase ! #
+    // Act : Click the 'Send' button
+    Browser.click(sendButton());
+
+    // Assert : Check the dialogbox is shown and its html is like expected
+    assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+    assertThat(serverResponseLabel()).htmlEquals("Hello, World!");
+    assertThat(errorLabel()).isVisible().textEquals("");
+  }
+  
+  private TextBox nameField() {
+    return object("nameField").ofType(TextBox.class);
+  }
+  
+  private Button sendButton() {
+    return object("sendButton").ofType(Button.class);
+  }
+  
+  private HTML serverResponseLabel() {
+    return object("serverResponseLabel").ofType(HTML.class);
+  }
+```
+
+ * This test shows how to use the `Browser` API to simulate any DOM event of your choice. 
+  
+ _Like for `GwtFinder` and `GwtAssertions`, you could add the `Browser` class to your favorite static types. The choice is yours ;-)_
+
+Run this test. **FAIL !** But don't worry, the thrown `GwtTestRpcException` was expected. Have a look at the full error message : 
+
+
+**_"Illegal call to com.example.mywebapp.server.GreetingServiceImpl.getServletConfig() : 
+You have to set a valid ServletMockProvider instance through GwtTestSamleTest.setServletMockProvider(..) method."_**
+
+And have a look at the {{{GreetingServiceImpl.greetServer(..)}}} implementation, especially those two lines : 
+
+```
+   String serverInfo = getServletContext().getServerInfo();
+   String userAgent = getThreadLocalRequest().getHeader("User-Agent");
+```
+
+`GreetingServiceImpl`, which is a `javax.servlet.http.HttpServlet` implementation, relies on `ServletConfig.getServletContext()` and `HttpServletRequest` to retrieve _serverInfo_ and _userAgent_ data. Since **gwt-test-utils** doesn't emulate the entire servlet stack, you'll have to mock it at some point.
+
+## More tests, pleaaase !
 
 Now that you have our first green test, you may want write some others, because having a lot of green tests is cool ! So, let's check an error is displayed when filling a less than 4 character String in the textbox :
 
