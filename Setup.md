@@ -52,10 +52,12 @@ The framework requiers some third-party librairies you should add to your projec
  * *gwt-dev-2.0.1+.jar*
  * javassist-3.12+.jar
  * junit-4.5+.jar
+ * fest-assert-core-2.0M7+.jar
+ * fest-util-1.2.2+.jar
  * paranamer-2.0+.jar
  * javaparser-1.0.8+.jar
  * slf4j-api-1.6+.jar (with the adapter of your choice)
- * jackson-core-asl-1.9.1+.jar if you use  {{{com.google.gwt.json}}} API
+ * jackson-core-asl-1.9.1+.jar if you use  `com.google.gwt.json` API
 
 If you are interested in using a java mocking framework, _gwt-test-utils_ has been tested with :
 
