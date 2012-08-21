@@ -34,32 +34,35 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
 
  * Launch a jetty instance. Ok, this is done behind the scene by ``GWTTestCase``, but it's very, very slow...
  * Design your unit test to be compatible with the asynchronous server call, e.g., tell ``GWTTestCase`` to wait x milliseconds for server response..
- * Manually cleanup the DOM after each @Test method by overriding the [gwtTearDown()](http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/junit/client/GWTTestCase.html) method.
+ * Manually cleanup the DOM after each `@Test` method by overriding the [gwtTearDown()](http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/junit/client/GWTTestCase.html) method.
 
  
 ## Let's do this with gwt-test-utils
 
-1) Add all librairies required by gwt-test-utils : 
+### Configuration in the project
 
- * _gwt-test-utils-X.jar_
+1. Add all librairies required by **gwt-test-utils** : 
+  * _gwt-test-utils-X.jar_
  * _javassist-3.12.1.GA+.jar_
  * _junit-4.5+.jar_
  * _slf4j-api-1.6+.jar_
  * _fest-assert-core-2.0M7+_
  * _fest-util-1.2.2+_
 
-2) Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
+2. Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
 
-``
-com.sample.mywebapp.GwtTestSample = gwt-module
-``
+```
+    com.sample.mywebapp.GwtTestSample = gwt-module
+```
 
-You have to declare all your modules this way to let _gwt-test-utils_ know which classes it will have to operate bytecode transformations on.
+You have to declare all your modules this way to let **gwt-test-utils** know which classes it will have to operate bytecode transformations on.
 
 Note that you won't have to declare inherited modules. 
 In your sample application, it would be **useless** to declare ``com.google.gwt.user.User = gwt-module`` since you have the corresponding inherits declaration in your GwtTestSample.gwt.xml.
 
-3) At the end of ``GwtTestSample.onModuleLoad`` method, add an HTML id to each widget you'll need an easy access on :
+### Usefull modifications
+
+At the end of ``GwtTestSample.onModuleLoad`` method, add an HTML id to each widget you'll need an easy access on :
 
 ```
 public class GwtTestSample implements EntryPoint {
@@ -82,8 +85,8 @@ This is absolutely not mandatory, you could retrieve each widget directly from t
 
 In real projects, you also could set debug ids instead not to pollute your production's code with real ids.
 
-
-4) Now, you can start writing your first test class, in the `com.sample.mywebapp.client`package :
+### Write the first test class
+Now, you can start writing your first test class, in the `com.sample.mywebapp.client`package :
 
 
 ```
@@ -127,7 +130,7 @@ public class GwtTestSampleTest extends GwtTest {
    
    _**Note :** for a confortable use of those APIs under Eclipse, you may add both `GwtFinder` and `GwtAssertions` as favorite static types, so you'll have completion on theirs static methods. Can be done through **Preferences > Java > Editor > Content Assist > Favorites > "New Type"**_
               
-Now it's time to write the test we were talking about :
+Now it's time to write the unit test we were talking about :
 
 ```
   @Test
@@ -158,17 +161,21 @@ Now it's time to write the test we were talking about :
   }
 ```
 
- * This test shows how to use the `Browser` API to simulate any DOM event of your choice. 
+ * This first unit test shows how to use the `Browser` API to simulate any DOM event of your choice. 
   
  _Like for `GwtFinder` and `GwtAssertions`, you could add the `Browser` class to your favorite static types. The choice is yours ;-)_
 
-Run this test. **FAIL !** But don't worry, the thrown `GwtTestRpcException` was expected. Have a look at the full error message : 
+### Run this test...
+
+**DAMN IT'S RED :-(** 
+
+Don't worry, the thrown `GwtTestRpcException` was expected ;-) Have a look at the full error message : 
 
 
 **_"Illegal call to com.example.mywebapp.server.GreetingServiceImpl.getServletConfig() : 
 You have to set a valid ServletMockProvider instance through GwtTestSamleTest.setServletMockProvider(..) method."_**
 
-And have a look at the {{{GreetingServiceImpl.greetServer(..)}}} implementation, especially those two lines : 
+And have a look at the `GreetingServiceImpl.greetServer(..)` implementation, especially those two lines : 
 
 ```
    String serverInfo = getServletContext().getServerInfo();
@@ -176,6 +183,8 @@ And have a look at the {{{GreetingServiceImpl.greetServer(..)}}} implementation,
 ```
 
 `GreetingServiceImpl`, which is a `javax.servlet.http.HttpServlet` implementation, relies on `ServletConfig.getServletContext()` and `HttpServletRequest` to retrieve _serverInfo_ and _userAgent_ data. Since **gwt-test-utils** doesn't emulate the entire servlet stack, you'll have to mock it at some point.
+
+### Mocking javax.servlet API
 
 ## More tests, pleaaase !
 
