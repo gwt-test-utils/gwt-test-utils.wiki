@@ -2,12 +2,13 @@
 
 ### User Guide
 - [[Setup gwt-test-utils | Setup]]
-- [[Unit testing basics | Unit-testing-basics]]
-- [[Using events | Using-events]]
-- [[Assertions API | Assertions-API]]
-- [[Mocking | Mocking]]
-- [[Mocking RPC services | Mocking-RPC-services]]
-- [[Writing csv scenarios | Writing-csv-scenarios]]
+- [[Unit testing basics]]
+- [[Using events]]
+- [[Assertions API]]
+- [[Mocking]]
+- [[Mocking RPC services]]
+- [[Mocking Servlets]]
+- [[Writing csv scenarios]]
 - [[Writing custom Patchers | Writing-custom-Patchers]]
 
 ### 3rd party integrations
