@@ -128,7 +128,7 @@ public class GwtTestSampleTest extends GwtTest {
   *  You can use the ```GwtFinder.object(...)``` API to retrieve Widget instances very easily, based on their DOM id for example.
   * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the awesome [fest-assert](https://github.com/alexruiz/fest-assert-2.x) library).
    
-   _**Note :** for a confortable use of those APIs under Eclipse, you may add both `GwtFinder` and `GwtAssertions` as favorite static types, so you'll have completion on theirs static methods. Can be done through **Preferences > Java > Editor > Content Assist > Favorites > "New Type"**_
+   _**Note:** for a confortable use of those APIs under Eclipse, you may add both `GwtFinder` and `GwtAssertions` as favorite static types, so you'll have completion on theirs static methods. Can be done through **Preferences > Java > Editor > Content Assist > Favorites > "New Type"**_
               
 Now it's time to write the unit test we were talking about :
 
@@ -185,12 +185,17 @@ String userAgent = getThreadLocalRequest().getHeader("User-Agent");
 
 ### Mocking javax.servlet API
 
-TODO
+In some (rare) cases like above, your RemoteServices implementation will need access to the servlet API. When testing such code in a `GwtTest`, mocking those access is mandatory and very easy to do.
+
+**gwt-test-utils** provides a [ServletMockProvider](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/rpc/ServletMockProvider.java) interface which will be used every time a `RemoteServiceServlet` implementation calls 
+<a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalRequest()">getThreadLocalRequest()</a>, <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalResponse()">getThreadLocalResponse()</a> or <a href="http://docs.oracle.com/cd/E17802_01/products/products/servlet/2.3/javadoc/javax/servlet/GenericServlet.html#getServletConfig()">getServletConfig()</a>. Custom implementations of this interface are setted using the protected `setServletMockProvider`method available in your `GwtTest` subclasses.
+
+Here is you to setup a simple ServletMockProvider in your `GwtTestSampleTest` class :
 
 ```java
 @Before
 public void before() {
-
+  // use the provided adapter to implement only the methods you need for your test
   setServletMockProvider(new ServletMockProviderAdapter() {
   
     @Override
@@ -216,6 +221,15 @@ public void before() {
   
 }
 ```
+
+With this configuration, you can safely expect that:
+
+```java
+getServletContext().getServerInfo(); // always returns "mocked-server-info"
+getThreadLocalRequest().getHeader("User-Agent"); // always returns "mocked-user-agent"
+```
+
+_**Note: gwt-test-utils** comes with a set of mock implementations for most servlet API objects you may want to use to build your mocks: [MockHttpServletRequest](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpServletRequest.java), [MockHttpServletResponse](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpServletResponse.java), [MockHttpSession](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpSession.java), [MockServletConfig](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockServletConfig.java), [MockServletContext](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockServletContext.java), [MockRequestDispatcher](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockRequestDispatcher.java)._
 
 Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
 
@@ -277,7 +291,7 @@ public void pressEnterMoreThan4chars() {
 
  * ``Browser.dispatchEvent`` is a generic method to simulate events you've built yourself.
 
-**NOTE :** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)
+**Note:** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)
 
 
 ## Conclusion
