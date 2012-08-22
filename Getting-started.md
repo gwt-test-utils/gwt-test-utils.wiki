@@ -64,7 +64,7 @@ In your sample application, it would be **useless** to declare ``com.google.gwt.
 
 At the end of ``GwtTestSample.onModuleLoad`` method, add an HTML id to each widget you'll need an easy access on :
 
-```
+```java
 public class GwtTestSample implements EntryPoint {
   
   public void onModuleLoad() {
@@ -89,7 +89,7 @@ In real projects, you also could set debug ids instead not to pollute your produ
 Now, you can start writing your first test class, in the `com.sample.mywebapp.client`package :
 
 
-```
+```java
 import static com.googlecode.gwt.test.assertions.GwtAssertions.assertThat;
 import static com.googlecode.gwt.test.finder.GwtFinder.object;
 
@@ -132,32 +132,32 @@ public class GwtTestSampleTest extends GwtTest {
               
 Now it's time to write the unit test we were talking about :
 
-```
-  @Test
-  public void clickOnSendMoreThan4chars() {
+```java
+@Test
+public void clickOnSendMoreThan4chars() {
   
-    // Arrange : Fill the textbox
-    Browser.fillText(nameField(), "World");
+  // Arrange : Fill the textbox
+  Browser.fillText(nameField(), "World");
 
-    // Act : Click the 'Send' button
-    Browser.click(sendButton());
+  // Act : Click the 'Send' button
+  Browser.click(sendButton());
 
-    // Assert : Check the dialogbox is shown...
-    assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-    assertThat(errorLabel()).isVisible().textEquals("");
-  }
+  // Assert : Check the dialogbox is shown...
+  assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+  assertThat(errorLabel()).isVisible().textEquals("");
+}
+
+private TextBox nameField() {
+  return object("nameField").ofType(TextBox.class);
+}
   
-  private TextBox nameField() {
-    return object("nameField").ofType(TextBox.class);
-  }
+private Button sendButton() {
+  return object("sendButton").ofType(Button.class);
+}
   
-  private Button sendButton() {
-    return object("sendButton").ofType(Button.class);
-  }
-  
-  private HTML serverResponseLabel() {
-    return object("serverResponseLabel").ofType(HTML.class);
-  }
+private HTML serverResponseLabel() {
+  return object("serverResponseLabel").ofType(HTML.class);
+}
 ```
 
  * This first unit test shows how to use the `Browser` API to simulate any DOM event of your choice. 
@@ -176,9 +176,9 @@ You have to set a valid ServletMockProvider instance through GwtTestSamleTest.se
 
 And have a look at the `GreetingServiceImpl.greetServer(..)` implementation, especially those two lines : 
 
-```
-   String serverInfo = getServletContext().getServerInfo();
-   String userAgent = getThreadLocalRequest().getHeader("User-Agent");
+```java
+String serverInfo = getServletContext().getServerInfo();
+String userAgent = getThreadLocalRequest().getHeader("User-Agent");
 ```
 
 `GreetingServiceImpl`, which is a `javax.servlet.http.HttpServlet` implementation, relies on `ServletConfig.getServletContext()` and `HttpServletRequest` to retrieve _serverInfo_ and _userAgent_ data. Since **gwt-test-utils** doesn't emulate the entire servlet stack, you'll have to mock it at some point.
@@ -189,11 +189,11 @@ TODO
 
 Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
 
-```
-  // Assert : Check the dialogbox is shown and its html is like expected
-  assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-  assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
-  assertThat(errorLabel()).isVisible().textEquals("");
+```java
+// Assert : Check the dialogbox is shown and its html is like expected
+assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+assertThat(errorLabel()).isVisible().textEquals("");
 ```
 
 ### Re-run the test...
@@ -204,19 +204,19 @@ It should been green now :-)
 
 Now that you have our first green test, you may want write some others, because having a lot of green tests is cool ! So, let's check an error is displayed when filling a less than 4 character String in the textbox :
 
-```
-  @Test
-  public void clickOnSendLessThan4chars() {
-    // Arrange
-    Browser.fillText(nameField(), "123");
+```java
+@Test
+public void clickOnSendLessThan4chars() {
+  // Arrange
+  Browser.fillText(nameField(), "123");
+
+  // Act
+  Browser.click(sendButton());
   
-    // Act
-    Browser.click(sendButton());
-    
-    // Assert
-    assertThat(dialogBox()).isNotShowing();
-    assertThat(errorLabel()).isVisible().textEquals("Please enter at least four characters");
-  }
+  // Assert
+  assertThat(dialogBox()).isNotShowing();
+  assertThat(errorLabel()).isVisible().textEquals("Please enter at least four characters");
+}
 ```
 
 Very simple, isn't it ?
@@ -226,22 +226,21 @@ Very simple, isn't it ?
 You may have noticed that the generated sample code handle a "press enter" action, which also send the text to the server. You may want to automatically test it :
 
 
-```
-  @Test
-  public void pressEnterMoreThan4chars() {
-    // Arrange
-    Browser.fillText(nameField(), "Enter");
-    Event keyUpEvent = EventBuilder.create(Event.ONKEYUP).setKeyCode(KeyCodes.KEY_ENTER).build();
-    
-    // Act
-    Browser.dispatchEvent(nameField(), keyUpEvent);
-    
-    // Assert
-    assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-    assertThat(serverResponseLabel()).htmlEquals(
-               "Hello, Enter!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
-    assertThat(errorLabel()).isVisible().textEquals("");
-  }
+```java
+@Test
+public void pressEnterMoreThan4chars() {
+  // Arrange
+  Browser.fillText(nameField(), "Enter");
+  Event keyUpEvent = EventBuilder.create(Event.ONKEYUP).setKeyCode(KeyCodes.KEY_ENTER).build();
+  
+  // Act
+  Browser.dispatchEvent(nameField(), keyUpEvent);
+  
+  // Assert
+  assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+  assertThat(serverResponseLabel()).htmlEquals("Hello, Enter!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+  assertThat(errorLabel()).isVisible().textEquals("");
+}
 ```
 
  * In the arrange phase, a GWT ``Event`` is created through the **gwt-test-utils** ``EventBuilder``. It has been designed to build very complex events easily.
