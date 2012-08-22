@@ -2,7 +2,7 @@
 
 Simply add the following dependency :
 
-```
+```xml
   <dependency>
     <groupId>com.googlecode.gwt-test-utils</groupId>
     <artifactId>gwt-test-utils</artifactId>
@@ -24,7 +24,7 @@ Note that those artifact all directly depend on **gwt-test-utils-X** core. You c
 **gwt-test-utils** snapshot versions are hosted on Sonatype OSS Maven repository. 
 If you need to use one of them, you'll have to add the following repository : 
 
-```
+```xml
   <repository>
     <id>sonatype-snapshots</id>
     <url>http://oss.sonatype.org/content/repositories/snapshots</url>
@@ -97,7 +97,7 @@ So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declar
 
 With **gwt-test-utils**, your test classes should look like this :
 
-```
+```java
 @GwtModule("com.example.mywebapp.YourModule1")
 public abstract class GwtTestTest extends GwtTest {
   ...
@@ -127,7 +127,7 @@ Just open a new JUnit Run configuration, and specify in the "JVM Arguments" text
 
 In your pom.xml, configure the [maven-surefire-plugin](http://maven.apache.org/plugins/maven-surefire-plugin/)  to increase the amount of memory available :
 
-```
+```xml
   <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-surefire-plugin</artifactId>
