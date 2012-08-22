@@ -187,7 +187,7 @@ And have a look at the `GreetingServiceImpl.greetServer(..)` implementation, esp
 
 TODO
 
-Now that you have mocked _serverInfo_ and _userAgent_ data, you now exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
+Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
 
 ```
   // Assert : Check the dialogbox is shown and its html is like expected
