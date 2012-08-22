@@ -46,8 +46,8 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
  * _javassist-3.12.1.GA+.jar_
  * _junit-4.5+.jar_
  * _slf4j-api-1.6+.jar_
- * _fest-assert-core-2.0M7+_
- * _fest-util-1.2.2+_
+ * _fest-assert-core-2.0M7+.jar_
+ * _fest-util-1.2.2+.jar_
 
 2. Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
 
