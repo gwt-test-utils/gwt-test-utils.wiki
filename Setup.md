@@ -12,7 +12,7 @@ Simply add the following dependency :
 
 Some other modules are available, listed here by theirs artifactId :
 
- * **gwt-test-utils-csv** : use this module if you want [to write complex test scenario easily](http://code.google.com/p/gwt-test-utils/wiki/HowToWriteCsvScenario).
+ * **gwt-test-utils-csv** : use this module if you want [to write complex test scenario easily](https://github.com/gwt-test-utils/gwt-test-utils/wiki/Writing-csv-scenarios).
  * **gwt-test-utils-gxt2** : use this module if you want to test UI designed with the popular [GXT 2.x](http://www.sencha.com/products/gxt/) librairy.
 
  _Note : GXT 3.0 support is not ready yet, but will come soon !_
