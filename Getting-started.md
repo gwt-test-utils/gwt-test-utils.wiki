@@ -123,7 +123,7 @@ public class GwtTestSampleTest extends GwtTest {
 
  * You also must annotate your test class with ```GwtModule``` to tell **gwt-test-utils** which module is under test. **Be carefull** to use a module you've declared in your ``META-INF/gwt-test-utils.properties`` with the 'gwt-module' key/value pair. Otherwise, an exception would be thrown.
 
- * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The simple "pre assertions" illustrate three important things :
+ * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The simple "pre assertions" demonstrate three important things:
   *  the DOM is automatically reinitialize between two tests :-)
   *  You can use the ```GwtFinder.object(...)``` API to retrieve Widget instances very easily, based on their DOM id for example.
   * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the awesome [fest-assert](https://github.com/alexruiz/fest-assert-2.x) library).
@@ -134,7 +134,7 @@ Now it's time to write the unit test we were talking about :
 
 ```
   @Test
-  public void checkClickOnSendMoreThan4chars() {
+  public void clickOnSendMoreThan4chars() {
   
     // Arrange : Fill the textbox
     Browser.fillText(nameField(), "World");
@@ -142,9 +142,8 @@ Now it's time to write the unit test we were talking about :
     // Act : Click the 'Send' button
     Browser.click(sendButton());
 
-    // Assert : Check the dialogbox is shown and its html is like expected
+    // Assert : Check the dialogbox is shown...
     assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-    assertThat(serverResponseLabel()).htmlEquals("Hello, World!");
     assertThat(errorLabel()).isVisible().textEquals("");
   }
   
@@ -186,45 +185,64 @@ And have a look at the `GreetingServiceImpl.greetServer(..)` implementation, esp
 
 ### Mocking javax.servlet API
 
+TODO
+
+Now that you have mocked _serverInfo_ and _userAgent_ data, you now exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
+
+```
+  // Assert : Check the dialogbox is shown and its html is like expected
+  assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+  assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+  assertThat(errorLabel()).isVisible().textEquals("");
+```
+
+### Re-run the test...
+
+It should been green now :-)
+
 ## More tests, pleaaase !
 
 Now that you have our first green test, you may want write some others, because having a lot of green tests is cool ! So, let's check an error is displayed when filling a less than 4 character String in the textbox :
 
-	@Test
-	public void checkClickOnSendLessThan4chars() {
-		// Arrange
-		Browser.fillText(app.nameField, "123");
-		
-		// Act
-		Browser.click(app.sendButton);
-		
-		// Assert
-		Assert.assertFalse(app.dialogBox.isShowing());
-		Assert.assertEquals("Please enter at least four characters", app.errorLabel.getText());
-	}
+```
+  @Test
+  public void clickOnSendLessThan4chars() {
+    // Arrange
+    Browser.fillText(nameField(), "123");
+  
+    // Act
+    Browser.click(sendButton());
+    
+    // Assert
+    assertThat(dialogBox()).isNotShowing();
+    assertThat(errorLabel()).isVisible().textEquals("Please enter at least four characters");
+  }
+```
 
 Very simple, isn't it ?
 
-# Simulating complex DOM events ? Easy win ! #
+## Simulating complex DOM events ? Easy win !
 
 You may have noticed that the generated sample code handle a "press enter" action, which also send the text to the server. You may want to automatically test it :
 
 
-	@Test
-	public void checkPressEnterMoreThan4chars() {
-		// Arrange
-		Browser.fillText(app.nameField, "Enter");
-		Event keyUpEvent = EventBuilder.create(Event.ONKEYUP).setKeyCode(KeyCodes.KEY_ENTER).build();
-		
-		// Act
-		Browser.dispatchEvent(app.nameField, keyUpEvent);
-		
-		// Assert
-		Assert.assertTrue(app.dialogBox.isShowing());
-		Assert.assertEquals("", app.errorLabel.getText());
-		Assert.assertEquals("Hello, Enter!", app.serverResponseLabel.getHTML());
-		Assert.assertEquals("Remote Procedure Call", app.dialogBox.getText());
-	}
+```
+  @Test
+  public void pressEnterMoreThan4chars() {
+    // Arrange
+    Browser.fillText(nameField(), "Enter");
+    Event keyUpEvent = EventBuilder.create(Event.ONKEYUP).setKeyCode(KeyCodes.KEY_ENTER).build();
+    
+    // Act
+    Browser.dispatchEvent(nameField(), keyUpEvent);
+    
+    // Assert
+    assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
+    assertThat(serverResponseLabel()).htmlEquals(
+               "Hello, Enter!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+    assertThat(errorLabel()).isVisible().textEquals("");
+  }
+```
 
  * In the arrange phase, a GWT ``Event`` is created through the **gwt-test-utils** ``EventBuilder``. It has been designed to build very complex events easily.
 
@@ -233,8 +251,8 @@ You may have noticed that the generated sample code handle a "press enter" actio
 **NOTE :** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)
 
 
-# Conclusion #
+## Conclusion
 
-Well, this was just an introduction about what **gwt-test-utils** is able to do. If you are interesed in the many other features the framework provides, you should considere reading the complete [User Guide](http://code.google.com/p/gwt-test-utils/wiki/UserGuide) :-)
+Well, this was just an introduction about what **gwt-test-utils** is able to do. If you are interesed in the many other features the framework provides, you should considere reading the complete [documentation](https://github.com/gwt-test-utils/gwt-test-utils/wiki) (which isn't to long ;-))
 
-Of course, the GwtTestSample eclipse project can be downloaded under the [Download section](http://code.google.com/p/gwt-test-utils/downloads/list).
+Of course, the _GwtTestSample_ eclipse project can be downloaded under the [Download section](https://github.com/gwt-test-utils/gwt-test-utils/downloads).
