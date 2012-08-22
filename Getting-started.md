@@ -187,6 +187,36 @@ String userAgent = getThreadLocalRequest().getHeader("User-Agent");
 
 TODO
 
+```java
+@Before
+public void before() {
+
+  setServletMockProvider(new ServletMockProviderAdapter() {
+  
+    @Override
+    public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
+      // mock the serverInfo in ServerConfig
+      MockServletContext context = new MockServletContext();
+      context.setServerInfo("mocked-server-info");
+      
+      return new MockServletConfig(context);
+    }
+    
+    @Override
+    public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
+      // mock the user-agent header in HttpServletRequest
+      MockHttpServletRequest mock = new MockHttpServletRequest();
+      mock.addHeader("User-Agent", "mocked-user-agent");
+      
+      return mock;
+    }
+  });
+  
+  ...
+  
+}
+```
+
 Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
 
 ```java
