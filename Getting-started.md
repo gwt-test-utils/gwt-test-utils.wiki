@@ -291,7 +291,7 @@ public void pressEnterMoreThan4chars() {
 
  * ``Browser.dispatchEvent`` is a generic method to simulate events you've built yourself.
 
-**Note:** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)
+_**Note:** Actually, the ``Browser`` class provides a lot of helper methods, such as ``Browser.keyUp(Widget, KeyCode)`` which would be more appropriate for this test. But we just wanted to introduce the ``EventBuilder`` here :-)_
 
 
 ## Conclusion
