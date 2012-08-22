@@ -21,8 +21,8 @@ Note that those artifact all directly depend on **gwt-test-utils-X** core. You c
 
 ##### Snapshots configuration
 
-_gwt-test-utils_ snapshot versions are hosted on Sonatype OSS Maven repository. 
-If you need to use of them, you'll have to add the following repository : 
+**gwt-test-utils** snapshot versions are hosted on Sonatype OSS Maven repository. 
+If you need to use one of them, you'll have to add the following repository : 
 
 ```
   <repository>
@@ -57,23 +57,19 @@ The framework requiers some third-party librairies you should add to your projec
  * slf4j-api-1.6+.jar (with the adapter of your choice)
  * jackson-core-asl-1.9.1+.jar if you use  `com.google.gwt.json` API
 
-If you are interested in using a java mocking framework, _gwt-test-utils_ has been tested with :
+If you are interested in using a java mocking framework, **gwt-test-utils** has been tested with :
 
  * easymock-3.0.jar
  * mockito-core-1.8.5.jar
 
-If you are interested in testing a GWT + Spring application with _gwt-test-utils_, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
+If you are interested in testing a GWT + Spring application with **gwt-test-utils**, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
-##### gwt-test-utils-csv :
-
-Same dependencies as _gwt-test-utils_ module  plus :
+##### Additional dependencies for gwt-test-utils-csv :
 
  * antlr-runtime-3.1.1.jar
 
 
-##### gwt-test-utils-gxt2 :
-
-Same dependencies as _gwt-test-utils_ module plus :
+##### Additional dependencies for gwt-test-utils-gxt2 :
 
  * gxt-2.2.x.jar
 
@@ -83,7 +79,7 @@ Same dependencies as _gwt-test-utils_ module plus :
 
 ### General project configuration
 
-_gwt_test_utils_ **requiers** a `META-INF/gwt-test-utils.properties` configuration file in your project test classpath.
+**gwt-test-utils** requiers a `META-INF/gwt-test-utils.properties` configuration file in your project test classpath.
 
 You'll have to declare in this file all modules you want to test : 
 
@@ -92,14 +88,14 @@ com.example.mywebapp.YourModule1 = gwt-module
 com.example.mywebapp.YourModule2 = gwt-module
 ```
 
-Each module declared here will be parsed by gwt-test-utils to build the set of classes which will be compiled in JavaScript and operated some magic modifications on them.
+Each declared module will be parsed by **gwt-test-utils** to build the set of classes which will be compiled in JavaScript and operated some magic modifications on them.
 
 Note that you won't have to declare modules which are inherited by the module you've declared in _gwt-test-utils.properties_ file. 
 So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declare `YourModule1` in your configuration file.
 
 ### Test classes configuration
 
-With _gwt-test-utils_, your test classes should look like this :
+With **gwt-test-utils**, your test classes should look like this :
 
 ```
 @GwtModule("com.example.mywebapp.YourModule1")
@@ -114,7 +110,7 @@ public abstract class GwtTestTest extends GwtTest {
 
 ## Running your tests
 
-_gwt_test_utils_ tests are standard JUnit tests :-)
+**gwt-test-utils** tests are standard JUnit tests :-)
 
 But, since simulating complex DOM structures can be memory expensive, you may have to increase the memory available.
 
