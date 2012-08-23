@@ -34,7 +34,7 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
 
  * Launch a jetty instance. Ok, this is done behind the scene by ``GWTTestCase``, but it's very, very slow...
  * Design your unit test to be compatible with the asynchronous server call, e.g., tell ``GWTTestCase`` to wait x milliseconds for server response..
- * Manually cleanup the DOM after each `@Test` method by overriding the [gwtTearDown()](http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/junit/client/GWTTestCase.html) method.
+ * Manually cleanup the DOM after each `@Test` method by overriding the <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/junit/client/GWTTestCase.html#gwtTearDown()">gwtTearDown()</a> method.
 
  
 ## Let's do this with gwt-test-utils
