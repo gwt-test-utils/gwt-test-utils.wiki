@@ -5,6 +5,7 @@
 - [[Unit testing basics]]
 - [[Using events]]
 - [[Assertions API]]
+- [[Accessing widgets]]
 - [[Mocking]]
 - [[Mocking RPC services]]
 - [[Mocking Servlets]]
