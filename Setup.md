@@ -73,41 +73,6 @@ If you are interested in testing a GWT + Spring application with **gwt-test-util
 
  * gxt-2.2.x.jar
 
-
-
-## Configure gwt-test-utils
-
-### General project configuration
-
-**gwt-test-utils** requiers a `META-INF/gwt-test-utils.properties` configuration file in your project test classpath.
-
-You'll have to declare in this file all modules you want to test : 
-
-```
-com.example.mywebapp.YourModule1 = gwt-module
-com.example.mywebapp.YourModule2 = gwt-module
-```
-
-Each declared module will be parsed by **gwt-test-utils** to build the set of classes which will be compiled in JavaScript and operated some magic modifications on them.
-
-Note that you won't have to declare modules which are inherited by the module you've declared in _gwt-test-utils.properties_ file. 
-So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declare `YourModule1` in your configuration file.
-
-### Test classes configuration
-
-With **gwt-test-utils**, your test classes should look like this :
-
-```java
-@GwtModule("com.example.mywebapp.YourModule1")
-public abstract class GwtTestTest extends GwtTest {
-  ...
-}
-```
- * Test classes **must** inherits `GwtTest` or one of its subclasses instead of the standard `GWTTestCase`.
-                       
- * Test classes **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
-
-
 ## Running your tests
 
 **gwt-test-utils** tests are standard JUnit tests :-)
@@ -116,7 +81,7 @@ But, since simulating complex DOM structures can be memory expensive, you may ha
 
 ### Under Eclipse
 
-Just open a new JUnit Run configuration, and specify in the "JVM Arguments" text area the amount of memory you'll need for your tests. For example :
+Just open a new JUnit Run configuration, and specify in the **_JVM Arguments_** text area the amount of memory you'll need for your tests. For example :
 
 ```
 -Xmx512M -XX:MaxPermSize=128M
