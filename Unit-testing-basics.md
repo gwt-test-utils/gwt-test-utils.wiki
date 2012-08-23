@@ -1,77 +1,68 @@
-## A simple GWT test
+Let's create a minimalist GWT view, which contains a button and a label.
 
-Let's create a simple GWT composite widget, which contains a button and a label :
+**UiBinder file:**
 
+```xml
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
+  <g:HTMLPanel>
+    <g:Button ui:field="button">Display something</g:Button>
+    <g:Label ui:field="label" />
+  </g:HTMLPanel>
+</ui:UiBinder> 
 ```
-public class SimpleComposite extends Composite {
+**Java file:** 
 
-  private Button button = new Button();
-  private Label label = new Label();
+```java
+public class SampleView extends Composite {
 
-  public SimpleComposite() {
-
-    button.setHTML("display something");
-
-    // The wrapper panel
-    VerticalPanel vPanel = new VerticalPanel();
-    vPanel.setWidth("100%");
-    vPanel.setHorizontalAlignment(VerticalPanel.ALIGN_CENTER);
-    vPanel.add(button);
-    vPanel.add(label);
-
-    // All composites must call initWidget() in their constructors.
-    initWidget(vPanel);
-    
-    VerticalPanel dialogVPanel = new VerticalPanel();
-    dialogVPanel.setWidth("100%");
-    dialogVPanel.setHorizontalAlignment(VerticalPanel.ALIGN_CENTER);
-    
-    // Add click handlers to the button
-    button.addClickHandler(new ClickHandler() {
-    
-      public void onClick(ClickEvent arg0) {
-        label.setText("The button was clicked !");
-      }
-    
-    });
+  interface SampleViewUiBinder extends UiBinder<Widget, SampleView> { }
+  
+  private static SampleViewUiBinder uiBinder = GWT.create(SampleViewUiBinder.class);
+  
+  @UiField
+  Button button;
+  
+  @UiField
+  Label label;
+  
+  public SampleView() {
+    initWidget(uiBinder.createAndBindUi(this));
   }
+  
+  @UiHandler("button")
+  void onClick(ClickEvent e) {
+    label.setText("The button was clicked !");
+  }
+  
 }
 ```
 
-When the button is clicked, the label displays "_The button was clicked !_". This is very simple and works great when the `SimpleComposite` is added to GWT `RootPanel`.
+When the button is clicked, the label displays "_The button was clicked !_". Couldn't be simpler !
 
 Now, we want to write a unit test to ensure that clicking the button will always display "_The button was clicked !_" in the label :
 
-```
-@GwtModule("com.example.mywebapp.GwtTestSample")
-public class SimpleCompositeTest extends GwtTest {
-
-  // the tested composite
-  private SimpleComposite composite;
-  
-  @Before
-  public void init() throws Exception {
-    // instanciate the composite
-    composite = new SimpleComposite();
-  }
+```java
+@GwtModule("com.googlecode.gwt.test.sample.Sample")
+public class SampleViewTest extends GwtTest {
   
   @Test
-  public void checkClick() {
-    // With this helper method, we can get private Widget in the composite
-    Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-    Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-    // ensure label is empty
-    Assert.assertEquals(null, label.getText());
-		
-    // simule the click event with AbstractGwtTest method
-    Browser.click(button);
-    // assert the label has been filled
-    assertThat(label).textEquals("The button was clicked !");
-    assertThat(widget("my-widget-id").ofType(Label.class))
-   }
+  public void clickOnButtonShouldDisplayMessageInLabel() {
+    // Arrange
+    SampleView view = new SampleView();
+    // ensure the label is visible and empty at init
+    GwtAssertions.assertThat(view.label).isVisible().textEquals("");
+    
+    // Act : simule the click event
+    Browser.click(view.button);
+    
+    // Assert: label should be visible and filled
+    GwtAssertions.assertThat(view.label).isVisible().textEquals("The button was clicked !");
+  }
 }
 ```
 
-Note that the test class *must* extends {{{GwtTest}}}, which provides the mecanism to allow the instanciation of GWT component in the JVM.
+* The test class *must* extends `GwtTest`, which provides the mechanism to allow the instanciation of GWT components without any web server.
 
-The {{{Browser}}} class provides some helpful methods to simulate user events, such as click, double-click, blur, etc.
+* The `Browser` class provides some helpful methods to simulate user events, such as click, double-click, blur, etc.
+
+* The`GwtAssertions` is an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets.
