@@ -6,7 +6,7 @@ It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html
 * complex application use cases, where you'll test a part of your UI's workflow.
 * automated acceptance tests, where you'll write fixtures with **gwt-test-utils** (for example, it suits well with [Concordion](http://www.concordion.org/))
 
-### User Guide
+## User Guide
 1. [[Setup gwt-test-utils | Setup]]
 2. [[Unit testing basics]]
 3. [[Using events]]
@@ -18,14 +18,14 @@ It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html
 9. [[Writing csv scenarios]]
 10. [[Writing custom Patchers]]
 
-### 3rd party integrations
+## 3rd party integrations
 
 1. [[Integration with GXT]]
 2. [[Integration with spring-test | integration-with-spring]]
 3. [[Integration with Guice]]
 4. [[Integration with GIN]]
 
-### Usefull readings
+## Usefull readings
 
 1. [[GWT compatibility]]
 2. [[FAQ]]
