@@ -17,7 +17,7 @@ public class SampleViewTest extends GwtTest {
     // ensure the label is visible and empty at init
     GwtAssertions.assertThat(view.label).isVisible().textEquals("");
     
-    // Act : simule the click event
+    // Act : simulate the click event
     Browser.click(view.button);
     
     // Assert: label should be visible and filled
@@ -34,21 +34,20 @@ Your application might also react to some slightly more complex events, like pre
 For such a case, you can simulate this kind of event by using an `EventBuilder` to build it, and then firing it with the `dispatchEvent()` method of `Browser`  :
 
 ```java
-   @Test
-   public void checkClick() {
-      // With this helper method, we can get private Widget in the composite
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-		
-      // ensure label is empty
-      Assert.assertEquals(null, label.getText());
-		
-      // simulates a complex event (click + ctrl + shift)
-      Event clickEvent = EventBuilder.create(Event.ONCLICK).setCtrlKey(true).setShiftKey(true).setTarget(button.getElement()).build();
-      Browser.dispatchEvent(button, clickEvent);
-		
-      // assert the label has been filled
-      Assert.assertEquals("The button was clicked !", label.getText());
+@Test
+public void clickOnButtonShouldDisplayMessageInLabel() {
+  // Arrange
+  SampleView view = new SampleView();
+  
+  // Act : simulate a complex event (click + ctrl + shift)
+  Event clickEvent = EventBuilder.create(Event.ONCLICK)
+    .setCtrlKey(true)
+    .setShiftKey(true)
+    .build();
+  Browser.dispatchEvent(button, clickEvent);
+  
+  // Assert: label should be visible and filled
+  GwtAssertions.assertThat(view.label).isVisible().textEquals("The button was clicked !");
 }
 ```
 
