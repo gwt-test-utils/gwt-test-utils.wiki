@@ -6,7 +6,7 @@ Since a GWT application usually deals with a backend server, you may be interest
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.GuiceSample")
-public class DemoGuiceTest extends GwtGuiceTest {
+public class GuiceSampleTest extends GwtGuiceTest {
 
   @Inject
   private MyService myService;  
@@ -17,12 +17,11 @@ public class DemoGuiceTest extends GwtGuiceTest {
   }
   
   // your test methods go here...
-  
 }
 ```
 
 1. First, extend `GwtGuiceTest`, the base class for test with Guice.
-2. Like with `GwtTest`, you have to set the module under test with the `@GwtModule` annotation
+2. Like with `GwtTest`, you have to set the module under test with the `@GwtModule` annotation.
 3. *That's it !* 
 
 Your `GwtGuiceTest` subclasses can be injected with `@Inject` members, and hold a reference to the used `Injector` through the `GwtGuiceTest.getInjector()` protected method.<br/>
