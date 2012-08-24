@@ -78,7 +78,7 @@ public class SampleViewTest extends GwtTest {
     // ensure the label is visible and empty at init
     GwtAssertions.assertThat(view.label).isVisible().textEquals("");
     
-    // Act : simule the click event
+    // Act : simulate the click event
     Browser.click(view.button);
     
     // Assert: label should be visible and filled
