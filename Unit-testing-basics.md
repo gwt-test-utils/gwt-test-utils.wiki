@@ -91,6 +91,6 @@ public class SampleViewTest extends GwtTest {
 
 * The test class **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
 
-* The `Browser` class provides some helpful methods to simulate user events, such as click, double-click, blur, etc. More details [here](Using events).
+* The `Browser` class provides some helpful methods to simulate user events, such as click, double-click, blur, etc. More details [here](Using-events).
 
-* The`GwtAssertions` is an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets. More details [here](Assertions API).
+* The`GwtAssertions` is an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets. More details [here](Assertions-API).
