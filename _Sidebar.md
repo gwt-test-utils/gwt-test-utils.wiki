@@ -23,5 +23,5 @@
 
 - [[GWT compatibility]]
 - [[FAQ]]
-- [[Migration-to-0.40]]
+- [[Migration to 0.40]]
 - [[Changelog]]
