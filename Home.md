@@ -1,16 +1,7 @@
-= Introduction =
+**gwt-test-utils** is a Java testing framework for GWT applications. It provides a simple way to test your GWT client code without `GWTTestCase` or any servlet container instance !<br/>
+**gwt-test-utils** is the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html) available for GWT, letting you use any Java tool you want without restriction with almost no required configuration.
 
-_gwt-test-utils_ is a Java testing framework for GWT applications. It provides a simple way to test your GWT User Interfaces without GWTTestCase, running in a standard JVM and using standard testing tools : JUnit, Easymock, Mockito, reflection, ... 
+## User guide
 
-= Summary =
-
-The _gwt-test-utils_ user guide covers the following topics :
- * [HowToUse Setup gwt-test-utils] : describes how to set up your projet to use gwt-test-utils
- * [HowToWriteUnitTests Writing unit tests] : explains how to write a simple unit test which manipulates GWT widgets and basic user events, and goes on to more advanced features like custom events building, simple objects mocking and RPC services mocking
- * [HowToWriteCsvScenario Writing CSV test scenarios] : introduces the framework's integration testing features, with its CSV-based syntax
- * [HowToWriteCustomPatchers Writing custom patchers] : describes how the framework's patching capabilities can be extended through the use of custom patchers, and how to write them
- * [HowToUseWithSpring Integration with Spring] : describes how to test a GWT + Spring through the _spring-test_ module
- * [HowToUseWithGuice Integration with Guice] : describes how to test a GWT + Guice application
- * [HowToUseWithGIN Integration with GIN] : describes how to test a GWT + GIN application
-
-In addition, some demo applications can be checked out under [http://gwt-test-utils.googlecode.com/svn/src/demos/trunk/ SVN].
+1. [[Setup gwt-test-utils | Setup]]
+2. [[Unit testing basics]]
