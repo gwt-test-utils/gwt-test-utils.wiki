@@ -1,7 +1,28 @@
 **gwt-test-utils** is a Java testing framework for GWT applications. It provides a simple way to test your GWT client code without `GWTTestCase` or any servlet container instance !<br/>
-**gwt-test-utils** is the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html) available for GWT, letting you use any Java tool you want without restriction with almost no required configuration.
+It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html) available for GWT, letting you use any Java tool you want without restriction with almost no required configuration.
 
-## User guide
-
+### User Guide
 1. [[Setup gwt-test-utils | Setup]]
 2. [[Unit testing basics]]
+3. [[Using events]]
+4. [[Assertions API]]
+5. [[Accessing widgets]]
+6. [[Mocking]]
+7. [[Mocking RPC services]]
+8. [[Mocking Servlets]]
+9. [[Writing csv scenarios]]
+10. [[Writing custom Patchers]]
+
+### 3rd party integrations
+
+1. [[Integration with GXT]]
+2. [[Integration with spring-test | integration-with-spring]]
+3. [[Integration with Guice]]
+4. [[Integration with GIN]]
+
+### Usefull readings
+
+1. [[GWT compatibility]]
+2. [[FAQ]]
+3. [[Migration-to-0.40]]
+4. [[Changelog]]
