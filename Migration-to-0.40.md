@@ -6,13 +6,13 @@ Although many current users won't care, it is a major improvement, which opens a
 
 Until today, there were (very) hugly hacks in **gwt-test-utils¨** to avoid `ClassCastException` when some GWT's code does some `JavaScriptObject` upcasting. And when some people asked how to test code which relies directly on overlay types feature, we had to tell them to use `GWTTestCase`.. (see [here](http://code.google.com/p/gwt-test-utils/issues/detail?id=97) for example).
 
-We were aware of the fact that supporting overlays would include some changes in **gwt-test-utils** public API.
+We were aware of the fact that supporting overlays would include some changes in **gwt-test-utils** public API.<br/>
 More important, it would introduce some overhead at the loading of your custom classloader, since overlay types emulation in the JVM is not possible without an iteration through every class in the GWT frontend and in your module(s), searching for `JavaScriptObject` subtypes and `SingleJsoImpl` annotated classes in order to make the necessary (and heavy) bytecode modifications.
 **For us, it was not acceptable to wait 4-5 secondes to launch our tests.**
 
 But today, we realized avoiding overlay types support is not possible anymore : a lot of coming features, such as [Elemental](https://developers.google.com/web-toolkit/articles/elemental) (GWT 2.5) or [XElement](http://dev.sencha.com/deploy/gxt-3.0.0/javadoc/gxt/com/sencha/gxt/core/client/dom/XElement.html) (GXT 3.0) directly rely on overlays and we can't use our existing ugly hacks to make them work.
 
-While we continue to focus on achieving great test performances, we don't want you to be stuck on using some old GWT or GXT version because of **gwt-test-utils**.
+While we continue to focus on achieving great test performances, we don't want you to be stuck on using some old GWT or GXT version because of **gwt-test-utils**.<br/> 
 Don't be afraid, **gwt-test-utils still remains about 10 times faster than ```GWTTestCase``` !** It still doesn't need to run the entire GWT stack.
 
 If you realize the new latency won't be acceptable (because you're doing TDD for example), you definitely should considere using [Infinitest](http://infinitest.github.com/) in addition to **gwt-test-utils**, it would solve the problem :-)
@@ -25,12 +25,12 @@ Since we need more informations at the very beginning of a test class instanciat
 
 * The `GwtTest.getModuleName()` abstract method does not exist anymore. Instead, you have to annotate your `GwtTest` sublclasses like that :
 
-````java
+```java
 @GwtModule("com.googlecode.gwt.test.SampleModule")
 public class SampleTest extends GwtTest { ... }
 ```
 
-_Note : `GwtModule` is an inherited annotation, which means you can use it on an parent test class if you have one._
+_**Note :** `GwtModule` is an inherited annotation, which means you can use it on an parent test class if you have one._
 
  * In your `META-INF/gwt-test-utils.properties` configuration file, the value 'module-file' value is not supported anymore. You have to change lines such as :
 
