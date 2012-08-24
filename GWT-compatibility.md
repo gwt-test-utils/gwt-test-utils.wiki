@@ -1,19 +1,52 @@
-An important thing to know about _gwt-test-utils_ is that it relies on _GWT_ internal APIs.
+An important thing to know about **gwt-test-utils** is that it relies on _GWT internal APIs_.
 
-So, when a new _GWT_ version is released, its compatibility with the current version of _gwt-test-utils_ cannot be ensured. 
+So, when a new _GWT_ version is released, its compatibility with the current version of **gwt-test-utils** cannot be ensured. 
 In order to make them work together, we may have to apply some modifications on the framework internal APIs ; those changes could, in turn, break the framework's compatibility with older versions of _GWT_.
 
-We maintain a branch for each version since GWT 2.0.1.
+We maintain a branch for each version since _GWT 2.0.1_.
 
 Here is a recap of the latest versions of the frameworks compatible with a given _GWT_ version :
 
-|| GWT version || Latest gwt-test-utils compatible version ||
-|| *GWT 2.4.0* || gwt-test-utils-0.38 ||
-|| *GWT 2.3.0* || gwt-test-utils-0.33.3 ||
-|| *GWT 2.2.0* || gwt-test-utils-0.28.10 ||
-|| *GWT 2.1.1* || gwt-test-utils-0.25.7 ||
-|| *GWT 2.1.0* || gwt-test-utils-0.25.7 ||
-|| *GWT 2.0.4* || gwt-test-utils-0.22.7 ||
-|| *GWT 2.0.3* || gwt-test-utils-0.22.7 ||
-|| *GWT 2.0.2* || gwt-test-utils-0.22.7 ||
-|| *GWT 2.0.1* || gwt-test-utils-0.22.7 ||
+<table>
+  <tr>
+    <th>GWT version</th>
+    <th>Lastest gwt-test-utils-compatible version</th>
+  </tr>
+  <tr>
+    <td>GWT 2.4.0</td>
+    <td>gwt-test-utils-0.40</td>
+  </tr>
+  <tr>
+    <td>GWT 2.3.0</td>
+    <td>gwt-test-utils-0.33.5</td>
+  </tr>
+  <tr>
+    <td>GWT 2.2.0</td>
+    <td>gwt-test-utils-0.28.12</td>
+  </tr>
+  <tr>
+    <td>GWT 2.1.1</td>
+    <td>gwt-test-utils-0.25.9</td>
+  </tr>
+  <tr>
+    <td>GWT 2.1.0</td>
+    <td>gwt-test-utils-0.25.9</td>
+  </tr>
+   <tr>
+    <td>GWT 2.0.4</td>
+    <td>gwt-test-utils-0.22.9</td>
+  </tr>
+  <tr>
+    <td>GWT 2.0.3</td>
+    <td>gwt-test-utils-0.22.9</td>
+  </tr>
+  <tr>
+    <td>GWT 2.0.2</td>
+    <td>gwt-test-utils-0.22.9</td>
+  </tr>
+  <tr>
+    <td>GWT 2.0.1</td>
+    <td>gwt-test-utils-0.22.9</td>
+  </tr>
+  
+</table>
