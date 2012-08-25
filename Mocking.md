@@ -13,10 +13,10 @@ Mocking support consists in three main features :
 1. Add the _EasyMock_ maven dependency :
 ```xml
 <dependency>
-      <groupId>org.easymock</groupId>
-      <artifactId>easymock</artifactId>
-      <version>3.0</version>
-      <scope>test</scope>
+  <groupId>org.easymock</groupId>
+  <artifactId>easymock</artifactId>
+  <version>3.0</version>
+  <scope>test</scope>
 </dependency>
 ```
 
@@ -82,10 +82,10 @@ Of course, you can also use the _EasyMock API_ rather than methods provided by `
 1. Add the _Mockito_ maven dependency :
 ```xml
 <dependency>
-      <groupId>org.mockito</groupId>
-      <artifactId>mockito-core</artifactId>
-      <version>1.8.5</version>
-      <scope>test</scope>
+  <groupId>org.mockito</groupId>
+  <artifactId>mockito-core</artifactId>
+  <version>1.8.5</version>
+  <scope>test</scope>
 </dependency>
 ```
 
