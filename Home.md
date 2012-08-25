@@ -29,5 +29,5 @@ It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html
 
 1. [[GWT compatibility]]
 2. [[FAQ]]
-3. [[Migration-to-0.40]]
+3. [[Migration to 0.40]]
 4. [[Changelog]]
