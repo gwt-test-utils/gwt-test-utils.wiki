@@ -1,31 +1,30 @@
 Sometimes, you may be writing unit tests for a class that has dependencies to other classes, and that interact with them via method calls. In this case, you might want to use mock objets instead of real objects for these classes : they allow you to test that the right method calls were made, instead of testing the actual behavior of the objects.
 
-gwt-test-utils allows you to write unit tests that use mock objects, using either the [EasyMock](http://easymock.org/) or the [Mockito](http://mockito.org/) mocking framework.
+**gwt-test-utils** allows you to write unit tests that use mock objects, using either the [EasyMock](http://easymock.org/) or the [Mockito](http://mockito.org/) mocking framework.
 
-Mocking support in gwt-test-utils consists in three main features :
+Mocking support consists in three main features :
 
-  * *Obtaining mock objets when using deferred binding* : when declaring mock objects in your test class, you're telling gwt-test-utils that {{{GWT.create(Class clazz)}}} calls made in your application code should return the mock object of the corresponding type, declared in test class.
-  * *RPC calls/callbacks stubbing* : shortcut methods that ease the mocking of RPC calls and the handling of callbacks in tests
-  * *Helper methods* : a few methods to ease some mocking operations, particularly when using EasyMock
+  * **Obtaining mock objets when using deferred binding** : when declaring mock objects in your test class, you're telling **gwt-test-utils** that `GWT.create(Class clazz)` deferred binding made in your application code should return the mock object of the corresponding type, declared in test class.
+  * **RPC calls/callbacks stubbing** : shortcut methods that ease the mocking of RPC calls and the handling of callbacks in tests.
+  * **Helper methods** : a few methods to ease some mocking operations, particularly when using _EasyMock_.
 
-= Using EasyMock =
+## Using EasyMock
 
-First, you have to add the easymock maven dependency :
-
-{{{
+1. Add the _EasyMock_ maven dependency :
+  ```xml
 <dependency>
-   <groupId>org.easymock</groupId>
-   <artifactId>easymock</artifactId>
-   <version>3.0</version>
-   <scope>test</scope>
+      <groupId>org.easymock</groupId>
+      <artifactId>easymock</artifactId>
+      <version>3.0</version>
+      <scope>test</scope>
 </dependency>
-}}}
+```
 
-In order to use the EasyMock mocking framework, your tests need to extend  {{{GwtTestWithEasyMock}}}.
+2. In order to use the _EasyMock_ mocking framework, your tests need to extend  `GwtTestWithEasyMock`.
 
-Then, declare your mock objets using *gwt-test-utils's own @Mock annotation*.
+3. Declare your mock objets using **gwt-test-utils**'s own `@Mock` annotation.
 
-{{{
+```java
 public class MyUnitTestWithMocks extends GwtTestWithEasyMock {
 
    @Mock
@@ -66,35 +65,35 @@ public class MyUnitTestWithMocks extends GwtTestWithEasyMock {
    }
 
 }
-}}}
+```
 
-*{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using EasyMock.
+* `@Mock` tells **gwt-test-utils** to create a mock object using _EasyMock_.
 
-*{{{replay()}}}* will call {{{EasyMock.replay(..)}}} on each declared {{{@Mock}}} in the test class.
+* `replay()` will call `EasyMock.replay(..)` on each declared `@Mock` in the test class.
 
-*{{{verify()}}}* will call {{{EasyMock.verify(..)}}} on each declared {{{@Mock}}} in the test class.
+* `verify()` will call `EasyMock.verify(..)` on each declared `@Mock` in the test class.
 
-Of course, you can also use the EasyMock API rather than methods provided by GwtTestWithEasyMock.
+Of course, you can also use the _EasyMock API_ rather than methods provided by `GwtTestWithEasyMock`.
 
-*Warning* :  mock objects not declared using the @Mock annotation (e.g. objects instantiated by calling directly the {{{EasyMock.createMock()}}} method) should be added to the test context using the  {{{GwtTestWithMocks#addMockedObject()}}} method.
+**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `EasyMock.createMock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
 
-= Using Mockito =
+## Using Mockito
 
-First, you have to add the mockito maven dependency :
-
-{{{
+1. Add the _Mockito_ maven dependency :
+```xml
 <dependency>
-   <groupId>org.mockito</groupId>
-   <artifactId>mockito-core</artifactId>
-   <version>1.8.5</version>
-   <scope>test</scope>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-core</artifactId>
+      <version>1.8.5</version>
+      <scope>test</scope>
 </dependency>
-}}}
+```
 
-In order to use the Mockito mocking framework, your tests need to extend  {{{GwtTestWithMockito}}}.
-And then, things are really straightforward : declare your mock objects using the *standard Mockito @Mock annotation*, and you're good to go !
+2. In order to use the Mockito mocking framework, your tests need to extend  `GwtTestWithMockito`.
 
-{{{
+3. Declare your mock objets using **gwt-test-utils**'s or _Mockito_ `@Mock` annotation.
+
+```java
 public class MyUnitTestWithMocks extends GwtTestWithMockito {
 
    @Mock
@@ -133,9 +132,6 @@ public class MyUnitTestWithMocks extends GwtTestWithMockito {
    }
 
 }
-}}}
+```
 
-
-*Warning* :  mock objects not declared using the {{{@Mock}}} annotation (e.g. objects instantiated by calling directly the {{{Mockito.mock()}}} method) should be added to the test context using the  {{{GwtTestWithMocks#addMockedObject()}}} method.
-
-_You can also use the gwt-test-utils {{{@Mock}}} annotation to declare your Mockito objects, it works the same :-)_
+**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `Mockito.mock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
