@@ -21,7 +21,8 @@ In this example, we have a GWT module named `com.googlecode.gwt.test.sample.Samp
 ```xml
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
   <g:HTMLPanel>
-    <g:Button ui:field="button">Display something</g:Button>
+    <g:TextBox ui:field="textBox"></g:TextBox>
+    <g:Button ui:field="button">Say Hello</g:Button>
     <g:Label ui:field="label" />
   </g:HTMLPanel>
 </ui:UiBinder> 
@@ -41,21 +42,34 @@ public class SampleView extends Composite {
   @UiField
   Label label;
   
+  @UiField
+  TextBox textBox;
+  
   public SampleView() {
     initWidget(uiBinder.createAndBindUi(this));
+    label.setVisible(false);
+    button.setEnabled(false);
   }
   
   @UiHandler("button")
   void onClick(ClickEvent e) {
-    label.setText("The button was clicked !");
+    label.setText("Hello " + textBox.getText());
+    label.setVisible(true);
+  }
+  
+  @UiHandler("textBox")
+  void onKeyPress(KeyUpEvent e) {
+    button.setEnabled(textBox.getText().trim().length() > 0);
+    label.setVisible(false);
   }
   
 }
 ```
 
-When the button is clicked, the label displays "_The button was clicked !_". Couldn't be simpler !
+When user starts filling the textbox, the _"Say Hello"_ button is enabled and when it is clicked, the label is displayed with text _"Hello XXX"_. Couldn't be simpler !
 
-What we want is a unit test which asserts that clicking the button will always display "_The button was clicked !_" in the label.
+The first unit test we need to write will simply assert that filling some text will enabled the button, without displaying anything.<br/>
+Then, we'll need a second unit test to ensure that when the textbox is filled with _"Ben Linus"_, a click to the button would display _"Hello Ben Linus"_.
 
 #### gwt-test-utils configuration:
 
@@ -65,24 +79,43 @@ Create the `META-INF/gwt-test-utils.properties` at the root of your test classpa
 com.googlecode.gwt.test.sample.Sample = gwt-module
 ```
 
-#### Unit test:
+#### Unit tests:
 
 ```java
+import static com.googlecode.gwt.test.assertions.GwtAssertions.assertThat;
+
 @GwtModule("com.googlecode.gwt.test.sample.Sample")
 public class SampleViewTest extends GwtTest {
+
+  @Test
+  public void fillTextShouldEnableButton() {
+    // Arrange
+    SampleView view = new SampleView();
+    // ensure the widgets state at init
+    assertThat(view.label).isNotVisible();
+    assertThat(view.button).isVisible().isNotEnabled();
+    
+    // Act
+    Browser.fillText(view.textBox, "John Locke");
+    
+    // Assert
+    assertThat(view.button).isVisible().isEnabled();
+    assertThat(view.label).isNotVisible();
+  }
   
   @Test
   public void clickOnButtonShouldDisplayMessageInLabel() {
     // Arrange
     SampleView view = new SampleView();
-    // ensure the label is visible and empty at init
-    GwtAssertions.assertThat(view.label).isVisible().textEquals("");
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
     
-    // Act : simule a click event
+    // Act
     Browser.click(view.button);
     
     // Assert: label should be visible and filled
-    GwtAssertions.assertThat(view.label).isVisible().textEquals("The button was clicked !");
+    assertThat(view.label).isVisible().textEquals("Hello Ben Linus");
   }
 }
 ```
@@ -91,6 +124,6 @@ public class SampleViewTest extends GwtTest {
 
 * The test class **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
 
-* The `Browser` class provides some helpful methods to simulate user events, such as click, double-click, blur, etc. More details [here](Using-events).
+* The `Browser` class provides some helpful methods to simulate user actions, such as click, blur, fillText, etc. More details [here](Using-events).
 
-* The`GwtAssertions` is an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets. More details [here](Assertions-API).
+* `GwtAssertions.assertThat(...)` static methods are an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets. More details [here](Assertions-API). You may want to import them statically.
