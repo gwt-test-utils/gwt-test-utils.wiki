@@ -1,8 +1,6 @@
-= Using mock objects =
-
 Sometimes, you may be writing unit tests for a class that has dependencies to other classes, and that interact with them via method calls. In this case, you might want to use mock objets instead of real objects for these classes : they allow you to test that the right method calls were made, instead of testing the actual behavior of the objects.
 
-gwt-test-utils allows you to write unit tests that use mock objects, using either the [http://easymock.org/ EasyMock] or the [http://mockito.org/ Mockito] mocking framework.
+gwt-test-utils allows you to write unit tests that use mock objects, using either the [EasyMock](http://easymock.org/) or the [Mockito](http://mockito.org/) mocking framework.
 
 Mocking support in gwt-test-utils consists in three main features :
 
