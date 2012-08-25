@@ -1,6 +1,4 @@
-#summary gwt-test-utils changelog
-
-* Version 0.39 (GWT 2.4) : _06/23/2012_ *
+### Version 0.39 (GWT 2.4) : _06/23/2012_
 
  * rename 'gwt-test-utils-gxt' artifactId to 'gwt-test-utils-gxt2' and add a new 'gwt-test-utils-gxt3' one
  * Rename 'com.googlecode.gxt.test' package to 'com.googlecode.gwt.test.gxt2'
@@ -19,7 +17,7 @@
  * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=144 issue 144] : DeferredReplaceWithCreateHandler didn't correctly handle inner classes
  * Fix uibinder test resource
 
-* Version 0.38 (GWT 2.4) : _04/02/2012_ *
+### Version 0.38 (GWT 2.4) : _04/02/2012_
 
  * change groupId to com.googlecode.gwt-test-utils and deploy on Maven Central
  * rename all package to "com.googlecode.xxx"
