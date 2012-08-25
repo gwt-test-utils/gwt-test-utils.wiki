@@ -11,7 +11,7 @@ Mocking support consists in three main features :
 ## Using EasyMock
 
 1. Add the _EasyMock_ maven dependency :
-  ```xml
+```xml
 <dependency>
       <groupId>org.easymock</groupId>
       <artifactId>easymock</artifactId>
