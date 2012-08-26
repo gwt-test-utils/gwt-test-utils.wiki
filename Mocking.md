@@ -134,4 +134,4 @@ public class MyUnitTestWithMocks extends GwtTestWithMockito {
 }
 ```
 
-**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `Mockito.mock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
+**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly `EasyMock.createMock()` or `Mockito.mock()` methods) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
