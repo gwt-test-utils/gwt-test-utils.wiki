@@ -135,7 +135,8 @@ public class MyUnitTestWithMocks extends GwtTestWithMockito {
 ```
 
 * `@Mock` tells *gwt-test-utils* to create a mock object using _Mockito_. Both **gwt-test-utils** or _Mockito_ annotation can be used.
-                                                                                                * `verify(Object mock)` is a Mockito static method to check a method was actually called with expected parameters.
+                                            
+* `verify(Object mock)` is a Mockito static method to check a method was actually called with expected parameters.
                                                                                                                                                                                   
 
 **Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly `EasyMock.createMock()` or `Mockito.mock()` methods) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
