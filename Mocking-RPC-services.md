@@ -89,7 +89,7 @@ What we want is testing both cases by mocking the RemoteService call.
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.MockSample")
-public class RpcEasyMockSample extends GwtTestWithEasyMock {
+public class RpcSampleViewWithEasyMockTest extends GwtTestWithEasyMock {
 
   @Mock
   private GreetingServiceAsync greetingServiceAsync;
@@ -173,7 +173,7 @@ public class RpcEasyMockSample extends GwtTestWithEasyMock {
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.MockSample")
-public class RpcMockitoSample extends GwtTestWithMockito {
+public class RpcSampleViewWithMockitoTest extends GwtTestWithMockito {
 
   @Mock
   private GreetingServiceAsync greetingServiceAsync;
