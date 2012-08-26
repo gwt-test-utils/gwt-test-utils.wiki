@@ -8,6 +8,9 @@ Mocking support consists in three main features :
   * **RPC calls/callbacks stubbing** : shortcut methods that ease the mocking of RPC calls and the handling of callbacks in tests.
   * **Helper methods** : a few methods to ease some mocking operations, particularly when using _EasyMock_.
 
+## Our application code
+
+
 ## Using EasyMock
 
 1. Add the _EasyMock_ maven dependency :
