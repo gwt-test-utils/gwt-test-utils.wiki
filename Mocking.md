@@ -156,49 +156,37 @@ Of course, you can also use the _EasyMock API_ rather than methods provided by `
 3. Declare your mock objets using **gwt-test-utils**'s or _Mockito_ `@Mock` annotation.
 
 ```java
-public class MyUnitTestWithMocks extends GwtTestWithMockito {
+@GwtModule("com.googlecode.gwt.test.sample.MockSample")
+public class MockSampleViewWithMockitoTest extends GwtTestWithMockito {
 
-   @Mock
-   private Foo fooMock;
-
-   private MyComposite composite;
-
-   @Override
-   public String getModuleName() {
-      // return the full qualifed name of your GWT module
-      return "com.example.mywebapp.GwtTestSample";
-   }
-
-   @Before
-   public void init() throws Exception {
-      composite = new Composite();
-   }
-
-   @Test
-   public void checkCallingFoo() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      when(fooMock).sayHello("OCTO").thenReturn("mocked call");
-
-      // Precondition
-      Assert.assertEquals(null, label.getText());
-
-      // test call to mock object
-      Browser.click(button);
-
-      // Assert
-      verify(fooMock).sayHello("OCTO");
-      Assert.assertEquals("mocked call", label.getText());
-   }
-
+  @Mock
+  private ClientGreeting clientGreeting;
+  
+  @Test
+  public void clickOnButtonShouldDisplayMessageInLabel() {
+    // Arrange
+    MockSampleView view = new MockSampleView(clientGreeting);
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // expect object invocation
+    Mockito.when(clientGreeting.greet(Mockito.eq("Ben Linus"))).thenReturn("Mocked hello message");
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    Mockito.verify(clientGreeting).greet(Mockito.eq("Ben Linus"));
+    assertThat(view.label).isVisible().textEquals("Mocked hello message");
+  }
+   
 }
 ```
 
 * `@Mock` tells *gwt-test-utils* to create a mock object using _Mockito_. Both **gwt-test-utils** or _Mockito_ annotation can be used.
                                             
-* `verify(Object mock)` is a Mockito static method to check a method was actually called with expected parameters.
+* `Mockito.verify(Object mock)` checks the `greet()` method was actually called with expected parameters.
                                                                                                                                                                                   
 
 **Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `Mockito.mock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
