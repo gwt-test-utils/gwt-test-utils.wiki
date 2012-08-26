@@ -7,37 +7,37 @@ In UI tests, you'll probably want to check that expected behaviors do occur when
 In this example, we want to test that something occurs when the user clicks on a button. We can achieve this by simulating the DOM 'click' event using the static method `Browser.click()`:
 
 ```java
-@GwtModule("com.googlecode.gwt.test.sample.Sample")
-public class SampleViewTest extends GwtTest {
-  
-  @Test
-  public void clickOnButtonShouldDisplayMessageInLabel() {
-    // Arrange
-    SampleView view = new SampleView();
-    // ensure the label is visible and empty at init
-    GwtAssertions.assertThat(view.label).isVisible().textEquals("");
-    
-    // Act : simulate a click event
-    Browser.click(view.button);
-    
-    // Assert: label should be visible and filled
-    GwtAssertions.assertThat(view.label).isVisible().textEquals("The button was clicked !");
-  }
-}
-```
-
-`Browser` provides many predefined methods to simulate various events, like `blur()`, `change()`, `dblclick()`, etc.
-
-## Using custom events
-
-Your application might also react to some slightly more complex events, like pressing a combination of keys.
-For such a case, you can simulate this kind of event by using an `EventBuilder` to build it, and then firing it with the `dispatchEvent()` method of `Browser`  :
-
-```java
 @Test
 public void clickOnButtonShouldDisplayMessageInLabel() {
   // Arrange
   SampleView view = new SampleView();
+  view.textBox.setText("Ben Linus");
+  view.button.setEnabled(true);
+  assertThat(view.label).isNotVisible();
+  
+  // Act
+  Browser.click(view.button);
+  
+  // Assert: label should be visible and filled
+  assertThat(view.label).isVisible().textEquals("Hello Ben Linus");
+}
+```
+
+`Browser` provides many predefined methods to simulate various events, like `blur()`, `change()`, `fillText`, etc.
+
+## Using custom events
+
+Your application might also react to some slightly more complex events, like pressing a combination of keys.<br/>
+For such a case, you can simulate this kind of event by using an `EventBuilder` to build it, and then firing it with the `dispatchEvent()` method of `Browser`  :
+
+```java
+@Test
+public void complexClickOnButtonShouldDisplayMessageInLabel() {
+  // Arrange
+  SampleView view = new SampleView();
+  view.textBox.setText("Ben Linus");
+  view.button.setEnabled(true);
+  assertThat(view.label).isNotVisible();
   
   // Act : simulate a complex event (ctrl + shift + click)
   Event clickEvent = EventBuilder.create(Event.ONCLICK)
@@ -47,7 +47,7 @@ public void clickOnButtonShouldDisplayMessageInLabel() {
   Browser.dispatchEvent(button, clickEvent);
   
   // Assert: label should be visible and filled
-  GwtAssertions.assertThat(view.label).isVisible().textEquals("The button was clicked !");
+  assertThat(view.label).isVisible().textEquals("Hello Ben Linus");
 }
 ```
 
