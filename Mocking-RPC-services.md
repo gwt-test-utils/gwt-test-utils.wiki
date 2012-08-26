@@ -36,7 +36,7 @@ public class RpcSampleView extends Composite {
   @UiField
   TextBox textBox;
   
-  GreetingServiceAsync greetingService = GWT.create(GreetingService.class);
+  private final GreetingServiceAsync greetingService = GWT.create(GreetingService.class);
   
   public RpcSampleView() {
     initWidget(uiBinder.createAndBindUi(this));
