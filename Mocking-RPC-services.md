@@ -145,15 +145,15 @@ public class RpcEasyMockSample extends GwtTestWithEasyMock {
 }
 ```
 
-*{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using EasyMock.
+* `@Mock` tells **gwt-test-utils** to create a mock object using _EasyMock_.
 
-*{{{expectServiceAndCallbackOnSuccess(Object result)}}}* tells to make the mocked object return the "result" object as a success response to the last call.
+* `expectServiceAndCallbackOnSuccess(Object result)` tells to make the mocked object return the "result" object as a success response to the last call.
 
-*{{{expectServiceAndCallbackOnFailure(Throwable t)}}}* tells to make the mocked object return the "t" exception as a failure response to the last call.
+* `expectServiceAndCallbackOnFailure(Throwable t)` tells to make the mocked object return the "t" exception as a failure response to the last call.
 
-*{{{replay()}}}* will call {{{EasyMock.replay(..)}}} on each declared {{{@Mock}}} in the test class.
+* `replay()` will call `EasyMock.replay(..)` on each declared `@Mock` in the test class.
 
-*{{{verify()}}}* will call {{{EasyMock.verify(..)}}} on each declared {{{@Mock}}} in the test class.
+* `verify()` will call `EasyMock.verify(..)` on each declared `@Mock` in the test class.
 
 = Unit tests using Mockito =
 
