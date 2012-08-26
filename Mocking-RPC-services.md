@@ -5,7 +5,7 @@ Mocking RPC services is much like [mocking any other classes](Mocking), with a f
 
 ## Our application code
 
-We will modify the [previous sample](Mocking) to use `GreetingService`, the sample RemoteService class auto-generated when you create a new Web Application Project.
+We will modify the [previous sample](Mocking#Our-application-code) to use `GreetingService`, the sample RemoteService class auto-generated when you create a new Web Application Project.
 
 #### RpcSampleView.ui.xml :
 
