@@ -12,7 +12,74 @@ Mocking support consists in three main features :
 
 We will modify the [previous sample]() to use an external object to say hello.
 
-#### qd
+#### MockSampleView.ui.xml :
+
+```xml
+<!DOCTYPE ui:UiBinder SYSTEM "http://dl.google.com/gwt/DTD/xhtml.ent">
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+  xmlns:g="urn:import:com.google.gwt.user.client.ui">
+	<g:HTMLPanel>
+		<g:TextBox ui:field="textBox"></g:TextBox>
+		<g:Button ui:field="button">Say Hello RPC</g:Button>
+		<g:Label ui:field="label" />
+	</g:HTMLPanel>
+</ui:UiBinder> 
+```
+
+### MockSampleView.java :
+
+```java
+public class MockSampleView extends Composite {
+
+  interface MockSampleViewUiBinder extends UiBinder<Widget, MockSampleView> { }
+  
+  private static MockSampleViewUiBinder uiBinder = GWT.create(MockSampleViewUiBinder.class);
+  
+  @UiField
+  Button button;
+  
+  @UiField
+  Label label;
+  
+  @UiField
+  TextBox textBox;
+  
+  private final ClientGreeting clientGreeting;
+  
+  public MockSampleView(ClientGreeting clientGreeting) {
+    this.clientGreeting = clientGreeting;
+    initWidget(uiBinder.createAndBindUi(this));
+    label.setVisible(false);
+    button.setEnabled(false);
+  }
+  
+  @UiHandler("button")
+  void onClick(ClickEvent e) {
+    label.setText(clientGreeting.greet(textBox.getText()));
+    label.setVisible(true);
+  }
+  
+  @UiHandler("textBox")
+  void onKeyPress(KeyUpEvent e) {
+    button.setEnabled(textBox.getText().trim().length() > 0);
+    label.setVisible(false);
+  }
+  
+}
+```
+
+#### ClientGreeting.java :
+
+```java
+public class ClientGreeting {
+  
+  public String greet(String name) {
+    return "ClientGreeting says hello " + name;
+  }
+  
+}
+```
+
 ## Using EasyMock
 
 1. Add the _EasyMock_ maven dependency :
@@ -30,44 +97,34 @@ We will modify the [previous sample]() to use an external object to say hello.
 3. Declare your mock objets using **gwt-test-utils**'s own `@Mock` annotation.
 
 ```java
-public class MyUnitTestWithMocks extends GwtTestWithEasyMock {
+@GwtModule("com.googlecode.gwt.test.sample.MockSample")
+public class MockSampleViewWithEasyMockTest extends GwtTestWithEasyMock {
 
-   @Mock
-   private Foo fooMock;
-
-   private MyComposite composite;
-
-   @Override
-   public String getModuleName() {
-      // return the full qualifed name of your GWT module
-      return "com.example.mywebapp.GwtTestSample";
-   }
-
-   @Before
-   public void init() throws Exception {
-      composite = new Composite();
-   }
-
-   @Test
-   public void checkCallingFoo() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      fooMock.sayHello(EasyMock.eq("OCTO"));
-      EasyMock.expectLastCall().andReturn("mocked call");
-      replay();
-
-      // Precondition
-      Assert.assertEquals(null, label.getText());
-
-      // test call to mock object
-      Browser.click(button);
-
-      // Assert
-      verify();
-      Assert.assertEquals("mocked call", label.getText());
-   }
+  @Mock
+  private ClientGreeting clientGreeting;
+  
+  @Test
+  public void clickOnButtonShouldDisplayMessageInLabel() {
+    // Arrange
+    MockSampleView view = new MockSampleView(clientGreeting);
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // expect object invocation
+    EasyMock.expect(clientGreeting.greet(EasyMock.eq("Ben Linus"))).andReturn("Mocked hello message");
+    
+    // EasyMock.replay(..) for every @Mock objects
+    replay();
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    // EasyMock.verify(..) for every @Mock objects
+    verify();
+    assertThat(view.label).isVisible().textEquals("Mocked hello message");
+  }
 
 }
 ```
@@ -80,7 +137,7 @@ public class MyUnitTestWithMocks extends GwtTestWithEasyMock {
 
 Of course, you can also use the _EasyMock API_ rather than methods provided by `GwtTestWithEasyMock`.
 
-**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `EasyMock.createMock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
+**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `EasyMock.createMock()` method) should be added to the test context using the `GwtTestWithMocks#addMockedObject()` method.
 
 ## Using Mockito
 
@@ -144,4 +201,4 @@ public class MyUnitTestWithMocks extends GwtTestWithMockito {
 * `verify(Object mock)` is a Mockito static method to check a method was actually called with expected parameters.
                                                                                                                                                                                   
 
-**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly `EasyMock.createMock()` or `Mockito.mock()` methods) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
+**Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `Mockito.mock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
