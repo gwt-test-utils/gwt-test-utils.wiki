@@ -10,7 +10,7 @@ Mocking support consists in three main features :
 
 ## Our application code
 
-We will modify the [previous sample](Unit-testing-basics#First-view-unit-test) to use an external object to say hello.
+We will modify the [previous sample](Unit-testing-basics#First-view-unit-test) to use an external `ClientGreeting`object to say hello.
 
 #### MockSampleView.ui.xml :
 
