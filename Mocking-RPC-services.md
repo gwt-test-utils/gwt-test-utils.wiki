@@ -21,88 +21,74 @@ We will modify the [previous sample]((Mocking) to use `GreetingService`, the sam
 #### RpcSampleView.java:
 
 ```java
+public class RpcSampleView extends Composite {
+
+  interface RpcSampleViewUiBinder extends UiBinder<Widget, RpcSampleView> { }
+  
+  private static RpcSampleViewUiBinder uiBinder = GWT.create(RpcSampleViewUiBinder.class);
+  
+  @UiField
+  Button button;
+  
+  @UiField
+  Label label;
+  
+  @UiField
+  TextBox textBox;
+  
+  GreetingServiceAsync greetingService = GWT.create(GreetingService.class);
+  
+  public RpcSampleView() {
+    initWidget(uiBinder.createAndBindUi(this));
+    label.setVisible(false);
+    button.setEnabled(false);
+  }
+  
+  @UiHandler("button")
+  void onClick(ClickEvent e) {
+    greetingService.greetServer(textBox.getText(), new AsyncCallback<String>() {
+      public void onFailure(Throwable caught) {
+        label.setText("Server error: " + caught.getMessage());
+        label.setVisible(true);
+      }
+      
+      public void onSuccess(String result) {
+        label.setText(result);
+        label.setVisible(true);
+      }
+    });
+  }
+  
+  @UiHandler("textBox")
+  void onKeyPress(KeyUpEvent e) {
+    button.setEnabled(textBox.getText().trim().length() > 0);
+    label.setVisible(false);
+  }
+
+}
 ```
 
 Clicking the button will make a server call, to say hello to "OCTO". As a result, the label is supposed to print "Hello OCTO !" if the server call succeeded, or the error message in case the of a failure. 
 
-= Unit tests using EasyMock =
+## Using EasyMock
 
-First, you have to add the easymock maven dependency :
-
-{{{
+1. Add the _EasyMock_ maven dependency :
+```xml
 <dependency>
-   <groupId>org.easymock</groupId>
-   <artifactId>easymock</artifactId>
-   <version>3.0</version>
-   <scope>test</scope>
+  <groupId>org.easymock</groupId>
+  <artifactId>easymock</artifactId>
+  <version>3.0</version>
+  <scope>test</scope>
 </dependency>
-}}}
+```
 
-Now, you're able to create unit tests to simulate the two scenarios, using EasyMock for RPC service mocking :
+2. In order to use the _EasyMock_ mocking framework, your tests need to extend  `GwtTestWithEasyMock`.
 
-{{{
-public class RPCCompositeTest extends GwtTestWithEasyMock {
+3. Declare your mock objets using **gwt-test-utils**'s own `@Mock` annotation.
 
-   @Mock
-   private RCPServiceAsync service;
+```java
 
-   private RPCComposite composite;
-
-   @Override
-   public String getModuleName() {
-      // return the full qualifed name of your GWT module
-      return "com.example.mywebapp.GwtTestSample";
-   }
-
-   @Before
-   public void init() throws Exception {
-      composite = new RPCComposite();
-   }
-
-   @Test
-   public void checkRPCCallSuccess() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      service.sayHello(EasyMock.eq("OCTO"), EasyMock.isA(AsyncCallback.class));
-
-      expectServiceAndCallbackOnSuccess("mocked call");
-      replay();
-      // Test
-      Assert.assertEquals(null, label.getText());
-
-      // click to call server back
-      Browser.click(button);
-
-      // Assert
-      verify();
-      Assert.assertEquals("mocked call", label.getText());
-   }
-
-   @Test
-   public void checkRPCCallFailure() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      service.sayHello(EasyMock.eq("OCTO"), EasyMock.isA(AsyncCallback.class));
-
-      expectServiceAndCallbackOnFailure(new Exception("Mocked exception"));
-      replay();
-      
-      Assert.assertEquals(null, label.getText());
-
-      // Test
-      // click to call server back
-      Browser.click(button);
-
-      // Assert
-      verify();
-      Assert.assertEquals("Failure : Mocked exception", label.getText());
-   }
-}
-}}}
+```
 
 *{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using EasyMock.
 
