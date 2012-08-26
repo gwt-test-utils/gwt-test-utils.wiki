@@ -10,7 +10,9 @@ Mocking support consists in three main features :
 
 ## Our application code
 
+We will modify the [previous sample]() to use an external object to say hello.
 
+#### qd
 ## Using EasyMock
 
 1. Add the _EasyMock_ maven dependency :
