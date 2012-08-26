@@ -16,7 +16,7 @@ So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declar
 
 In this example, we have a GWT module named `com.googlecode.gwt.test.sample.Sample` with a very simple `SampleView` written with UiBinder.
 
-#### UiBinder file:
+#### SampleView.ui.xml :
 
 ```xml
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
@@ -27,7 +27,7 @@ In this example, we have a GWT module named `com.googlecode.gwt.test.sample.Samp
   </g:HTMLPanel>
 </ui:UiBinder> 
 ```
-#### Java file:
+#### SampleView.java:
 
 ```java
 public class SampleView extends Composite {
