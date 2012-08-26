@@ -15,4 +15,4 @@ public MyGinTest extends GwtTest {
 }
 ```
 
-*That's it !* `GInjectorCreateHandler` will be able to handle your `GinModules` configuration without anything else :-)
+**That's it !** `GInjectorCreateHandler` will be able to handle your `GinModules` configuration without anything else :-)
