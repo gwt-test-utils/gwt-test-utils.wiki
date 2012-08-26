@@ -155,88 +155,74 @@ public class RpcEasyMockSample extends GwtTestWithEasyMock {
 
 * `verify()` will call `EasyMock.verify(..)` on each declared `@Mock` in the test class.
 
-= Unit tests using Mockito =
+## Using Mockito
 
-Now, let's see how we can achieve the same thing using Mockito.
-
-First, you have to add the mockito maven dependency :
-
-{{{
+1. Add the _Mockito_ maven dependency :
+```xml
 <dependency>
-   <groupId>org.mockito</groupId>
-   <artifactId>mockito-core</artifactId>
-   <version>1.8.5</version>
-   <scope>test</scope>
+  <groupId>org.mockito</groupId>
+  <artifactId>mockito-core</artifactId>
+  <version>1.8.5</version>
+  <scope>test</scope>
 </dependency>
-}}}
+```
 
-Things are quite similar, but this time, of course, with a Mockito-like syntax :
+2. In order to use the Mockito mocking framework, your tests need to extend  `GwtTestWithMockito`.
 
-{{{
-public class RPCCompositeTest extends GwtTestWithMockito {
+3. Declare your mock objets using **gwt-test-utils**'s or _Mockito_ `@Mock` annotation.
 
-   @Mock
-   private RCPServiceAsync service;
+```java
+@GwtModule("com.googlecode.gwt.test.sample.MockSample")
+public class RpcMockitoSample extends GwtTestWithMockito {
 
-   private RPCComposite composite;
-
-   @Override
-   public String getModuleName() {
-      // return the full qualifed name of your GWT module
-      return "com.example.mywebapp.GwtTestSample";
-   }
-
-   @Before
-   public void init() throws Exception {
-      composite = new RPCComposite();
-   }
-
-   @Test
-   public void checkRPCCallSuccess() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      doSuccessCallback("mocked call").when(service).sayHello(eq("OCTO"), any(AsyncCallback.class));
-
-      // Test
-      Assert.assertEquals(null, label.getText());
-
-      // click to call server back
-      Browser.click(button);
-
-      // Assert
-      verify(service).sayHello(eq("OCTO"), any(AsyncCallback.class));
-      Assert.assertEquals("mocked call", label.getText());
-   }
-
-   @Test
-   public void checkRPCCallFailure() {
-      //Setup
-      Button button = GwtReflectionUtils.getPrivateFieldValue(composite, "button");
-      Label label = GwtReflectionUtils.getPrivateFieldValue(composite, "label");
-
-      service.sayHello(EasyMock.eq("OCTO"), EasyMock.isA(AsyncCallback.class));
-
-      doFailureCallback(new Exception("Mocked exception")).when(service).sayHello(eq("OCTO"), any(AsyncCallback.class));
-
-      Assert.assertEquals(null, label.getText());
-
-      // Test
-      // click to call server back
-      Browser.click(button);
-
-      // Assert
-      verify(service).sayHello(eq("OCTO"), any(AsyncCallback.class));
-      Assert.assertEquals("Failure : Mocked exception", label.getText());
-   }
+  @Mock
+  private GreetingServiceAsync greetingServiceAsync;
+  
+  @Test
+  public void clickOnButtonShouldDisplayMessageInLabelWhenRpcSuccess() {
+    // Arrange
+    RpcSampleView view = new RpcSampleView();
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // mock service succeed invocation
+    doSuccessCallback("Mocked hello message").when(greetingServiceAsync).greetServer(Mockito.eq("Ben Linus"), Mockito.any(AsyncCallback.class));
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    Mockito.verify(greetingServiceAsync).greetServer(Mockito.eq("Ben Linus"), Mockito.any(AsyncCallback.class));
+    assertThat(view.label).isVisible().textEquals("Mocked hello message");
+  }
+  
+  @Test
+  public void clickOnButtonShouldDisplayErrorInLabelWhenRpcFailure() {
+    // Arrange
+    RpcSampleView view = new RpcSampleView();
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // mock service failed invocation
+    doFailureCallback(new RuntimeException("expected mocked runtime exception")).when(greetingServiceAsync).greetServer(Mockito.eq("Ben Linus"), Mockito.any(AsyncCallback.class));
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    Mockito.verify(greetingServiceAsync).greetServer(Mockito.eq("Ben Linus"), Mockito.any(AsyncCallback.class));
+    assertThat(view.label).isVisible().textEquals("Server error: expected mocked runtime exception");
+  }
+  
 }
-}}}
+```
 
-*{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using Mockito. Both gwt-test-utils or Mockito annotation can be used.
+* `@Mock` tells *gwt-test-utils* to create a mock object using _Mockito_. Both **gwt-test-utils** or _Mockito_ annotation can be used.
 
-*{{{doSuccessCallback(Object result)}}}* tells to make the mocked object return the "result" object as a success response.
+* `doSuccessCallback(Object result)` tells to make the mocked object return the "result" object as a success response.
 
-*{{{doFailureCallback(Throwable t)}}}* tells to make the mocked object return the "t" exception as a failure response.
+* `doFailureCallback(Throwable t)` tells to make the mocked object return the "t" exception as a failure response.
 
-*{{{verify(Object mock)}}}* is a Mockito static method to check a method was actually call with expected parameters.
+* `Mockito.verify(Object mock)` checks the `greetServer()` method was actually called with expected parameters.
