@@ -68,7 +68,8 @@ public class RpcSampleView extends Composite {
 }
 ```
 
-Clicking the button will make a server call, to say hello to "OCTO". As a result, the label is supposed to print "Hello OCTO !" if the server call succeeded, or the error message in case the of a failure. 
+Clicking the button will make a server call through `greetingService.greetServer(...)`. If it goes well, the label would greet him with the text computed server side. Otherwise, the same label would display the thrown error's message.<br/>
+What we want is testing both cases by mocking the RemoteService call.
 
 ## Using EasyMock
 
@@ -84,10 +85,64 @@ Clicking the button will make a server call, to say hello to "OCTO". As a result
 
 2. In order to use the _EasyMock_ mocking framework, your tests need to extend  `GwtTestWithEasyMock`.
 
-3. Declare your mock objets using **gwt-test-utils**'s own `@Mock` annotation.
+3. Declare your mock RemoteService Async interface using **gwt-test-utils**'s own `@Mock` annotation.
 
 ```java
+@GwtModule("com.googlecode.gwt.test.sample.MockSample")
+public class RpcEasyMockSample extends GwtTestWithEasyMock {
 
+  @Mock
+  private GreetingServiceAsync greetingServiceAsync;
+  
+  @Test
+  public void clickOnButtonShouldDisplayMessageInLabelWhenRpcSuccess() {
+    // Arrange
+    RpcSampleView view = new RpcSampleView();
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // expect service invocation
+    greetingServiceAsync.greetServer(EasyMock.eq("Ben Linus"), EasyMock.isA(AsyncCallback.class));
+    expectServiceAndCallbackOnSuccess("Mocked hello message");
+    
+    // EasyMock.replay(..) for every @Mock objects
+    replay();
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    // EasyMock.verify(..) for every @Mock objects
+    verify();
+    assertThat(view.label).isVisible().textEquals("Mocked hello message");
+  }
+  
+  @Test
+  public void clickOnButtonShouldDisplayErrorInLabelWhenRpcFailure() {
+    // Arrange
+    RpcSampleView view = new RpcSampleView();
+    view.textBox.setText("Ben Linus");
+    view.button.setEnabled(true);
+    assertThat(view.label).isNotVisible();
+    
+    // expect service invocation
+    greetingServiceAsync.greetServer(EasyMock.eq("Ben Linus"), EasyMock.isA(AsyncCallback.class));
+    expectServiceAndCallbackOnFailure(new RuntimeException("expected mocked runtime exception"));
+    
+    // EasyMock.replay(..) for every @Mock objects
+    replay();
+    
+    // Act
+    Browser.click(view.button);
+    
+    // Assert
+    // EasyMock.verify(..) for every @Mock objects
+    verify();
+    assertThat(view.label).isVisible().textEquals("Server error: expected mocked runtime exception");
+  }
+  
+}
 ```
 
 *{{{@Mock}}}* tells *gwt-test-utils* to create a mock object using EasyMock.
