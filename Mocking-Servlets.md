@@ -97,7 +97,6 @@ to :
 
 ```java
 assertThat(view.label).isVisible().textEquals("Hello, Ben Linus!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
-  
 ```
 
 **_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-mock)._**
