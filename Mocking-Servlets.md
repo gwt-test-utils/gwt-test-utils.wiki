@@ -7,7 +7,7 @@ The only downside of using **gwt-test-utils** for integration tests is you'll ha
 
 ## Integration test sample
 
-To illustrate how to mock the Servlet API, we'll use exactly the same [sample application](Mocking-RPC-services#Our-application-code) we wrote the illustrate _how to mock RPC services_.
+To illustrate how to mock the Servlet API, we'll use exactly the same [sample application](Mocking-RPC-services#Our-application-code) we wrote to illustrate _how to mock RPC services_.
 
 The only difference will be the test class, which will extends the simple `GwtTest` instead of one of its "Mock" subtype :
 
