@@ -24,4 +24,4 @@
 - [[GWT compatibility]]
 - [[FAQ]]
 - [[Migration to 0.40]]
-- [[Changelog | gtu-Changelog]]
+- [[Changelog | Changelog]]
