@@ -306,7 +306,7 @@
  * Patch DOM to enable ul + li elements creation.
  * Test qui pose pb pour pb @BeforeClass
  * Add WidgetUtils.getIndexInListBox() which is used in AbstractGwtIntegrationShell.selectInListBoxByText new method
- *Add more specific failure messages when clicking disabled or invisible widgets in csv tests.
+ * Add more specific failure messages when clicking disabled or invisible widgets in csv tests.
  * Remove dangerous code, that authorize the execution of code before the "super" call.
  * simplify code of PatchMethod
  * Add test for Patch constructor
