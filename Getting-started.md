@@ -185,7 +185,7 @@ String userAgent = getThreadLocalRequest().getHeader("User-Agent");
 
 ### Mocking javax.servlet API
 
-In some (rare) cases like above, your RemoteServices implementation will need access to the servlet API. When testing such code in a `GwtTest`, mocking those access is mandatory and very easy to do.
+In some cases like above, your RemoteServices implementation will need access to the servlet API. When testing such code in a `GwtTest`, mocking those access is mandatory and very easy to do.
 
 **gwt-test-utils** provides a [ServletMockProvider](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/rpc/ServletMockProvider.java) interface which will be used every time a `RemoteServiceServlet` implementation calls 
 <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalRequest()">getThreadLocalRequest()</a>, <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalResponse()">getThreadLocalResponse()</a> or <a href="http://docs.oracle.com/cd/E17802_01/products/products/servlet/2.3/javadoc/javax/servlet/GenericServlet.html#getServletConfig()">getServletConfig()</a>. Custom implementations of this interface are setted using the protected `setServletMockProvider`method available in your `GwtTest` subclasses.
