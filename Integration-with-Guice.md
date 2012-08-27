@@ -24,7 +24,7 @@ Also note that your RPC servlets will automatically be binded to their correspon
 
 If you want to write a [CSV test scenario](Writing-csv-scenarios) which should be integrated with Guice, just extend `GwtGuiceCsvTest` instead of `GwtGuiceTest` :-) 
 
-You can fork [sample-guice](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-guice) and [sample-guice-csv](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-guice-csv) projects to see complete GWT + Guice applications and how to test them using **gwt-test-utils**.
+_You can fork [sample-guice](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-guice) and [sample-guice-csv](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-guice-csv) projects to see complete GWT + Guice applications and how to test them using **gwt-test-utils**._
 
 ## Overriding default behaviour
 
