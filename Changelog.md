@@ -230,85 +230,85 @@
 
 ### Version 0.13 (GWT 2.0) : _01/06/2010_
 
- * r340 : Patch ClientBundle DataResource
- * r339 : Add a getLogHandler() method which works the same as getLocale() or getCurrentTestedModuleFile()
- * r336 : Refactor replacement
- * r333 : More refactoring
- * r332 : Use getMethodInfo which work on frozen class
- * r331 : Some code simplification
- * r330 : Correct problem with getCurrentTestedModuleFile
- * r329 : Split and rename PatchUtils
- * r328 : Add unique classpool reference
- * r327 : Refactor setCurrentTestedModuleFile
- * r326 : More code organization
- * r325 : Missing added files
- * r324 : Some refactoring and code organization
- * r323 : Some refactoring
- * r322 : Remove commented code
- * r321 : Improve method finding with Dan Diephouse patch
- * r320 : Manage ':' '>' '~' '+' and '-' characters in css style names
- * r319 : Enable @Source to specify an absolute path in specific case
- * r318 : Patch css possible custom methods
- * r317 : Refactor ClientBundle proxy generation mecanism
- * r316 : Patch StyleInjector inject methods
- * r315 : Add unit test on GWT.runAsync
- * r314 : Create new test package for "resources" stuff and start to patch CssResource
- * r313 : Patch ClientBundle TextResource stuff and GWT convinent methods (getModuleName....)
- * r312 : Commit the new framework implementation !
+ * Patch ClientBundle DataResource
+ * Add a getLogHandler() method which works the same as getLocale() or getCurrentTestedModuleFile()
+ * Refactor replacement
+ * More refactoring
+ * Use getMethodInfo which work on frozen class
+ * Some code simplification
+ * Correct problem with getCurrentTestedModuleFile
+ * Split and rename PatchUtils
+ * Add unique classpool reference
+ * Refactor setCurrentTestedModuleFile
+ * More code organization
+ * Missing added files
+ * Some refactoring and code organization
+ * Some refactoring
+ * Remove commented code
+ * Improve method finding with Dan Diephouse patch
+ * Manage ':' '>' '~' '+' and '-' characters in css style names
+ * Enable @Source to specify an absolute path in specific case
+ * Patch css possible custom methods
+ * Refactor ClientBundle proxy generation mecanism
+ * Patch StyleInjector inject methods
+ * Add unit test on GWT.runAsync
+ * Create new test package for "resources" stuff and start to patch CssResource
+ * Patch ClientBundle TextResource stuff and GWT convinent methods (getModuleName....)
+ * Commit the new framework implementation !
 
 ### Version 0.12 (GWT 2.0) : _04/06/2010_
 
- * r289 : Add "assertTrue" and "assertFalse" integration test methods
- * r290 : Rename utils class
- * r291 : Refactor signature
- * r292 : Use sets instead of list
- * r293 : Add cache in ReflectionUtils
- * r295 : Implements parametrized marcros
- * r296 : Change GWT version
- * r297 : Add caching
- * r298 : assertExact doesn't fail anymore when target object is null, in order to test "assertExact;*null*;view/myNullObject"
- * r302 : Fix parametrized macros mecanism
+ * Add "assertTrue" and "assertFalse" integration test methods
+ * Rename utils class
+ * Refactor signature
+ * Use sets instead of list
+ * Add cache in ReflectionUtils
+ * Implements parametrized marcros
+ * Change GWT version
+ * Add caching
+ * assertExact doesn't fail anymore when target object is null, in order to test "assertExact;*null*;view/myNullObject"
+ * Fix parametrized macros mecanism
 
 ### Version 0.10 (GWT 2.0) : _02/24/2010_
 
- * r263 : delete empty packages
- * r262 : delete empty packages
- * r261 : refactor package names and artifactId
- * r260 : remove useless code
- * r257 : Clean and format code
- * r256 : change groupId to com.octo.gwt2.test and version to 0.1-SNAPSHOT
- * r255 : migrate to GWT 2.0 and adapt to work with soft-cu project
+ * delete empty packages
+ * delete empty packages
+ * refactor package names and artifactId
+ * remove useless code
+ * Clean and format code
+ * change groupId to com.octo.gwt2.test and version to 0.1-SNAPSHOT
+ * migrate to GWT 2.0 and adapt to work with soft-cu project
 
 ### Version 0.7 (GWT 1.7) : _01/25/2010_
 
- * r216 : Add override Label mecanism and check getTagName() + as() methods
+ * Add override Label mecanism and check getTagName() + as() methods
 
 ### Version 0.6 (GWT 1.7) : _12/17/2009_
 
- * r203 : Add Octo forge for snapshot deployement. [pkernevez]
- * r204 : add changelog.xsl [bertrand.paquet@gmail.com]
- * r205 : changelog improvment [bertrand.paquet@gmail.com]
- * r206 : use forge.octo.com for releases [bertrand.paquet@gmail.com]
- * r207 : Add and test mouseOver and mouseOut event mecanism [gael.lazzari]
- * r211 : Patch DateBox creation. [gael.lazzari]
+ * Add Octo forge for snapshot deployement.
+ * add changelog.xsl
+ * changelog improvment
+ * use forge.octo.com for releases
+ * Add and test mouseOver and mouseOut event mecanism
+ * Patch DateBox creation.
 
 ### Version 0.5 (GWT 1.7) : _12/02/2009_
 
- * r181 : Refactor Patch mecanism to enable constructor patchs if needed. [gael.lazzari]
- * r182 : write a unit test for the get/setTarget patch and correct implementation [gael.lazzari]
- * r183 : Correct the patchClazz method signature to take a Patch[] argument [gael.lazzari]
- * r184 : Add PatchConstructor mecanism [gael.lazzari]
- * r185 : Rename "PatchGWT.patchClazz" to "PatchGWT.patch" [gael.lazzari]
- * r186 : Add GWTLogHandler interface [bertrand.paquet@gmail.com]
- * r187 : Add a new test with code in patched constructor [gael.lazzari]
- * r188 : Add patch on HeadingElement [gael.lazzari]
- * r189 : Refactor key event simulator, add mock method and Array utils [gael.lazzari]
- * r190 : Patch DOM to enable ul + li elements creation. [gael.lazzari]
- * r191 : Test qui pose pb pour pb @BeforeClass [pkernevez]
- * r192 : Add WidgetUtils.getIndexInListBox() which is used in AbstractGwtIntegrationShell.selectInListBoxByText new method [gael.lazzari]
- * r193 : Add more specific failure messages when clicking disabled or invisible widgets in csv tests. [gael.lazzari]
- * r194 : Remove dangerous code, that authorize the execution of code before the "super" call. [pkernevez]
- * r195 : simplify code of PatchMethod [bertrand.paquet@gmail.com]
- * r196 : Add test for Patch constructor [pkernevez]
- * r197 : Add a space character in the error message when clicking a disabled / invisible widget [gael.lazzari]
- * r198 : Add an explicit error message if getObject() method return null [gael.lazzari]
+ * Refactor Patch mecanism to enable constructor patchs if needed.
+ * write a unit test for the get/setTarget patch and correct implementation
+ * Correct the patchClazz method signature to take a Patch[] argument
+ * Add PatchConstructor mecanism
+ * Rename "PatchGWT.patchClazz" to "PatchGWT.patch"
+ * Add GWTLogHandler interface
+ * Add a new test with code in patched constructor
+ * Add patch on HeadingElement
+ * Refactor key event simulator, add mock method and Array utils
+ * Patch DOM to enable ul + li elements creation.
+ * Test qui pose pb pour pb @BeforeClass
+ * Add WidgetUtils.getIndexInListBox() which is used in AbstractGwtIntegrationShell.selectInListBoxByText new method
+ *Add more specific failure messages when clicking disabled or invisible widgets in csv tests.
+ * Remove dangerous code, that authorize the execution of code before the "super" call.
+ * simplify code of PatchMethod
+ * Add test for Patch constructor
+ * Add a space character in the error message when clicking a disabled / invisible widget
+ * Add an explicit error message if getObject() method return null
