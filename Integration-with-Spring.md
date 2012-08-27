@@ -26,7 +26,7 @@ Also note that your RPC servlets will automatically be binded to their correspon
 
 If you want to write a [CSV test scenario](Writing-csv-scenarios) which should be integrated with Spring, just extend `GwtSpringCsvTest` instead of `GwtSpringTest` :-) 
 
-You can fork *sample-spring* and *sample-spring-csv* in the [samples GitHub repository](https://github.com/gwt-test-utils/gwt-test-utils-samples) to see complete GWT + Guice sample applications and how to test them with **gwt-test-utils**.
+_You can fork [sample-spring](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-spring) and [sample-spring-csv](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-spring-csv) projects to see complete GWT + Spring applications and how to test them using **gwt-test-utils**._
 
 ## Overriding default behaviour 
 
