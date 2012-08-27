@@ -1,4 +1,4 @@
-#### With Maven
+### Using Maven
 
 Simply add the following dependency :
 
@@ -37,7 +37,7 @@ If you need to use one of them, you'll have to add the following repository :
   </repository>
 ```
 
-#### Without Maven 
+### Without Maven 
 
 All artifacts are available in the [Download section](https://github.com/gwt-test-utils/gwt-test-utils/downloads).
 
