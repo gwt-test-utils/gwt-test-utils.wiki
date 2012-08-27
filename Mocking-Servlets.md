@@ -5,7 +5,7 @@ But you also may want to test a more complex system, where a lot of class are in
 
 The only downside of using **gwt-test-utils** for integration tests is you'll have to mock the entire Servlet API. Don't worry, it's quite a simple thing to do ;-)
 
-## Our application code
+## Integration test sample
 
 To illustrate how to mock the Servlet API, we'll use exactly the same [sample application](Mocking-RPC-services#Our-application-code) we wrote the illustrate _how to mock RPC services_.
 
@@ -87,14 +87,17 @@ getThreadLocalRequest().getHeader("User-Agent"); // always returns "mocked-user-
 
 _**Note: gwt-test-utils** comes with a set of mock implementations for most servlet API objects you may want to use to build your mocks: [MockHttpServletRequest](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpServletRequest.java), [MockHttpServletResponse](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpServletResponse.java), [MockHttpSession](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockHttpSession.java), [MockServletConfig](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockServletConfig.java), [MockServletContext](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockServletContext.java), [MockRequestDispatcher](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/web/MockRequestDispatcher.java)._
 
-Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the displayed popup. Change the assertions part of your unit test like this : 
+Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly what should be displayed in the label. Change the assertions part of your unit test which was : 
 
 ```java
-// Assert : Check the dialogbox is shown and its html is like expected
-assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
-assertThat(errorLabel()).isVisible().textEquals("");
-```````
+assertThat(view.label).isVisible().textContains("Hello, Ben Linus!");
+```
 
+to :
+
+```java
+assertThat(view.label).isVisible().textEquals("Hello, Ben Linus!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+  
+```
 
 **_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-mock)._**
