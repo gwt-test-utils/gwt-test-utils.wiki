@@ -190,3 +190,5 @@ public class MockSampleViewWithMockitoTest extends GwtTestWithMockito {
                                                                                                                                                                                   
 
 **Warning** :  mock objects not declared using the `@Mock` annotation (e.g. objects instantiated by calling directly the `Mockito.mock()` method) should be added to the test context using the  `GwtTestWithMocks#addMockedObject()` method.
+
+**_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-mock)._**
