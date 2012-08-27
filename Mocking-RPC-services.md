@@ -226,3 +226,6 @@ public class RpcSampleViewWithMockitoTest extends GwtTestWithMockito {
 * `doFailureCallback(Throwable t)` tells to make the mocked object return the "t" exception as a failure response.
 
 * `Mockito.verify(Object mock)` checks the `greetServer()` method was actually called with expected parameters.
+
+
+**_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-mock)._**
