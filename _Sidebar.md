@@ -24,4 +24,4 @@
 - [[GWT compatibility]]
 - [[FAQ]]
 - [[Migration to 0.40]]
-- [[Changelog | Changelog]]
+- [[Changelog | gwt-test-utils-changelog]]
