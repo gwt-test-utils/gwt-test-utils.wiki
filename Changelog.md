@@ -3,15 +3,22 @@
 * Migration to GitHub
 * New [Assertions API](Assertions-API)
 * Support for Overlay types
+* Support for JsArrayXXX overlay types
 * Full support for Editors
 * Support for AutoBeans
+* [Request 155](http://code.google.com/p/gwt-test-utils/issues/detail?id=155): add support for JUnitParameters
+* Add Servlet API mocks based on spring-test ones (MockHttpServletRequest, MockHttpServletResponse, MockHttpSession, MockServletConfig, etc.)
+* Remove JUnit3 (not working) support and some minor fixes to improve JUnit 4.4 support
 * Add 'target/generated-sources/gwt' as a default 'src-directory'
 * Rename "canDispatchEventsOnDetachedWidgets" feature
 * Support for Event.addNativePreviewHandler(..) : notify native preview handlers while triggering an event through Browser class
 * Fix MockServletProvider
-* Fix [issue
-157](http://code.google.com/p/gwt-test-utils/issues/detail?id=157):
-new Timer implementation based on java.util.Timer
+* Fix [issue 96](http://code.google.com/p/gwt-test-utils/issues/detail?id=96): support for JsonUtils static methods to parse JSON to JavaScriptObject
+* Fix [issue 145](http://code.google.com/p/gwt-test-utils/issues/detail?id=145): add Browser.addText(..) method to add/insert text at ValueBoxBase.getCurrentPos() index and fix Browser.pressKey(..)
+* Fix [issue 149](http://code.google.com/p/gwt-test-utils/issues/detail?id=149): UiBinder support for deprecated "TextBoxBase.setTextAlignment" method
+* Fix [issue 152](http://code.google.com/p/gwt-test-utils/issues/detail?id=152): provide support for GXT MessageBox
+* Fix [issue 154](http://code.google.com/p/gwt-test-utils/issues/detail?id=154): GXT Templates didn't have variables replaced
+* Fix [issue 157](http://code.google.com/p/gwt-test-utils/issues/detail?id=157): new Timer implementation based on java.util.Timer
 
 ### Version 0.39 (GWT 2.4) : _06/23/2012_
 
