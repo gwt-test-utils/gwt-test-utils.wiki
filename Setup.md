@@ -59,19 +59,19 @@ The framework requiers some third-party librairies you should add to your projec
 
 If you are interested in using a java mocking framework, **gwt-test-utils** has been tested with :
 
- * easymock-3.0.jar
- * mockito-core-1.8.5.jar
+ * easymock-3.0+.jar
+ * mockito-core-1.8.5+.jar
 
 If you are interested in testing a GWT + Spring application with **gwt-test-utils**, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
 ##### Additional dependencies for gwt-test-utils-csv :
 
- * antlr-runtime-3.1.1.jar
+ * antlr-runtime-3.1.1+.jar
 
 
 ##### Additional dependencies for gwt-test-utils-gxt2 :
 
- * gxt-2.2.x.jar
+ * gxt-2.2+.jar
 
 ## Running your tests
 
