@@ -127,3 +127,5 @@ public class SampleViewTest extends GwtTest {
 * The `Browser` class provides some helpful methods to simulate user actions, such as click, blur, fillText, etc. More details [here](Using-events).
 
 * `GwtAssertions.assertThat(...)` static methods are an extension of [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which provides fluent assertions for GWT widgets. More details [here](Assertions-API). You may want to import them statically.
+
+**_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample)._**
