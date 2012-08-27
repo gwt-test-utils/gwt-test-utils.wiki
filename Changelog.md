@@ -1,3 +1,18 @@
+### Version 0.40 (GWT 2.4) : _COMING SOON_
+
+* Migration to GitHub
+* New [Assertions API](Assertions-API)
+* Support for Overlay types
+* Full support for Editors
+* Support for AutoBeans
+* Add 'target/generated-sources/gwt' as a default 'src-directory'
+* Rename "canDispatchEventsOnDetachedWidgets" feature
+* Support for Event.addNativePreviewHandler(..) : notify native preview handlers while triggering an event through Browser class
+* Fix MockServletProvider
+* Fix [issue
+157](http://code.google.com/p/gwt-test-utils/issues/detail?id=157):
+new Timer implementation based on java.util.Timer
+
 ### Version 0.39 (GWT 2.4) : _06/23/2012_
 
  * rename 'gwt-test-utils-gxt' artifactId to 'gwt-test-utils-gxt2' and add a new 'gwt-test-utils-gxt3' one
