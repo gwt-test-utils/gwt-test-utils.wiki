@@ -10,11 +10,6 @@ public class GuiceSampleTest extends GwtGuiceTest {
 
   @Inject
   private MyService myService;  
-
-  @Override
-  public String getModuleName() {
-    return "com.googlecode.gwt.test.demo.Application";
-  }
   
   // your test methods go here...
 }
