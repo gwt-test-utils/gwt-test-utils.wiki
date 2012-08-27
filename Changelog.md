@@ -14,6 +14,7 @@
 * Support for Event.addNativePreviewHandler(..) : notify native preview handlers while triggering an event through Browser class
 * Fix MockServletProvider
 * Fix [issue 96](http://code.google.com/p/gwt-test-utils/issues/detail?id=96): support for JsonUtils static methods to parse JSON to JavaScriptObject
+* Close [issue97](http://code.google.com/p/gwt-test-utils/issues/detail?id=97): fixed when implementing Overlay Types support
 * Fix [issue 145](http://code.google.com/p/gwt-test-utils/issues/detail?id=145): add Browser.addText(..) method to add/insert text at ValueBoxBase.getCurrentPos() index and fix Browser.pressKey(..)
 * Fix [issue 149](http://code.google.com/p/gwt-test-utils/issues/detail?id=149): UiBinder support for deprecated "TextBoxBase.setTextAlignment" method
 * Fix [issue 152](http://code.google.com/p/gwt-test-utils/issues/detail?id=152): provide support for GXT MessageBox
