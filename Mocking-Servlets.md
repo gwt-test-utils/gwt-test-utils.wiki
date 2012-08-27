@@ -1,7 +1,7 @@
 In the [previous example](Mocking-RPC-services), we wanted to unit test a GWT view which interacts with the server through a `RemoteService`. It made sense to mock this service in unit tests, where we wanted to test the view behavior only and explicit its interaction with other objects as much as possible.
 
 But you also may want to test a more complex system, where a lot of class are involved. In such cases, we'll speak about writing _integration tests_. <br/>
-**gwt-test-utils** is perfectly suited for integration testing, where its speed compared to a full-stack system (browser + Servlet container) is **amazing**.
+**gwt-test-utils** is perfectly suited for integration testing, where speed is **amazing** compared to a full-stack system test (browser + Servlet container).
 
 The only downside of using **gwt-test-utils** for integration tests is you'll have to mock the entire Servlet API. Don't worry, it's quite a simple thing to do ;-)
 
