@@ -10,25 +10,25 @@
  * Fix 'replace-with' deferred binding support for inner classes
  * Add BeanModelLookupCreateHandler to fix build
  * Add new CellTable methods in Browser
- * Add `Browser.submit(..)` helper method
+ * Add Browser.submit(..) helper method
  * Some cleaning on how event are fired within SimpleEventBus, buffer rpc calls, etc..
- * Fix [issue 116](http://code.google.com/p/gwt-test-utils/issues/detail?id=116) : fix support for @Provides methods with interface type parameters
- * Fix [issue 139](http://code.google.com/p/gwt-test-utils/issues/detail?id=139) : Add the possibility to mock HttpServletRequest, HttpServletResponse, ServletConfig and ServletContext through ServletMockProvider
- * Fix [issue 144](http://code.google.com/p/gwt-test-utils/issues/detail?id=144) : DeferredReplaceWithCreateHandler didn't correctly handle inner classes
+ * Fix [issue 116](http://code.google.com/p/gwt-test-utils/issues/detail?id=116): fix support for @Provides methods with interface type parameters
+ * Fix [issue 139](http://code.google.com/p/gwt-test-utils/issues/detail?id=139): Add the possibility to mock HttpServletRequest, HttpServletResponse, ServletConfig and ServletContext through ServletMockProvider
+ * Fix [issue 144](http://code.google.com/p/gwt-test-utils/issues/detail?id=144): DeferredReplaceWithCreateHandler didn't correctly handle inner classes
  * Fix uibinder test resource
 
 ### Version 0.38 (GWT 2.4) : _04/02/2012_
 
  * change groupId to com.googlecode.gwt-test-utils and deploy on Maven Central
  * rename all package to "com.googlecode.xxx"
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=132 issue 132] : fix PlaceHistoryMapperCreateHandler
+ * Fix [issue 132](http://code.google.com/p/gwt-test-utils/issues/detail?id=132): fix PlaceHistoryMapperCreateHandler
  * Fix support for provided @UiFied
 
-* Version 0.37 (GWT 2.4)  : _04/02/2012_ *
+### Version 0.37 (GWT 2.4)  : _04/02/2012_
 
  * Maven Central release tentative
 
-* Version 0.36 (GWT 2.4) : _03/23/2012_ *
+### Version 0.36 (GWT 2.4) : _03/23/2012_
 
  * New GwtFinder API to be able to find attached Widgets by id, text, html, introspection path...
  * Reduce de memory footprint of gwt-test-utils by cleaning the DOM heriarchy after each test
@@ -36,40 +36,40 @@
  * Improvements on Browser class
  * Improvements on the CSV API
  * Implement requested feature 46 : provide support for PlaceHistoryMapper
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=104 issue 104] & [http://code.google.com/p/gwt-test-utils/issues/detail?id=105 105] : Gin support attempts to bind a Provider, and Guice complains
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=106 issue 106] : Support for @UiTemplate
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=110 issue 110] : Refactor the computing mechanism of resources relative URL
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=112 issue 112] : ignore XML namespaces while parsing XML with DOM (.gwt.xml and web.xml files)
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=113 issue 113] : implement JSONObject.toString()
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=114 issue 114] : handle @Source path relative to the classpath
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=117 issue 117] : Improve support for Window.Location and History
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=119 issue 119] : provide support for Grid UiBinding
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=122 issue 122] : don't substitute IsSerializable with Serializable when a class implements both interfaces
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=124 issue 124] : enable creation of Resources with multiple @Source paths
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=127 issue 127] : support for RepeatingCommand in Scheduler
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=129 issue 129] : implement support for @UiChild
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=130 issue 130] : patch gxt CSS class
+ * Fix [issue 104](http://code.google.com/p/gwt-test-utils/issues/detail?id=104) & [105](http://code.google.com/p/gwt-test-utils/issues/detail?id=105): Gin support attempts to bind a Provider, and Guice complains
+ * Fix [issue 106](http://code.google.com/p/gwt-test-utils/issues/detail?id=106): Support for @UiTemplate
+ * Fix [issue 110](http://code.google.com/p/gwt-test-utils/issues/detail?id=110): Refactor the computing mechanism of resources relative URL
+ * Fix [issue 112](http://code.google.com/p/gwt-test-utils/issues/detail?id=112): ignore XML namespaces while parsing XML with DOM (.gwt.xml and web.xml files)
+ * Fix [issue 113](http://code.google.com/p/gwt-test-utils/issues/detail?id=113): implement JSONObject.toString()
+ * Fix [issue 114](http://code.google.com/p/gwt-test-utils/issues/detail?id=114): handle @Source path relative to the classpath
+ * Fix [issue 117](http://code.google.com/p/gwt-test-utils/issues/detail?id=117): Improve support for Window.Location and History
+ * Fix [issue 119](http://code.google.com/p/gwt-test-utils/issues/detail?id=119): provide support for Grid UiBinding
+ * Fix [issue 122](http://code.google.com/p/gwt-test-utils/issues/detail?id=122): don't substitute IsSerializable with Serializable when a class implements both interfaces
+ * Fix [issue 124](http://code.google.com/p/gwt-test-utils/issues/detail?id=124): enable creation of Resources with multiple @Source paths
+ * Fix [issue 127](http://code.google.com/p/gwt-test-utils/issues/detail?id=127): support for RepeatingCommand in Scheduler
+ * Fix [issue 129](http://code.google.com/p/gwt-test-utils/issues/detail?id=129): implement support for @UiChild
+ * Fix [issue 130](http://code.google.com/p/gwt-test-utils/issues/detail?id=130): patch gxt CSS class
  * Fix support of RadioButton in radiogroup
 
 ### Version 0.35 (GWT 2.4) : _01/15/2012_
 
  * Full support for CellList, CellTable and DataGrid. 
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=74 issue 74] : provide support for GWT JSON API
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=75 issue 75] : events were not dispatched on some widgets which are not attached to the DOM
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=76 issue 76] : mocked element didn't have an initialized PropertyContainer
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=77 issue 77] : apply ServletDefinitionReader patch to improve Guice errors stacktrace
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=79 issue 79] : patch Dictionary
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=81 issue 81] : enable gxt-uibinder
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=82 issue 82] : Patch XT WidgetComponent setParent method
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=83 issue 83] : add URL.encodePathSegmentImpl, add support for setting the url used by Location, add missing XMLParserImpl methods: createTextNode, getOwnerDocument, setAttribute
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=84 issue 84] : support UiBinder CellPanel and 'ui:import' tags.
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=87 issue 87] : refactor UiBinder classes so that each UiBinderTag can retrieve ui:resource references, improve Resource support (when a Resource interface extends more than one other interfaces) and fix all AssertionErrors
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=88 issue 88] : Better HTML attribute support
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=90 issue 90] : add support for i18n @Key
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=93 issue 93] : allow the same gwt-test-utils.properties configuration file to be process more than once by ignoring duplicated properties
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=98 issue 98] : Improve GwtReflectionUtils.findMethod to be able to retrieve method with primitive types
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=100 issue 100] : Update javassist dependency
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=101 issue 101] : add support for UiBinder LayoutPanel, StackLayoutPanel, SplitLayoutPanel, MenuBar and MenuItem. Ignore external DTD while parsing XML with DOM
+ * Fix [issue 74](http://code.google.com/p/gwt-test-utils/issues/detail?id=74): provide support for GWT JSON API
+ * Fix [issue 75](http://code.google.com/p/gwt-test-utils/issues/detail?id=75): events were not dispatched on some widgets which are not attached to the DOM
+ * Fix [issue 76](http://code.google.com/p/gwt-test-utils/issues/detail?id=76): mocked element didn't have an initialized PropertyContainer
+ * Fix [issue 77](http://code.google.com/p/gwt-test-utils/issues/detail?id=77): apply ServletDefinitionReader patch to improve Guice errors stacktrace
+ * Fix [issue 79](http://code.google.com/p/gwt-test-utils/issues/detail?id=79): patch Dictionary
+ * Fix [issue 81](http://code.google.com/p/gwt-test-utils/issues/detail?id=81): enable gxt-uibinder
+ * Fix [issue 82](http://code.google.com/p/gwt-test-utils/issues/detail?id=82): Patch XT WidgetComponent setParent method
+ * Fix [issue 83](http://code.google.com/p/gwt-test-utils/issues/detail?id=83): add URL.encodePathSegmentImpl, add support for setting the url used by Location, add missing XMLParserImpl methods: createTextNode, getOwnerDocument, setAttribute
+ * Fix [issue 84](http://code.google.com/p/gwt-test-utils/issues/detail?id=84): support UiBinder CellPanel and 'ui:import' tags.
+ * Fix [issue 87](http://code.google.com/p/gwt-test-utils/issues/detail?id=87): refactor UiBinder classes so that each UiBinderTag can retrieve ui:resource references, improve Resource support (when a Resource interface extends more than one other interfaces) and fix all AssertionErrors
+ * Fix [issue 88](http://code.google.com/p/gwt-test-utils/issues/detail?id=88): Better HTML attribute support
+ * Fix [issue 90](http://code.google.com/p/gwt-test-utils/issues/detail?id=90): add support for i18n @Key
+ * Fix [issue 93](http://code.google.com/p/gwt-test-utils/issues/detail?id=93): allow the same gwt-test-utils.properties configuration file to be process more than once by ignoring duplicated properties
+ * Fix [issue 98](http://code.google.com/p/gwt-test-utils/issues/detail?id=98): Improve GwtReflectionUtils.findMethod to be able to retrieve method with primitive types
+ * Fix [issue 100](http://code.google.com/p/gwt-test-utils/issues/detail?id=100): Update javassist dependency
+ * Fix [issue 101](http://code.google.com/p/gwt-test-utils/issues/detail?id=101): add support for UiBinder LayoutPanel, StackLayoutPanel, SplitLayoutPanel, MenuBar and MenuItem. Ignore external DTD while parsing XML with DOM
 
 ### Version 0.34 (GWT 2.4) : _09/18/2011_
 
@@ -78,30 +78,30 @@
 ### Version 0.33 (GWT 2.3) : _09/18/2011_
 
  * Support for Guice & GIN ! If you're interested in those features, you should read the related wiki pages in the User Guide
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=51 issue 51] : better Generator 'replace-with' support
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=70 issue 70]: Replace HTMLParser library with NekoHTML which is packaged in gwt-dev.jar
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=72 issue 72]: GXT's BeanModelFactory not testable
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=73 issue 73]: Provide support for IsWidget in UiBinder
+ * Fix [issue 51](http://code.google.com/p/gwt-test-utils/issues/detail?id=51): better Generator 'replace-with' support
+ * Fix [issue 70](http://code.google.com/p/gwt-test-utils/issues/detail?id=70): Replace HTMLParser library with NekoHTML which is packaged in gwt-dev.jar
+ * Fix [issue 72](http://code.google.com/p/gwt-test-utils/issues/detail?id=72): GXT's BeanModelFactory not testable
+ * Fix [issue 73](http://code.google.com/p/gwt-test-utils/issues/detail?id=73): Provide support for IsWidget in UiBinder
 
 ### Version 0.32 (GWT 2.3) : _08/29/2011_
 
  * Browser class now bubbles dispatched events
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=51 issue 51] : Add support for custom deferred binding
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=55 issue 55] : Event type touchmove not supported
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=56 issue 56] : Cannot fire event with mouse position
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=57 issue 57] : Improve implementation of 'ui:image', 'ui:style' and 'ui:data'
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=58 issue 58] : Add support for JUnit 3 & 4 TestSuite
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=59 issue 59] : Improve LocalizableCreateHandler stacktrace.
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=60 issue 60] : gwt-test-utils doesn't include the default 'client' path in classes to patch
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=61 issue 61] : Dispatching event on any SimplePanel returns a NPE
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=62 issue 62] : LocalizableResourcesInvocationHandler doesn't support SafeHtml return type
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=63 issue 63] : GWT DOM issue
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=64 issue 64] : Patch for DOMImpl.hasAttribute() is missing
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=65 issue 65] : Patch for DOMImpl.getEventListener() is missing
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=66 issue 66] : Event fired twice on Composite
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=67 issue 67] : Fix DOMImpl.isOrHasChild() implementation
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=68 issue 68] : JavaScriptObject is missing creation functions
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=69 issue 69] : NPE in CookiePatcher 
+ * Fix [issue 51](http://code.google.com/p/gwt-test-utils/issues/detail?id=51): Add support for custom deferred binding
+ * Fix [issue 55](http://code.google.com/p/gwt-test-utils/issues/detail?id=55): Event type touchmove not supported
+ * Fix [issue 56](http://code.google.com/p/gwt-test-utils/issues/detail?id=56): Cannot fire event with mouse position
+ * Fix [issue 57](http://code.google.com/p/gwt-test-utils/issues/detail?id=57): Improve implementation of 'ui:image', 'ui:style' and 'ui:data'
+ * Fix [issue 58](http://code.google.com/p/gwt-test-utils/issues/detail?id=58): Add support for JUnit 3 & 4 TestSuite
+ * Fix [issue 59](http://code.google.com/p/gwt-test-utils/issues/detail?id=59): Improve LocalizableCreateHandler stacktrace.
+ * Fix [issue 60](http://code.google.com/p/gwt-test-utils/issues/detail?id=60): gwt-test-utils doesn't include the default 'client' path in classes to patch
+ * Fix [issue 61](http://code.google.com/p/gwt-test-utils/issues/detail?id=61): Dispatching event on any SimplePanel returns a NPE
+ * Fix [issue 62](http://code.google.com/p/gwt-test-utils/issues/detail?id=62): LocalizableResourcesInvocationHandler doesn't support SafeHtml return type
+ * Fix [issue 63](http://code.google.com/p/gwt-test-utils/issues/detail?id=63): GWT DOM issue
+ * Fix [issue 64](http://code.google.com/p/gwt-test-utils/issues/detail?id=64): Patch for DOMImpl.hasAttribute() is missing
+ * Fix [issue 65](http://code.google.com/p/gwt-test-utils/issues/detail?id=65): Patch for DOMImpl.getEventListener() is missing
+ * Fix [issue 66](http://code.google.com/p/gwt-test-utils/issues/detail?id=66): Event fired twice on Composite
+ * Fix [issue 67](http://code.google.com/p/gwt-test-utils/issues/detail?id=67): Fix DOMImpl.isOrHasChild() implementation
+ * Fix [issue 68](http://code.google.com/p/gwt-test-utils/issues/detail?id=68): JavaScriptObject is missing creation functions
+ * Fix [issue 69](http://code.google.com/p/gwt-test-utils/issues/detail?id=69): NPE in CookiePatcher 
 
 ### Version 0.31 (GWT 2.3) : _07/22/2011_
 
@@ -109,9 +109,9 @@
  * Support for CellList
  * Begin support for CellTable
  * Fix a bug with checkbox, which could be clicked although it was disabled
- * Fix [issue http://code.google.com/p/gwt-test-utils/issues/detail?id=52 issue 52]
- * Fix [issue http://code.google.com/p/gwt-test-utils/issues/detail?id=53 issue 53]
- * Enhancement : [http://code.google.com/p/gwt-test-utils/issues/detail?id=54 request 54]
+ * Fix [issue 52](issue http://code.google.com/p/gwt-test-utils/issues/detail?id=52)
+ * Fix [issue 53](issue http://code.google.com/p/gwt-test-utils/issues/detail?id=53)
+ * Enhancement : [request 54](http://code.google.com/p/gwt-test-utils/issues/detail?id=54)
  * Improve UiBinder support
  * Improve DOM event support
  * Improve some internal code
@@ -133,17 +133,17 @@
  * change the use abstract GwtTest.getModuleName() method, which is now the equivalent of GWTTestCase.getModuleName() Implementations are now expected expected to return the fully qualified name of the tested GWT module. 
  * gwt-test-utils now needs a META-INF/gwt-test-utils.properties file in the test classpath, with at least the .gwt.xml module configuration file declarations.
  * gwt-test-utils now read RemoteService mappings from 'servlet' elements in your .gwt.xml files, or directly in web.xml if necessary.
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=32  issue 32]
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=33  issue 33]
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=34  issue 34]
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=35  issue 35]
+ * Fix [issue 32](http://code.google.com/p/gwt-test-utils/issues/detail?id=32)
+ * Fix [issue 33](http://code.google.com/p/gwt-test-utils/issues/detail?id=33)
+ * Fix [issue 34](http://code.google.com/p/gwt-test-utils/issues/detail?id=34)
+ * Fix [issue 35](http://code.google.com/p/gwt-test-utils/issues/detail?id=35)
  * A lot of internal refactor for you to fork gwt-test-utils easier ;-)
 
 ### Version 0.27 (GWT 2.2) : _03/30/2011_
 
  * possibility to use Mockito over Easymock for mocking. Wiki pages which explain Mocking in gwt-test-utils have been updated (here and here).
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=29 issue 29]
- * Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=22 issue 22] (again)
+ * Fix [issue 29](http://code.google.com/p/gwt-test-utils/issues/detail?id=29)
+ * Fix [issue 22](http://code.google.com/p/gwt-test-utils/issues/detail?id=22) (again)
  * Code-style change : we have adopt the eclipse formatter provided by the GWT development team
 
 ### Version 0.26 (GWT 2.2) : _03/30/2011_
@@ -159,74 +159,74 @@
 
 ### Version 0.24 (GWT 2.1) : _01/24/2011_
 
- * r606 : Fix Element getInnerText and getInnerHTML method : they should never return null, but an empty string instead
- * r609 : Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=22 issue 22] : parse the HTML Host page, which is provided be overriding the getHostPagePath() method in AbstractGwtConfigurableTest and update demo
- * r610 : Some code cleanup and refactor the demo UI to be more elegant
+ * Fix Element getInnerText and getInnerHTML method : they should never return null, but an empty string instead
+ * Fix [issue 22](http://code.google.com/p/gwt-test-utils/issues/detail?id=22): parse the HTML Host page, which is provided be overriding the getHostPagePath() method in AbstractGwtConfigurableTest and update demo
+ * Some code cleanup and refactor the demo UI to be more elegant
 
 ### Version 0.23 (GWT 2.1) :  _01/10/2011_
  
- * r602 : remove some useless code
- * r601 : Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=21 issue 21] : handle Element.getPropertyString nicely : it should have never return null value
- * r600 : fillText method factorization
- * r599 : Migration to GWT 2.1.0 and first adaptations
- * r597 : Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=17 issue 17] : patch Navigator
- * r593 : Some refactor and fix problem with the serialization of transient fields with gwt rpc serialzation mecanism
- * r592 : Fix the Document.getElementById method to retrieve a body's child element and test the Label.wrap method
- * r591 : Add "org.springframework" to the list of package from which classes should not be loaded by the gwt-test-utils classloader
- * r590 : Fix bug on multiple clicks on the same radiobutton, which use update the radioButton.getValue() property (not expected).
- * r589 : Fix [http://code.google.com/p/gwt-test-utils/issues/detail?id=15  issue 15] : handle the FormPanel.removeFromParent() nicely
- * r574 : Moved mock operations (replay(), verify(), etc.) from MockCreateHandler to AbstractGwtEasyMockTest
+ * remove some useless code
+ * Fix [issue 21](http://code.google.com/p/gwt-test-utils/issues/detail?id=21): handle Element.getPropertyString nicely : it should have never return null value
+ * fillText method factorization
+ * Migration to GWT 2.1.0 and first adaptations
+ * Fix [issue 17](http://code.google.com/p/gwt-test-utils/issues/detail?id=17): patch Navigator
+ * Some refactor and fix problem with the serialization of transient fields with gwt rpc serialzation mecanism
+ * Fix the Document.getElementById method to retrieve a body's child element and test the Label.wrap method
+ * Add "org.springframework" to the list of package from which classes should not be loaded by the gwt-test-utils classloader
+ * Fix bug on multiple clicks on the same radiobutton, which use update the radioButton.getValue() property (not expected).
+ * Fix [issue 15](http://code.google.com/p/gwt-test-utils/issues/detail?id=15): handle the FormPanel.removeFromParent() nicely
+ * Moved mock operations (replay(), verify(), etc.) from MockCreateHandler to AbstractGwtEasyMockTest
 
 
 ### Version 0.17 (GWT 2.0) : _07/29/2010_
 
- * r393 : Add some utility methods
- * r394 : Remove code warnings
- * r396 : Fix isNotVisible CSV integration test method
- * r397 : Refactor i18n Constants patching mecanism
- * r398 : More refactor on i18n Constants patching mecanism
- * r399 : More refactor on i18n Constants patching mecanism : handle all possible function return type : String, String[], Map, boolean, int, double & float
- * r400 : Patch ConstantsWithLookup mecanism
- * r401 : Refactor scan-package mechanism : assert declared package will be scan only once
- * r402 : Patch GWT i18n Constants mecansim
- * r403 : Some improvements on CSS parsing mechanism
+ * Add some utility methods
+ * Remove code warnings
+ * Fix isNotVisible CSV integration test method
+ * Refactor i18n Constants patching mecanism
+ * More refactor on i18n Constants patching mecanism
+ * More refactor on i18n Constants patching mecanism : handle all possible function return type : String, String[], Map, boolean, int, double & float
+ * Patch ConstantsWithLookup mecanism
+ * Refactor scan-package mechanism : assert declared package will be scan only once
+ * Patch GWT i18n Constants mecansim
+ * Some improvements on CSS parsing mechanism
 
 ### Version 0.16 (GWT 2.0): _07/16/2010_
 
- * r378 : Add Reflection method utility : callPrivateMethod
- * r379 : Add a @CsvMethod markup annotation for CSV tests
- * r380 : add assertBiggerThan and assertSmallerThan CSV methods
- * r381 : Some cleaning in csv test methods and enable space in XPath Label Lexer 
- * r382 : Refactor some csv test and utility methods
+ * Add Reflection method utility : callPrivateMethod
+ * Add a @CsvMethod markup annotation for CSV tests
+ * add assertBiggerThan and assertSmallerThan CSV methods
+ * Some cleaning in csv test methods and enable space in XPath Label Lexer 
+ * Refactor some csv test and utility methods
 
 ### Version 0.15 (GWT 2.0) : _07/01/2010_
 
- * r368 : Refactor CSV test macros detection system (use separate folder and a fileName pattern)
- * r369 : Patch CssRessource : enable style which are applied on a specific DOM element only
- * r370 : Refactor CSV Directory and CSV Macros localization system
- * r371 : Add tests on specific CSV macros loading system
- * r372 : delegate cglib and easymock classes loading to the parent classloader
- * r373 : Escape special characters (\n, \t...) for integration tests String comparisons
- * r374 : Manage null and empty input when resolving backslash
+ * Refactor CSV test macros detection system (use separate folder and a fileName pattern)
+ * Patch CssRessource : enable style which are applied on a specific DOM element only
+ * Refactor CSV Directory and CSV Macros localization system
+ * Add tests on specific CSV macros loading system
+ * delegate cglib and easymock classes loading to the parent classloader
+ * Escape special characters (\n, \t...) for integration tests String comparisons
+ * Manage null and empty input when resolving backslash
 
 ### Version 0.14 (GWT 2.0) : _06/15/2010_
 
- * r347 : Add more patches to respect DOM hierarchy
- * r349 : Add a cache mecanism for properties file reading mecanism
- * r351 : Merge noBootstrap branch into trunk
- * r352 : Pom refactoring
- * r353 : Move test resource to src/test/resource
- * r354 : New configuration system
- * r355 : Refactor exception handler
- * r356 : Some minor adaptation
- * r357 : Code formatting
- * r358 : Refactor logging
- * r359 : Correct problem with space in paths
- * r360 : Lower logger level
- * r361 : Space in directory problem
- * r362 : Patch CssResource ensureInjected() method
- * r363 : Avoid dependency to JDK 1.6 (load properties with Reader)
- * r364 : Avoid dependency to JDK 1.6 (load properties with Reader)
+ * Add more patches to respect DOM hierarchy
+ * Add a cache mecanism for properties file reading mecanism
+ * Merge noBootstrap branch into trunk
+ * Pom refactoring
+ * Move test resource to src/test/resource
+ * New configuration system
+ * Refactor exception handler
+ * Some minor adaptation
+ * Code formatting
+ * Refactor logging
+ * Correct problem with space in paths
+ * Lower logger level
+ * Space in directory problem
+ * Patch CssResource ensureInjected() method
+ * Avoid dependency to JDK 1.6 (load properties with Reader)
+ * Avoid dependency to JDK 1.6 (load properties with Reader)
 
 ### Version 0.13 (GWT 2.0) : _01/06/2010_
 
