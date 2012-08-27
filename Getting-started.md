@@ -174,7 +174,7 @@ Don't worry, the thrown `GwtTestRpcException` was expected ;-) Have a look at th
 **_"Illegal call to com.example.mywebapp.server.GreetingServiceImpl.getServletConfig() : 
 You have to set a valid ServletMockProvider instance through GwtTestSamleTest.setServletMockProvider(..) method."_**
 
-And have a look at the `GreetingServiceImpl.greetServer(..)` implementation, especially those two lines : 
+In `GreetingServiceImpl.greetServer(...)` implementation, we have those two lines : 
 
 ```java
 String serverInfo = getServletContext().getServerInfo();
