@@ -9,7 +9,7 @@ The only downside of using **gwt-test-utils** for integration tests is you'll ha
 
 To illustrate how to mock the Servlet API, we'll use exactly the same [sample application](Mocking-RPC-services#Our-application-code) we wrote to illustrate _how to mock RPC services_.
 
-The only difference will be the test class, which will extends the simple `GwtTest` instead of one of its "Mock" subtype :
+The only difference will be the test class, which will extend the simple `GwtTest` instead of one of its "Mock" subtype :
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.MockSample")
@@ -43,7 +43,7 @@ String serverInfo = getServletContext().getServerInfo();
 String userAgent = getThreadLocalRequest().getHeader("User-Agent");
 ```
 
-In case where a `RemoteService` implementation needs an access to the current `ServletConfig`, `HttpServletRequest` or `HttpServletResponse`, you'll need return a mock.
+Like explained earlier, whenever a `RemoteService` implementation needs an access to the current `ServletConfig`, `HttpServletRequest` or `HttpServletResponse`, you'll need return a mock.
 
 **gwt-test-utils** provides a [ServletMockProvider](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/rpc/ServletMockProvider.java) interface which will be used every time a `RemoteServiceServlet` implementation calls 
 <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalRequest()">getThreadLocalRequest()</a>, <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/server/rpc/AbstractRemoteServiceServlet.html#getThreadLocalResponse()">getThreadLocalResponse()</a> or <a href="http://docs.oracle.com/cd/E17802_01/products/products/servlet/2.3/javadoc/javax/servlet/GenericServlet.html#getServletConfig()">getServletConfig()</a>. Custom implementations of this interface are setted using the protected `setServletMockProvider`method available in your `GwtTest` subclasses.
