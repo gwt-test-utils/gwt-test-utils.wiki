@@ -3,7 +3,7 @@
 ### User Guide
 - [[Setup gwt-test-utils | Setup]]
 - [[Unit testing basics]]
-- [[Using events]]
+- [[Browser simulation]]
 - [[Assertions API]]
 - [[Accessing widgets]]
 - [[Mocking]]
