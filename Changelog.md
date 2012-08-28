@@ -8,6 +8,7 @@
 * Support for AutoBeans
 * [Request 155](http://code.google.com/p/gwt-test-utils/issues/detail?id=155): add support for JUnitParameters
 * Add Servlet API mocks based on spring-test ones (MockHttpServletRequest, MockHttpServletResponse, MockHttpSession, MockServletConfig, etc.)
+* Add BrowserSimulator mechanism to be able to manually trigger browser's event loop end
 * Remove JUnit3 (not working) support and some minor fixes to improve JUnit 4.4 support
 * Add 'target/generated-sources/gwt' as a default 'src-directory'
 * Rename "canDispatchEventsOnDetachedWidgets" feature
