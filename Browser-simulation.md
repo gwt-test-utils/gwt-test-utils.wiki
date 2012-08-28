@@ -1,21 +1,22 @@
 In UI tests, you'll probably want to check that expected behaviors do occur when the user interacts with the UI components, like clicking on a button or filling a text box.
 
-**gwt-test-utils** provides ways to simulate this user interaction and the corresponding DOM events.
+**gwt-test-utils** provides ways to simulate this user interaction and the corresponding DOM events. So let's talk about how a web browser is simulated !
 
 ## Using predefined events
 
-In this example, we want to test that something occurs when the user clicks on a button. We can achieve this by simulating the DOM 'click' event using the static method `Browser.click()`:
+In the [previous sample](Unit-testing-basics), we wanted to test that something occurs when the user fills the textBox and then clicks on the button. We can achieve this by simulating the 'fill text' action and a DOM 'click' event using the static methods `Browser.fillText()` and `Browser.click()`:
 
 ```java
 @Test
 public void clickOnButtonShouldDisplayMessageInLabel() {
   // Arrange
   SampleView view = new SampleView();
-  view.textBox.setText("Ben Linus");
-  view.button.setEnabled(true);
-  assertThat(view.label).isNotVisible();
+  // ensure the widgets state at init
+    assertThat(view.label).isNotVisible();
+    assertThat(view.button).isVisible().isNotEnabled();
   
-  // Act
+  // Act  
+  Browser.fillText(view.textBox, "Ben Linu");
   Browser.click(view.button);
   
   // Assert: label should be visible and filled
