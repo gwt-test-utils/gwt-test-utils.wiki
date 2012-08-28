@@ -4,7 +4,7 @@ In UI tests, you'll probably want to check that expected behaviors do occur when
 
 ## Using predefined events
 
-In the [previous sample](Unit-testing-basics), we wanted to test that something occurs when the user fills the textBox and then clicks on the button. We can achieve this by simulating the 'fill text' action and a DOM 'click' event using the static methods `Browser.fillText()` and `Browser.click()`:
+In the [previous sample](Unit-testing-basics), we wanted to test that a message is displayed when the user fills the textbox and then clicks on the button. We can achieve this by simulating the 'fill text' action and a DOM 'click' event using the static methods `Browser.fillText()` and `Browser.click()`:
 
 ```java
 @Test
@@ -12,19 +12,20 @@ public void clickOnButtonShouldDisplayMessageInLabel() {
   // Arrange
   SampleView view = new SampleView();
   // ensure the widgets state at init
-    assertThat(view.label).isNotVisible();
-    assertThat(view.button).isVisible().isNotEnabled();
+  assertThat(view.label).isNotVisible();
+  assertThat(view.button).isVisible().isNotEnabled();
   
   // Act  
-  Browser.fillText(view.textBox, "Ben Linu");
+  Browser.fillText(view.textBox, "Jack Shephard");
+  // the button should be enabled now
   Browser.click(view.button);
   
   // Assert: label should be visible and filled
-  assertThat(view.label).isVisible().textEquals("Hello Ben Linus");
+  assertThat(view.label).isVisible().textEquals("Hello Jack Shephard");
 }
 ```
 
-`Browser` provides many predefined methods to simulate various events, like `blur()`, `change()`, `fillText`, etc.
+`Browser` provides many predefined methods to simulate various events, like `blur()`, `change()`, etc.
 
 ## Using custom events
 
@@ -70,3 +71,7 @@ public void setupBrowser() {
 ```
 
 Just keep in mind this feature is reseted to `true` between each tests.
+
+## Browser's event loop simulation
+
+TODO
