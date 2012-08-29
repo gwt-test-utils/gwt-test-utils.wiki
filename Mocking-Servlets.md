@@ -53,27 +53,36 @@ Here is you to setup a simple ServletMockProvider in the `RpcSampleViewMockingSe
 ```java
 @Before
 public void before() {
-  // use the provided adapter to implement only the methods you need for your test
-  setServletMockProvider(new ServletMockProviderAdapter() {
+
+  /** Servlet API mock helpers from gwt-test-utils **/
+  private MockServletConfig mockConfig;
+  private MockHttpServletRequest mockRequest;
   
-    @Override
-    public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
-      // mock the serverInfo in ServerConfig
-      MockServletContext context = new MockServletContext();
-      context.setServerInfo("mocked-server-info");
-      
-      return new MockServletConfig(context);
-    }
+  @Before
+  public void before() {
+    // create the ServletConfig object using gwt-test-utils web mock helper
+    MockServletContext context = new MockServletContext();
+    context.setServerInfo("mocked-server-info");
+    this.mockConfig = new MockServletConfig(context);
     
-    @Override
-    public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
-      // mock the user-agent header in HttpServletRequest
-      MockHttpServletRequest mock = new MockHttpServletRequest();
-      mock.addHeader("User-Agent", "mocked-user-agent");
+    // same thing for HttpServletRequest
+    this.mockRequest = new MockHttpServletRequest();
+    this.mockRequest.addHeader("User-Agent", "mocked-user-agent");
+    
+    // use the provided adapter to implement only the methods you need for your test
+    setServletMockProvider(new ServletMockProviderAdapter() {
+    
+      @Override
+      public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
+        return this.mockConfig;
+      }
       
-      return mock;
-    }
-  });
+      @Override
+      public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
+        return this.mockRequest;
+      }
+    });
+  }
   
 }
 ```
