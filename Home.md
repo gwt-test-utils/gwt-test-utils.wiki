@@ -12,7 +12,7 @@ _The following documentation is based on many code samples available on the [gwt
 ## User Guide
 1. [[Setup gwt-test-utils | Setup]]
 2. [[Unit testing basics]]
-3. [[Using events]]
+3. [[Browser simulation]]
 4. [[Assertions API]]
 5. [[Accessing widgets]]
 6. [[Mocking]]
