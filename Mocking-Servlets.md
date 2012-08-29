@@ -74,12 +74,12 @@ public void before() {
     
       @Override
       public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
-        return this.mockConfig;
+        return mockConfig;
       }
       
       @Override
       public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
-        return this.mockRequest;
+        return mockRequest;
       }
     });
   }
