@@ -1,4 +1,4 @@
-### Version 0.40 (GWT 2.4) : _COMING SOON_
+### Version 0.40 (GWT 2.4) : _08/29/2012_
 
 * Migration to GitHub
 * New [Assertions API](Assertions-API)
