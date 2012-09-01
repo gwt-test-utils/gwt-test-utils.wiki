@@ -101,3 +101,7 @@ public class CustomAssertions {
 
 }
 ```
+
+Using this new `assertThat` method, you'll be able combine the `isValid` method with other assertion methods implemented in `BaseTextBoxAssert`and its super classes.
+
+The base class for every _XxxAssert_ type is [GwtGenericAssert](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/assertions/GwtGenericAssert.java), where you'll find some uselfull helper methods to build assertion errors, like `failWithMessage` we used in the sample.
