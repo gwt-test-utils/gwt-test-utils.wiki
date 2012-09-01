@@ -128,7 +128,7 @@ public class GwtTestSampleTest extends GwtTest {
   *  You can use the ```GwtFinder.object(...)``` API to retrieve Widget instances very easily, based on their DOM id for example.
   * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the awesome [fest-assert](https://github.com/alexruiz/fest-assert-2.x) library).
    
-   _**Note:** for a confortable use of those APIs under Eclipse, you may add both `GwtFinder` and `GwtAssertions` as favorite static types, so you'll have completion on theirs static methods. Can be done through **Preferences > Java > Editor > Content Assist > Favorites > "New Type"**_
+_**Note:** for a confortable use of those APIs, we strongly recommend importing both `GwtFinder` and `GwtAssertions` utilities statically ([How to do this easily in Eclipse](http://piotrjagielski.com/blog/working-with-static-imports-in-eclipse/))._
               
 Now it's time to write the unit test we were talking about :
 
