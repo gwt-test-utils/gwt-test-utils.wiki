@@ -88,12 +88,86 @@ But this 'synchronous' behavior is not relevant in some cases, where you explici
 * for remote services `AsynchCallback` execution, which should be done after each other synchronous code has been executed.
 
 
-For those cases, **gwt-test-utils** use an internal queue of commands which are not executed until they are explicitly told. Let's see how it works !
+For those cases, **gwt-test-utils** use an internal queue of commands which are not executed until they are explicitly told.
+
+### Concretely
+
+If you got confused, don't worry. Code always explains things better :
+
+```java
+@GwtModule("com.googlecode.gwt.test.sample.Sample")
+public class SampleViewTest extends GwtTest {
+
+  @Test
+  public void deferredCommandShouldNotBeTriggerSynchronously() {
+    // Arrange
+    final StringBuilder sb = new StringBuilder();
+    ScheduledCommand cmd = new ScheduledCommand() {
+    
+      public void execute() {
+        sb.append("triggered!");
+      }
+    };
+    
+    // Act
+    Scheduler.get().scheduleDeferred(cmd);
+    
+    // Assert the cmd is not yet triggered
+    assertThat(sb.toString()).isEmpty();
+  }
+}
+```
+
+This unit test is pretty straightfoward. But running it, you'll get  a `GwtTestException` :
+
+```
+com.googlecode.gwt.test.exceptions.GwtTestException: One exception thrown during gwt-test-utils cleanup phase : 
+  at com.googlecode.gwt.test.GwtTest.tearDownGwtTest(GwtTest.java:93)
+	...
+Caused by: com.googlecode.gwt.test.exceptions.GwtTestException: 1 pending scheduledDeferred ScheduledCommand(s) must be triggered manually by calling SampleViewTest.getBrowserSimulator().fireLoopEnd() before making your test assertions
+	at com.googlecode.gwt.test.internal.BrowserSimulatorImpl.afterTest(BrowserSimulatorImpl.java:78)
+	at com.googlecode.gwt.test.internal.AfterTestCallbackManager.executeCallback(AfterTestCallbackManager.java:95)
+	at com.googlecode.gwt.test.internal.AfterTestCallbackManager.triggerCallbacks(AfterTestCallbackManager.java:67)
+	at com.googlecode.gwt.test.GwtTest.tearDownGwtTest(GwtTest.java:85)
+```
+
+In fact, your test ran successfully. But after each `@Test` methods, **gwt-test-utils** verify there is no pending command command to be executed, and would throw an exception if it find one, telling you it must be triggered manually. Let's see how to do this !
 
 ### The BrowserSimulator interface
 
 A [BrowserSimulator](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/BrowserSimulator.java) interface is provided to be able to notify each queued command to be executed by simulating the end of an _Event Loop_.
 
-**gwt-test-utils** as an internal implementation of this interface you should never care about. But keep in mind it's there every commands and asyncCallbacks are queued. This implementation is used to fire an event loop end automatically whenever it seems relevant, before and after you trigger an DOM event using `Browser` utilities.
+An instance of this interface is simply returned by calling the protected method `getBrowserSimulator()` in your `GwtTest`subclasses. So let's correct our unit test :
+
+```java
+
+@Test
+public void deferredCommandShouldNotBeTriggerSynchronously() {
+  // Arrange
+  final StringBuilder sb = new StringBuilder();
+  ScheduledCommand cmd = new ScheduledCommand() {
+  
+    public void execute() {
+      sb.append("triggered!");
+    }
+  };
+    
+  // Assert the cmd is not yet triggered
+  assertThat(sb.toString()).isEmpty();
+  
+  // Act
+  Scheduler.get().scheduleDeferred(cmd);
+    
+  // simulate an event loop end
+  getBrowserSimulator().fireLoopEnd();
+  
+  // Assert
+  assertThat(sb.toString()).isEqualTo("triggered!");
+}
+```
+
+
+You should never care about the **gwt-test-utils** internal implementation of the `BrowserSimulator`interface. But keep in mind it's there every commands and asyncCallbacks are queued. This implementation is used to fire an event loop end automatically whenever it seems relevant, like before and after you trigger an DOM event using `Browser` utilities.<br/>
+There should be very few cases where you'll need to use `getBrowserSimulator().fireLoopEnd()` manually.
 
 
