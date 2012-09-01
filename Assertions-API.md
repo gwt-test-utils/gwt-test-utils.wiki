@@ -1,1 +1,1 @@
-TODO
+**gwt-test-utils** provides a number of assertions utilities. We strongly recommend importing these statically. ([How to do this easily in Eclipse](http://piotrjagielski.com/blog/working-with-static-imports-in-eclipse/))
