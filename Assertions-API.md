@@ -91,7 +91,7 @@ public class CustomTextBoxAssert extends BaseTextBoxAssert<CustomTextBoxAssert, 
 
 }
 ```
-2. _XxxAssert_ should not be instanciable (constructor is declared protected). The best practice is to provide a custom _Assertions_ class in the same package  to act like a `assertThat` factory for each custom _XxxAssert_ types :
+2. _XxxAssert_ should not be instanciable (constructor is declared protected). The best practice is to provide a custom _Assertions_ class in the same package  to act like an `assertThat` factory for each custom _XxxAssert_ types :
 ```java
 public class CustomAssertions {
   
