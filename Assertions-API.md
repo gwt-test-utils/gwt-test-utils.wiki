@@ -16,13 +16,16 @@ Assert.assertTrue(view.button.isEnabled());
 Assert.assertEquals("my button", view.button.getText());
 ```
 
-If it turns out the `Button` is actually **not** attached, you'll get a `java.lang.AssertionError` without any default message...
-
 #### with gwt-test-utils assertions :
 
 ```java
 GwtAssertions.assertThat(view.button).isAttached().isVisible().isEnabled().textEquals("my button");
 ```
+
+Quite a time saver, isn't it ? Moreover, the code completion offered i the assertions available for your widget type of the given object to verify
+
+If it turns out the `Button` is actually **not** attached, you'll get a `java.lang.AssertionError` without any default message...
+
 If it turns out the `Button` is actually **not** attached, you'll get a `java.lang.AssertionError` with the default message :
 
 ```
