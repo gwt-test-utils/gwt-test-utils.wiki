@@ -91,7 +91,7 @@ public class CustomTextBoxAssert extends BaseTextBoxAssert<CustomTextBoxAssert, 
 
 }
 ```
-2. Since _XxxAssert_ constructor should be `protected`, add a custom Assertions class in the same package then your custom assertion classes to act like a factory by providing an `assertThat` method for each types :
+2. Since _XxxAssert_ constructor should be `protected`, add a custom Assertions class in the same package then your custom assertion classes to act like a factory by providing an `assertThat` static method for each types :
 ```java
 public class CustomAssertions {
   
