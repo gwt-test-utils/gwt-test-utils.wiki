@@ -91,7 +91,7 @@ public class CustomTextBoxAssert extends BaseTextBoxAssert<CustomTextBoxAssert, 
 
 }
 ```
-2. Since _XxxAssert_ constructor should be `protected`, add a custom Assertions class in the same package then your custom assertion classes to act like a factory by providing an `assertThat` static method for each types :
+2. _XxxAssert_ should not be instanciable (constructor is `protected`). The best practice is to provide a custom _Assertions_ class in the same package  to act like a `assertThat` factory for each custom _XxxAssert_ types :
 ```java
 public class CustomAssertions {
   
@@ -102,6 +102,6 @@ public class CustomAssertions {
 }
 ```
 
-Using this new `assertThat` method, you'll be able chain the `isValid()` method with other assertion methods implemented in `BaseTextBoxAssert`and its super classes.
+Using this new `assertThat` method, you'll be able to chain the `isValid()` method with other assertion methods implemented in `BaseTextBoxAssert`and its super classes.
 
 The base class for every _XxxAssert_ type is [GwtGenericAssert](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/assertions/GwtGenericAssert.java), where you'll find some uselfull helper methods to build assertion errors, like `failWithMessage` we used in the sample.
