@@ -74,4 +74,26 @@ Just keep in mind this feature is reseted to `true` between each tests.
 
 ## Browser's event loop simulation
 
-TODO
+With JavaScript, most events are asynchronous. When an asynchronous event occurs, it gets into the _Event queue_.
+
+Real web browsers have an inner loop, called _Event Loop_, which checks the queue and processes events, executes functions etc.
+
+**gwt-test-utils** browser implementation doesn't have a real _Event Loop_, since your tests are executed in a thread without any pause to notify this loop it can processed queued events, DOM modifications, `ScheduledCommand`, async callbacks, etc.<br/>
+So, when you attach some Widget to the DOM, it's immediately attached.
+
+But this 'synchronous' behavior is not relevant in some cases, where you explicitly want to invoke code with some delay :
+
+* using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleDeferred(com.google.gwt.core.client.Scheduler.ScheduledCommand)">Scheduler.scheduleDeferred(ScheduledCommand)</a>
+* using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.RepeatingCommand)">Scheduler.scheduleFinally(RepeatingCommand)</a> or <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.ScheduledCommand)">scheduleFinally(ScheduledCommand)</a>
+* for remote services `AsynchCallback` execution, which should be done after each other synchronous code has been executed.
+
+
+For those cases, **gwt-test-utils** use an internal queue of commands which are not executed until they are explicitly told. Let's see how it works !
+
+### The BrowserSimulator interface
+
+A [BrowserSimulator](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/BrowserSimulator.java) interface is provided to be able to notify each queued command to be executed by simulating the end of an _Event Loop_.
+
+**gwt-test-utils** as an internal implementation of this interface you should never care about. But keep in mind it's there every commands and asyncCallbacks are queued. This implementation is used to fire an event loop end automatically whenever it seems relevant, before and after you trigger an DOM event using `Browser` utilities.
+
+
