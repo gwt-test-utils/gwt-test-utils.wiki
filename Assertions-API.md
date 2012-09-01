@@ -24,7 +24,7 @@ GwtAssertions.assertThat(view.button).isAttached().isVisible().isEnabled().textE
 
 Quite a time saver, isn't it ? Moreover, the code completion offered by any Java IDE will remember you all the assertions available for the widget to verify so you could easily chain those which make sense for your test.
 
-The default feedback is also improved. For example, if it turns out the button is actually **not** attached, let's see what you'd get :
+The default feedback message is also improved. For example, if it turns out the button is actually **not** attached, let's see what you'd get :
 
 #### with JUnit assertions :
 
@@ -43,3 +43,51 @@ _**Note:** We strongly recommend importing the `com.googlecode.gwt.test.assertio
 
 
 ## Extending the Assertions API
+
+You may want to write `assertThat` methods for your own custom widgets. The GwtAssertions API has been designed to be easily extended.
+
+For each _XxxAssert_ class in **gwt-test-utils**, you will find a corresponding _BaseXxxAssert_ template class where every _Xxx_ specific assertion methods are implemented.
+
+Assuming you wrote a `CustomTextBox` which a some validation state to the standard `TextBox`: 
+
+```java
+public class CustomTextBox extends TextBox {
+
+  private boolean valid;
+  
+  public boolean isValid() {
+    return valid;
+  }
+  
+  public void setValid(boolean valid) {
+    this.valid = valid;
+  }
+
+}
+```
+You may want to add a `isValid()` method to the existing `TextBoxAssert` provided by **gwt-test-utils**. To do so,
+
+1. Write a _CustomTextBoxAssert_ that extends `BaseTextBoxAssert` :
+```java
+public class CustomTextBoxAssert extends BaseTextBoxAssert<CustomTextBoxAssert, CustomTextBox> {
+
+  protected CustomTextBoxAssert(CustomTextBox actual) {
+    super(actual, CustomTextBoxAssert.class);
+  }
+  
+  public CustomTextBoxAssert isNotValid() {
+    if (!actual.isValid())
+      return this;
+    
+    throw failWithMessage("should not be valid");
+  }
+  
+  public CustomTextBoxAssert isValid() {
+    if (actual.isValid())
+      return this;
+      
+    throw failWithMessage("should be valid");
+  }
+
+}
+```
