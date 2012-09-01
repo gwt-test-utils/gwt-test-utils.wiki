@@ -5,7 +5,7 @@ That's why **gwt-test-utils** has to provide an API to write understandable asse
 ## A fest-assert extension for Widgets
 
 [fest-assert](https://github.com/alexruiz/fest-assert-2.x) is an amazing library to substitute JUnit or TestNG assertions. Once you start using it, you can't go back. <br/>
-That's why we decided to extend it to provide both the same comfort for writing and the level of feedback whenever an assertion fails. See by yourself :
+That's why we decided implement a `GwtAssertions` utilities class based on `Assertions` to provide the same comfort for writing and the same level of feedback whenever an assertion fails. See by yourself :
 
 #### with JUnit assertions :
 
@@ -22,19 +22,24 @@ Assert.assertEquals("my button", view.button.getText());
 GwtAssertions.assertThat(view.button).isAttached().isVisible().isEnabled().textEquals("my button");
 ```
 
-Quite a time saver, isn't it ? Moreover, the code completion offered i the assertions available for your widget type of the given object to verify
+Quite a time saver, isn't it ? Moreover, the code completion offered by any Java IDE will remember you all the assertions available for the widget to verify so you could easily chain those which make sense for your test.
 
-If it turns out the `Button` is actually **not** attached, you'll get a `java.lang.AssertionError` without any default message...
+The default feedback is also improved. For example, if it turns out the button is actually **not** attached, let's see what you'd get :
 
-If it turns out the `Button` is actually **not** attached, you'll get a `java.lang.AssertionError` with the default message :
+#### with JUnit assertions :
 
 ```
-[Button] should be attached
+java.lang.AssertionError:
 ```
 
+#### with gwt-test-utils assertions :
 
+```
+java.lang.AssertionError: [Button] should be attached
+```
 
-We strongly recommend importing these statically ([How to do this easily in Eclipse](http://piotrjagielski.com/blog/working-with-static-imports-in-eclipse/)).
+<br/>
+_**Note:** We strongly recommend importing the `com.googlecode.gwt.test.assertions.GwtAssertions.assertThat()` method statically (see [How to do this easily in Eclipse](http://piotrjagielski.com/blog/working-with-static-imports-in-eclipse/))._
 
 
 ## Extending the Assertions API
