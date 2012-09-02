@@ -18,7 +18,7 @@ _The following documentation is based on many code samples available on the [gwt
 6. [[Mocking]]
 7. [[Mocking RPC services]]
 8. [[Mocking Servlets]]
-9. [[Writing csv scenarios]]
+9. [[Writing CSV scenarios]]
 10. [[Writing custom Patchers]]
 
 ## 3rd party integrations

@@ -9,7 +9,7 @@
 - [[Mocking]]
 - [[Mocking RPC services]]
 - [[Mocking Servlets]]
-- [[Writing csv scenarios]]
+- [[Writing CSV scenarios]]
 - [[Writing custom Patchers]]
 
 ### 3rd party integrations
