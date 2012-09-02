@@ -14,18 +14,19 @@ The main ```EntryPoint``` for our simple GWT module :
 ```java
 public class CsvSample implements EntryPoint {
 
-  private SampleView sampleView;
+  private RpcSampleView rpcSampleView;
 
   public void onModuleLoad() {
-    sampleView = new SampleView();
-    RootPanel.get().add(sampleView);
+    rpcSampleView = new RpcSampleView();
+    RootPanel.get().add(rpcSampleView);
   }
 }
 ```
 
-The added `SampleView` is exactly the same as in our [first sample](Unit-testing-basics).
+The added `RpcSampleView` is exactly the same as in our [mocking RPC sample](Mocking-RPC-services).
 
-To run tests, you'll need a runner class which can tell were to find CSV test files to execute and how to start the GWT UI without the GWT HostedMode. `GwtCsvTest` is the base class you'll need to extend to do so :
+To run tests, you'll need a runner class which can tell were to find CSV test files to execute and how to start the GWT UI without the GWT HostedMode. `GwtCsvTest` is the base class you'll need to extend to do so.<br/>
+Since the `GreetingServiceImpl` use the servlet API, steps explained in the [Mocking Servlets wiki page](Mocking-Servlets) must be applied : 
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.CsvSample")
@@ -34,34 +35,63 @@ public class CsvSampleTest extends GwtCsvTest {
 
   private CsvSample app;
   
-  @CsvMethod
-  public void initApp() {
-    app = new CsvSample();
-    app.onModuleLoad();
-  }
+  /** Servlet API mock helpers from gwt-test-utils **/
+  private MockServletConfig mockConfig;
+  private MockHttpServletRequest mockRequest;
   
   @Before
-  public void setup() {
+  public void before() {
+    // create the ServletConfig object using gwt-test-utils web mock helper
+    MockServletContext context = new MockServletContext();
+    context.setServerInfo("mocked-server-info");
+    this.mockConfig = new MockServletConfig(context);
+    
+    // same thing for HttpServletRequest
+    this.mockRequest = new MockHttpServletRequest();
+    this.mockRequest.addHeader("User-Agent", "mocked-user-agent");
+    
+    // use the provided adapter to implement only the methods you need for your test
+    setServletMockProvider(new ServletMockProviderAdapter() {
+    
+      @Override
+      public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
+        return mockConfig;
+      }
+      
+      @Override
+      public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
+        return mockRequest;
+      }
+    });
+    
+    
     GwtFinder.registerNodeFinder("app", new NodeObjectFinder() {
       public Object find(Node node) {
         return csvRunner.getNodeValue(app, node);
       }
     });
     
-    GwtFinder.registerNodeFinder("sampleView", new NodeObjectFinder() {
+    GwtFinder.registerNodeFinder("rpcSampleView", new NodeObjectFinder() {
       public Object find(Node node) {
         return csvRunner.getNodeValue(RootPanel.get().getWidget(0), node);
       }
     });
   }
+  
+  @CsvMethod
+  public void initApp() {
+    app = new CsvSample();
+    app.onModuleLoad();
+  }
+  
 }
 ```
 
-The `@CsvDirectory` class annotation tells **gwt-test-utils** where to find CSV files. In this case, all files with the extension _**.csv**_ in the project folder _'functional-tests'_ in project root directory will be loaded. The _'extension'_ property is optional and equals "**.csv**" by default.
+* The `@CsvDirectory` class annotation tells **gwt-test-utils** where to find CSV files. In this case, all files with the extension _**.csv**_ in the project folder _'functional-tests'_ in project root directory will be loaded. The _'extension'_ property is optional and equals "**.csv**" by default.
 
-The `initApp` method initializes the application. This method is annoted with a markup annotation : `@CsvMethod`, which tells the framework `initApp` is a fixture which can be invoked in CSV tests.
+* The `initApp` method initializes the application. This method is annoted with a markup annotation : `@CsvMethod`, which tells the framework `initApp` is a fixture which can be invoked in CSV tests.
 
-Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets). Those finders relies on the inherited `CsvRunner` instance to provide cool ways to access the UI components.
+* Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets). Those finders relies on the inherited `CsvRunner` instance to provide cool ways to access the UI components.
 
 As for standard **GwtTest**, a `META-INF/gwt-test-utils.properties` file is required in the test classpath. It must declare all modules under test :
 
@@ -72,7 +102,7 @@ com.googlecode.gwt.test.sample.CsvSample = gwt-module
 Now, you can write your first CSV senario which will use ```GwtCsvTest``` fixtures. Create a `functional-tests/basic-test.csv` file : 
 
 ```
-A complete scenario to validate all SampleView behaviors
+A complete scenario to validate all RpcSampleView behaviors
 
 start
 
@@ -80,17 +110,18 @@ start
 initApp
 
 ** pre-assertions
-isNotVisible;/sampleView/label
-assertText;*empty*;/sampleView/textBox
-isNotEnabled;/sampleView/button
+isNotVisible;/rpcSampleView/label
+
+assertText;*empty*;/rpcSampleView/textBox
+isNotEnabled;/rpcSampleView/button
 
 ** actions
-fillTextBox;test CSV;/sampleView/textBox
-click;/sampleView/button
+fillTextBox;test CSV;/rpcSampleView/textBox
+click;/rpcSampleView/button
 
 ** assertions
-isVisible;/sampleView/label
-assertText;Hello test CSV;/sampleView/label
+isVisible;/rpcSampleView/label
+assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;/rpcSampleView/label
 ```
 
 * First, the CSV scenario is launched with the `start` inscruction. Every line before this start would be considere as non exectuable.
@@ -99,16 +130,16 @@ assertText;Hello test CSV;/sampleView/label
 Since the application is initialized, you can write your action/assertions to validate the UI behaviors. Let's explain the first line `isNotVisible;/sampleView/label` : 
 
 * The first CSV cell desribe the action to do. Each action **must** have a corresponding `@CsvMethod` in the runned test class (or any of its superclass), which can be retrieved by name. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`  , `click`, `fillText` and so on.
-                                                                  * 
+
 * Other cells are the action arguments. In that case, the ```GwtCsvTest.isNotVisible(String... identifier)``` requiers the object identifier in the UI. You can read more on how to access widget [here](Accessing-widgets).
 
-The last assertion line could have been written in may ways :
+Text assertions can be written in may ways :
 
 ```
-assertExact;Hello test CSV;/root/widget(0)/label/text
-assertExact;Hello test CSV;/app/sampleView/label/text
-assertExact;Hello test CSV;/sampleView/label/text
-assertText;Hello test CSV;/sampleView/label
+assertContains;Hello, test CSV!;/root/widget(0)/label/text
+assertContains;Hello, test CSV!;/app/rpcSampleView/label/text
+assertContains;Hello, test CSV!;/rpcSampleView/label/text
+assertContains;Hello, test CSV!;/rpcSampleView/label
 ```
 
 Those 4 lines do exactly the same thing with 3 different prefix processors :
@@ -117,9 +148,9 @@ Those 4 lines do exactly the same thing with 3 different prefix processors :
  
 * _**app**_ refers to the custom ```EntryPoint``` instance initialized though the `CsvSampleTest.initApp()` method. Its `NodeObjectFinder` is registered in the setup phase of the test.
         
-* _**sampleView**_ refers to the ```SampleView``` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
+* _**rpcSampleView**_ refers to the ```SampleView``` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
 
-* `assertText` fixture can be used to validate `HasText.getText()` values. To validate `HasHTML.getHTML()` values, use `assertHTML`. For any other type to check, use `assertExact`.
+* Text assertion fixtures can be used to validate `HasText.getText()`. You don't have to explicitly add the `/text` suffix for those.
 
 
 By the way, this scenario could have been written simply with the GWT API just like we did to write [basic unit tests](Unit-testing-basics). But for more complex UI, java based scenario could quickly become a lot more verbose (by using reflection tools explicitly, etc).
@@ -135,16 +166,16 @@ Like explained in the [accessing widgets wiki page](Accessing-widgets), you can 
 Just modify the view class to add relevant debug ids :
 
 ```java
-public class SampleView extends Composite {
+public class RpcSampleView extends Composite {
 
   ...
   
-  public SampleView() {
+  public RpcSampleView() {
     initWidget(uiBinder.createAndBindUi(this));
     label.setVisible(false);
     button.setEnabled(false);
     // add a debug id
-    ensureDebugId("sampleView");
+    ensureDebugId("rpcSampleView");
   }
   
   @Override
@@ -185,81 +216,19 @@ start
 initApp
 
 ** pre-assertions
-isNotVisible;gwt-debug-sampleView-label
+isNotVisible;gwt-debug-rpcSampleView-label
 
-assertText;*empty*;gwt-debug-sampleView-textBox
-isNotEnabled;gwt-debug-sampleView-button
+assertText;*empty*;gwt-debug-rpcSampleView-textBox
+isNotEnabled;gwt-debug-rpcSampleView-button
 
 ** actions
-fillTextBox;test CSV;gwt-debug-sampleView-textBox
-click;gwt-debug-sampleView-button
+fillTextBox;test CSV;gwt-debug-rpcSampleView-textBox
+click;gwt-debug-rpcSampleView-button
 
 ** assertions
-isVisible;gwt-debug-sampleView-label
-assertText;Hello test CSV;gwt-debug-sampleView-label
+isVisible;gwt-debug-rpcSampleView-label
+assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;gwt-debug-rpcSampleView-label
 ```
-
-## Scenario with server calls
-
-Now that you know how to do it with the CSV grammar and understand its basics, let's write a more complex scenario where server calls are done.
-
-First of all, add the `RpcSampleView` from the [Mocking RPC services sample](Mocking-RPC-services) to the RootPanel when starting the app :
-
-```java
-public class CsvSample implements EntryPoint {
-
-  private SampleView sampleView;
-  
-  public void onModuleLoad() {
-    sampleView = new SampleView();
-    RootPanel.get().add(sampleView);
-    
-    RootPanel.get().add(new RpcSampleView());
-  }
-}
-```
-
-Than, declare the `GreetingService` servlet implementation the `web.xml` :
-
-```xml
-<servlet>
-  <servlet-name>greetServlet</servlet-name>
-  <servlet-class>com.googlecode.gwt.test.sample.server.GreetingServiceImpl</servlet-class>
-</servlet>
-
-<servlet-mapping>
-  <servlet-name>greetServlet</servlet-name>
-  <url-pattern>/CsvSample/greet</url-pattern>
-</servlet-mapping>
-```
-
-Like we did earlier for `SampleView`, add relevant debug ids to `RpcSampleView` widgets :
-
-```java
-public class RpcSampleView extends Composite {
-
-  ...
-  
-  public RpcSampleView() {
-    initWidget(uiBinder.createAndBindUi(this));
-    label.setVisible(false);
-    button.setEnabled(false);
-      
-    ensureDebugId("rpcSampleView");
-  }
-  
-  @Override
-  protected void onEnsureDebugId(String baseID) {
-    button.ensureDebugId(baseID + "-button");
-    label.ensureDebugId(baseID + "-label");
-    textBox.ensureDebugId(baseID + "-textBox");
-  }
-  
-  ... 
-}
-```
-
-TODO
 
 ## Using macros
 
