@@ -130,7 +130,75 @@ As explained [here](Accessing-widgets), XPath based synthax to retrieve objects 
 
 Accessing your widgets by HTML ids would be safer and make your scenario simpler to read. Let's see how to modify the previous sample to rely on HTML ids.
 
-TODO
+Like explained in the [accessing widgets wiki page](Accessing-widgets), you can easily setup debug ids to widgets by using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> from GWT.
+
+Just modify the view class to add relevant debug ids :
+
+```java
+public class SampleView extends Composite {
+
+  ...
+  
+  public SampleView() {
+    initWidget(uiBinder.createAndBindUi(this));
+    label.setVisible(false);
+    button.setEnabled(false);
+    // add a debug id
+    ensureDebugId("sampleView");
+  }
+  
+  @Override
+  protected void onEnsureDebugId(String baseID) {
+    button.ensureDebugId(baseID + "-button");
+    label.ensureDebugId(baseID + "-label");
+    textBox.ensureDebugId(baseID + "-textBox");
+  }
+  
+  ...
+  
+}  
+```
+
+And turn on debug ids feature in your test class :
+
+```java
+@GwtModule("com.googlecode.gwt.test.sample.CsvSample")
+@CsvDirectory(value = "functional-tests", extension = ".csv")
+public class CsvSampleTest extends GwtCsvTest {
+
+  ...
+  
+  @Override
+  public boolean ensureDebugId() {
+    // return true to turn debug ids on in gwt-test-utils
+    return true;
+  }
+  
+}
+```
+
+Now we can rewrite the entire scenario to only use debug ids for accessing widgets :
+
+```
+start
+
+** starts the CsvSample EntryPoint
+initApp
+
+** pre-assertions
+isNotVisible;gwt-debug-sampleView-label
+
+assertText;*empty*;gwt-debug-sampleView-textBox
+isNotEnabled;gwt-debug-sampleView-button
+
+** actions
+fillTextBox;test CSV;gwt-debug-sampleView-textBox
+click;gwt-debug-sampleView-button
+
+** assertions
+isVisible;gwt-debug-sampleView-label
+assertText;Hello test CSV;gwt-debug-sampleView-label
+```
 
 ## Scenario with server calls
 
