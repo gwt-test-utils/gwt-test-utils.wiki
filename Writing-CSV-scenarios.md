@@ -254,3 +254,7 @@ assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It lo
 ## Using macros
 
 TODO
+
+## Eclipse CSV editor plugin
+
+Writing scenario would not offer any avantage compared to standard Java test if the IDE doesn't provide any help. Fortunately, a simple [eclipse plugin](http://code.google.com/p/gwt-test-util-eclipse-plugin/) exist to offer completion in 
