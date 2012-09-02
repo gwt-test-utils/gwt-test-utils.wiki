@@ -63,6 +63,12 @@ The `initApp` method initializes the application. This method is annoted with a 
 
 Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets). Those finders relies on the inherited `CsvRunner` instance to provide cool ways to access the UI components.
 
+As for standard **GwtTest**, a `META-INF/gwt-test-utils.properties` file is required in the test classpath. It must declare all modules under test :
+
+```
+com.googlecode.gwt.test.sample.CsvSample = gwt-module
+```
+
 Now, you can write your first CSV senario which will use ```GwtCsvTest``` fixtures. Create a `functional-tests/basic-test.csv` file : 
 
 ```
