@@ -113,7 +113,7 @@ Those 4 lines do exactly the same thing with 3 different prefix processors :
         
 * _**sampleView**_ refers to the ```SampleView``` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
 
-* `assertText` fixture can be used to validate `HasText.getText()` values. To validate `HasHTML.getHTML()` values, you should use the `assertHTML`. For any other type to check, use `assertExact`.
+* `assertText` fixture can be used to validate `HasText.getText()` values. To validate `HasHTML.getHTML()` values, use `assertHTML`. For any other type to check, use `assertExact`.
 
 
 By the way, this scenario could have been written simply with the GWT API just like we did to write [basic unit tests](Unit-testing-basics). But for more complex UI, java based scenario could quickly become a lot more verbose (by using reflection tools explicitly, etc).
