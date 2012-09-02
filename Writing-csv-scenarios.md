@@ -120,6 +120,10 @@ By the way, this scenario could have been written simply with the GWT API just l
 
 ## IDs based scenario
 
+As explained [here](Accessing-widgets), XPath based synthax to retrieve objects should be used sparingly since it strongly couple your test to the implementation detail of your UI component. Changing the name of a component or adding a new component would break your introspection path and turn your test red.
+
+Accessing your widgets by HTML ids would be safer and make your scenario simpler to read. Let's see how to modify the previous sample to rely on HTML ids.
+
 TODO
 
 ## Scenario with server calls
