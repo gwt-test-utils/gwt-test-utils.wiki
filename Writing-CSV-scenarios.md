@@ -115,11 +115,19 @@ isNotVisible;/rpcSampleView/label
 assertText;*empty*;/rpcSampleView/textBox
 isNotEnabled;/rpcSampleView/button
 
-** actions
+** action 1
+fillTextBox;123;/rpcSampleView/textBox
+click;/rpcSampleView/button
+
+** assertions 1
+isVisible;/rpcSampleView/label
+assertText;Server error: Name must be at least 4 characters long;/rpcSampleView/label
+
+** action 2
 fillTextBox;test CSV;/rpcSampleView/textBox
 click;/rpcSampleView/button
 
-** assertions
+** assertions 2
 isVisible;/rpcSampleView/label
 assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;/rpcSampleView/label
 ```
@@ -127,9 +135,13 @@ assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It lo
 * First, the CSV scenario is launched with the `start` inscruction. Every line before this start would be considere as non exectuable.
 * Than, the ```@CsvMethod CsvSampleTest.initApp()``` fixture is invoked to instanciate the GWT application.
 
-Since the application is initialized, you can write your action/assertions to validate the UI behaviors. Let's explain the first line `isNotVisible;/sampleView/label` : 
+Since the application is initialized, you can write your action/assertions to validate the UI behaviors. Let's explain the first line :
 
-* The first CSV cell desribe the action to do. Each action **must** have a corresponding `@CsvMethod` in the runned test class (or any of its superclass), which can be retrieved by name. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`  , `click`, `fillText` and so on.
+```
+isNotVisible;/rpcSampleView/label
+```
+
+* The first CSV cell desribes the `@CsvMethod` fixture to invoke. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`  , `click`, `fillText` and so on.
 
 * Other cells are the action arguments. In that case, the ```GwtCsvTest.isNotVisible(String... identifier)``` requiers the object identifier in the UI. You can read more on how to access widget [here](Accessing-widgets).
 
@@ -142,7 +154,7 @@ assertContains;Hello, test CSV!;/rpcSampleView/label/text
 assertContains;Hello, test CSV!;/rpcSampleView/label
 ```
 
-Those 4 lines do exactly the same thing with 3 different prefix processors :
+Those 4 lines check exactly the same thing with 3 different prefix processors :
 
 * _**root**_ refers to the `RootPanel` itself. The corresponding `NodeObjectFinder` is registered by default in `GwtCsvTest`
  
@@ -150,8 +162,7 @@ Those 4 lines do exactly the same thing with 3 different prefix processors :
         
 * _**rpcSampleView**_ refers to the ```SampleView``` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
 
-* Text assertion fixtures can be used to validate `HasText.getText()`. You don't have to explicitly add the `/text` suffix for those.
-
+The 4th assertion illustrates every text assertion fixtures can be used to validate `HasText.getText()`. You don't have to explicitly add the `/text` suffix for those.
 
 By the way, this scenario could have been written simply with the GWT API just like we did to write [basic unit tests](Unit-testing-basics). But for more complex UI, java based scenario could quickly become a lot more verbose (by using reflection tools explicitly, etc).
 
@@ -210,6 +221,8 @@ public class CsvSampleTest extends GwtCsvTest {
 Now we can rewrite the entire scenario to only use debug ids for accessing widgets :
 
 ```
+A complete scenario based on widget's IDs to validate all RpcSampleView behaviors
+
 start
 
 ** starts the CsvSample EntryPoint
@@ -221,11 +234,19 @@ isNotVisible;gwt-debug-rpcSampleView-label
 assertText;*empty*;gwt-debug-rpcSampleView-textBox
 isNotEnabled;gwt-debug-rpcSampleView-button
 
-** actions
+** action 1
+fillTextBox;123;gwt-debug-rpcSampleView-textBox
+click;gwt-debug-rpcSampleView-button
+
+** assertions 1
+isVisible;gwt-debug-rpcSampleView-label
+assertText;Server error: Name must be at least 4 characters long;gwt-debug-rpcSampleView-label
+
+** action 2
 fillTextBox;test CSV;gwt-debug-rpcSampleView-textBox
 click;gwt-debug-rpcSampleView-button
 
-** assertions
+** assertions 2
 isVisible;gwt-debug-rpcSampleView-label
 assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;gwt-debug-rpcSampleView-label
 ```
