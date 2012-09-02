@@ -68,6 +68,20 @@ public class RpcSampleView extends Composite {
 }
 ```
 
+The `GreetingService` servlet implementation is declared in the `web.xml` :
+
+```xml
+<servlet>
+  <servlet-name>greetServlet</servlet-name>
+  <servlet-class>com.googlecode.gwt.test.sample.server.GreetingServiceImpl</servlet-class>
+</servlet>
+
+<servlet-mapping>
+  <servlet-name>greetServlet</servlet-name>
+  <url-pattern>/MockSample/greet</url-pattern>
+</servlet-mapping>
+```
+
 Clicking the button will make a server call through `greetingService.greetServer(...)`. If it goes well, the label would greet him with the text computed server side. Otherwise, the same label would display the thrown error's message.<br/>
 What we want is testing both cases by mocking the RemoteService call.
 
