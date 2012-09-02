@@ -14,8 +14,10 @@ The main ```EntryPoint``` for our simple GWT module :
 ```java
 public class CsvSample implements EntryPoint {
 
+  private SampleView sampleView;
+
   public void onModuleLoad() {
-    SampleView sampleView = new SampleView();
+    sampleView = new SampleView();
     RootPanel.get().add(sampleView);
   }
 }
@@ -26,26 +28,55 @@ The added `SampleView` is exactly the same as in our [first sample](Unit-testing
 To run tests, you'll need a runner class which can tell were to find CSV test files to execute and how to start the GWT UI without the GWT HostedMode. `GwtCsvTest` is the base class you'll need to extend to do so :
 
 ```java
+@GwtModule("com.googlecode.gwt.test.sample.CsvSample")
+@CsvDirectory(value = "functional-tests", extension = ".csv")
+public class CsvSampleTest extends GwtCsvTest {
 
+  private CsvSample app;
+  
+  @CsvMethod
+  public void initApp() {
+    app = new CsvSample();
+    app.onModuleLoad();
+  }
+  
+  @Before
+  public void setup() {
+    GwtFinder.registerNodeFinder("app", new NodeObjectFinder() {
+      public Object find(Node node) {
+        return csvRunner.getNodeValue(app, node);
+      }
+    });
+    
+    GwtFinder.registerNodeFinder("sampleView", new NodeObjectFinder() {
+      public Object find(Node node) {
+        return csvRunner.getNodeValue(RootPanel.get().getWidget(0), node);
+      }
+    });
+  }
+}
 ```
 
-The ```@CsvDirectory``` class annotation tells **gwt-test-utils** where to find CSV files. In this case, all files with the extension _*.csv*_ in the project folder _functional-tests_ will be loaded. The _extension_ property is optional and equals "*.csv*" by default.
+The `@CsvDirectory` class annotation tells **gwt-test-utils** where to find CSV files. In this case, all files with the extension _**.csv**_ in the project folder _'functional-tests'_ in project root directory will be loaded. The _'extension'_ property is optional and equals "**.csv**" by default.
 
-We also write a simple ```initApp``` method which initialize the application. This method is annoted with a markup annotation : ```@CsvMethod```, which tells the framework ```initApp``` can be used directly in CSV tests.
+The `initApp` method initializes the application. This method is annoted with a markup annotation : `@CsvMethod`, which tells the framework `initApp` is a fixture which can be invoked in CSV tests.
 
-Finally, we register some custom ```NodeObjectFinder``` to the ```GwtFinder``` helper object. Those finders relies on the inherited ```CsvRunner``` runner instance to provide a cool way to access the UI components.
+Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets). Those finders relies on the inherited `CsvRunner` instance to provide a cool way to access the UI components.
 
-Now, we can write the corresponding CSV senario and assertions which will use ```MyTestShell``` functionalities : 
+Now, you can write your first CSV senario which will use ```GwtCsvTest``` fixtures. Create a `functional-tests/basic-test.csv` file : 
 
-```
+```csv
+** start is the keyword to tell gwt-test-utils to start executing fixtures
 start
+
+** fixture implemented with @CsvMethod in CsvSampleTest.java to start the CsvSample EntryPoint
 initApp
-assertNotExist;/simpleComposite/label/text
-mouseMove;/simpleComposite/img
-assertExact;mouse moved on picture !;/simpleComposite/label/text
-assertExact;mouse moved on picture !;/root/widget(0)/label/text
-assertExact;mouse moved on picture !;/myApp/c1/label/text
-assertText;mouse moved on picture !;/myApp/c1/label
+
+** fixtures implemented with @CsvMethod in the base GwtCsvTest class
+assertText;*empty*;/sampleView/label
+fillTextBox;test CSV;/sampleView/textBox
+click;/sampleView/button
+assertText;Hello test CSV;/sampleView/label
 ```
 
 First, we had to start the script with the instruction ```start```.
