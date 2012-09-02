@@ -5,7 +5,7 @@ It also enable to connect real server backends to do real integration tests.
 
 To start writing integration tests with the CSV grammar, you will need to add the **gwt-test-utils-csv** JAR file in the test classpath, just like explained in the [Setup](Setup) page.
 
-## A first, basic scenario
+## A first scenario
 
 First, let's write a combinaison of browser actions on a simple UI, with no server call.
 
