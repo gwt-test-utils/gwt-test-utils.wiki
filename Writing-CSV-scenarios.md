@@ -155,7 +155,6 @@ public class SampleView extends Composite {
   }
   
   ...
-  
 }  
 ```
 
@@ -202,7 +201,63 @@ assertText;Hello test CSV;gwt-debug-sampleView-label
 
 ## Scenario with server calls
 
-Now that you know how to do it with the CSV grammar and understand its basics, let's write a more complex scenario.
+Now that you know how to do it with the CSV grammar and understand its basics, let's write a more complex scenario where server calls are done.
+
+First of all, add the `RpcSampleView` from the [Mocking RPC services sample](Mocking-RPC-services) to the RootPanel when starting the app :
+
+```java
+public class CsvSample implements EntryPoint {
+
+  private SampleView sampleView;
+  
+  public void onModuleLoad() {
+    sampleView = new SampleView();
+    RootPanel.get().add(sampleView);
+    
+    RootPanel.get().add(new RpcSampleView());
+  }
+}
+```
+
+Than, declare the `GreetingService` servlet implementation the `web.xml` :
+
+```xml
+<servlet>
+  <servlet-name>greetServlet</servlet-name>
+  <servlet-class>com.googlecode.gwt.test.sample.server.GreetingServiceImpl</servlet-class>
+</servlet>
+
+<servlet-mapping>
+  <servlet-name>greetServlet</servlet-name>
+  <url-pattern>/CsvSample/greet</url-pattern>
+</servlet-mapping>
+```
+
+Like we did earlier for `SampleView`, add relevant debug ids to `RpcSampleView` widgets :
+
+```java
+public class RpcSampleView extends Composite {
+
+  ...
+  
+  public RpcSampleView() {
+    initWidget(uiBinder.createAndBindUi(this));
+    label.setVisible(false);
+    button.setEnabled(false);
+      
+    ensureDebugId("rpcSampleView");
+  }
+  
+  @Override
+  protected void onEnsureDebugId(String baseID) {
+    button.ensureDebugId(baseID + "-button");
+    label.ensureDebugId(baseID + "-label");
+    textBox.ensureDebugId(baseID + "-textBox");
+  }
+  
+  ... 
+}
+```
 
 TODO
 
