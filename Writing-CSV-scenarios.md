@@ -26,7 +26,7 @@ public class CsvSample implements EntryPoint {
 The added `RpcSampleView` is exactly the same as in our [mocking RPC sample](Mocking-RPC-services).
 
 To run tests, you'll need a runner class which can tell were to find CSV test files to execute and how to start the GWT UI without the GWT HostedMode. `GwtCsvTest` is the base class you'll need to extend to do so.<br/>
-Since the `GreetingServiceImpl` use the servlet API, steps explained in the [Mocking Servlets wiki page](Mocking-Servlets) must be applied : 
+Since the `GreetingServiceImpl` use the servlet API, steps explained in the [Mocking Servlets wiki page](Mocking-Servlets) must also be applied : 
 
 ```java
 @GwtModule("com.googlecode.gwt.test.sample.CsvSample")
