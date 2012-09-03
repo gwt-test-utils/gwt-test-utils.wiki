@@ -257,6 +257,6 @@ TODO
 
 ## Eclipse CSV editor plugin
 
-Writing scenario would not offer any avantage compared to standard Java test if the IDE doesn't provide any help.
+Writing scenarios would not offer much avantages compared to standard Java test if the IDE doesn't provide any help.
 
-Fortunately, if you're using Eclipse, an [plugin](http://code.google.com/p/gwt-test-util-eclipse-plugin/) exist to offer syntax highlighting and fixture completion in your CSV file ! You definitely shoud give it a try ;-)
+Fortunately, if you're using Eclipse, a [plugin](http://code.google.com/p/gwt-test-util-eclipse-plugin/) is available to offer syntax highlighting and fixture completion in your CSV file ! You definitely shoud give it a try ;-)
