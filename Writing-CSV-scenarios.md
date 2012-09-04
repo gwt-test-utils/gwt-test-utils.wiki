@@ -111,7 +111,6 @@ initApp
 
 ** pre-assertions
 isNotVisible;/rpcSampleView/label
-
 assertText;*empty*;/rpcSampleView/textBox
 isNotEnabled;/rpcSampleView/button
 
@@ -166,13 +165,13 @@ The 4th assertion illustrates every text assertion fixtures can be used to valid
 
 By the way, this scenario could have been written simply with the GWT API just like we did to write [basic unit tests](Unit-testing-basics). But for more complex UI, java based scenario could quickly become a lot more verbose (by using reflection tools explicitly, etc).
 
-## IDs based scenario
+## IDs based scenarios
 
-As explained [here](Accessing-widgets), XPath based synthax to retrieve objects should be used sparingly since it strongly couple your test to the implementation detail of your UI component. Changing the name of a component or adding a new component would break your introspection path and turn your test red.
+As explained [here](Accessing-widgets#Introspection-paths), XPath based synthax to retrieve objects should be used sparingly since it strongly couple your test to the implementation detail of your UI component. Changing the name of a component or adding a new component would break your introspection path and turn your test red.
 
 Accessing your widgets by HTML ids would be safer and make your scenario simpler to read. Let's see how to modify the previous sample to rely on HTML ids.
 
-Like explained in the [accessing widgets wiki page](Accessing-widgets), you can easily setup debug ids to widgets by using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> from GWT.
+Like explained in the [here](Accessing-widgets#HTML-IDs), you can easily setup debug ids to widgets by using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> from GWT.
 
 Just modify the view class to add relevant debug ids :
 
@@ -230,7 +229,6 @@ initApp
 
 ** pre-assertions
 isNotVisible;gwt-debug-rpcSampleView-label
-
 assertText;*empty*;gwt-debug-rpcSampleView-textBox
 isNotEnabled;gwt-debug-rpcSampleView-button
 
@@ -253,7 +251,53 @@ assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It lo
 
 ## Using macros
 
-TODO
+Sometimes, several of your integration test senarios could be quite redundant. **gwt-test-utils** provides CSV macros to group some instructions to be executed together.
+
+For example, it might be usefull to group all the pre-assertions in a macro not to have to copy paste in every scenario which would make assertions on `RpcSampleView`.
+
+Create a new **macros-sample.csv** file in a _'functional-tests/macros'_ directory : 
+
+```
+macro;InitialisationMacro
+  ** starts the CsvSample EntryPoint
+  initApp
+  ** pre-assertions
+  isNotVisible;gwt-debug-rpcSampleView-label
+  assertText;*empty*;gwt-debug-rpcSampleView-textBox
+  isNotEnabled;gwt-debug-rpcSampleView-button
+endmacro
+```
+
+* The first line of a macro must be macro;_name_ with _name_ the name of the macro.
+* The last line must ends the macro.
+
+Than, just use it in your CSV test file :
+
+````
+start
+
+** initialize the application with pre-assertions
+runmacro;InitialisationMacro
+
+** action 1
+fillTextBox;123;gwt-debug-rpcSampleView-textBox
+...
+```
+
+Finally, there is one thing left to do : **macros-sample.csv** must be declared as a macro file to parsed. It's done with the @CsvMacros annotation on your test class :
+
+```java
+@GwtModule("com.googlecode.gwt.test.sample.CsvSample")
+@CsvDirectory(value = "functional-tests", extension = ".csv")
+@CsvMacros("functional-tests/macros")
+public class CsvSampleTest extends GwtCsvTest {
+  
+  ...
+  
+}
+```
+
+In this case, CsvSampleTest will load as a CSV macro any file in the project folder "functional-tests/macros".
 
 ## Eclipse CSV editor plugin
 
