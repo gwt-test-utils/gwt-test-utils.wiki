@@ -4,7 +4,7 @@
 
 ### When to use it
 
-## HTML (debug) ids
+## HTML IDs
 
 ### How it works
 
