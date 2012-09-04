@@ -14,7 +14,7 @@ _The following documentation is based on many code samples available on the [gwt
 2. [[Unit testing basics]]
 3. [[Browser simulation]]
 4. [[Assertions API]]
-5. [[Accessing widgets]]
+5. [[Accessing objects]]
 6. [[Mocking]]
 7. [[Mocking RPC services]]
 8. [[Mocking Servlets]]

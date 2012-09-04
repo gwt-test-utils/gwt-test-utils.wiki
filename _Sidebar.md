@@ -5,7 +5,7 @@
 - [[Unit testing basics]]
 - [[Browser simulation]]
 - [[Assertions API]]
-- [[Accessing widgets]]
+- [[Accessing objects]]
 - [[Mocking]]
 - [[Mocking RPC services]]
 - [[Mocking Servlets]]
