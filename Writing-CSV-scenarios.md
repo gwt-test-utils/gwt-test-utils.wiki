@@ -91,7 +91,7 @@ public class CsvSampleTest extends GwtCsvTest {
 
 * The `initApp` method initializes the application. This method is annoted with a markup annotation : `@CsvMethod`, which tells the framework `initApp` is a fixture which can be invoked in CSV tests.
 
-* Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets). Those finders relies on the inherited `CsvRunner` instance to provide cool ways to access the UI components.
+* Finally, some custom `NodeObjectFinder` have been registered to the `GwtFinder` helper object described [here](Accessing-widgets#Introspection-paths). Those finders relies on the inherited `CsvRunner` instance to provide cool ways to access the UI components.
 
 As for standard **GwtTest**, a `META-INF/gwt-test-utils.properties` file is required in the test classpath. It must declare all modules under test :
 
@@ -142,7 +142,7 @@ isNotVisible;/rpcSampleView/label
 
 * The first CSV cell desribes the `@CsvMethod` fixture to invoke. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`  , `click`, `fillText` and so on.
 
-* Other cells are the action arguments. In that case, the ```GwtCsvTest.isNotVisible(String... identifier)``` requiers the object identifier in the UI. You can read more on how to access widget [here](Accessing-widgets).
+* Other cells are the action arguments. In that case, the `GwtCsvTest.isNotVisible(String... identifier)` requiers the object identifier in the UI. You can read more on how to access widget [here](Accessing-objects).
 
 Text assertions can be written in may ways :
 
@@ -167,11 +167,11 @@ By the way, this scenario could have been written simply with the GWT API just l
 
 ## IDs based scenarios
 
-As explained [here](Accessing-widgets#Introspection-paths), XPath based synthax to retrieve objects should be used sparingly since it strongly couple your test to the implementation detail of your UI component. Changing the name of a component or adding a new component would break your introspection path and turn your test red.
+As explained [here](Accessing-objects#Introspection-paths), XPath based synthax to retrieve objects should be used sparingly since it strongly couple your test to the implementation detail of your UI component. Changing the name of a component or adding a new component would break your introspection path and turn your test red.
 
 Accessing your widgets by HTML ids would be safer and make your scenario simpler to read. Let's see how to modify the previous sample to rely on HTML ids.
 
-Like explained in the [here](Accessing-widgets#HTML-IDs), you can easily setup debug ids to widgets by using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> from GWT.
+Like explained in the [here](Accessing-objects#HTML-IDs), you can easily setup debug ids to widgets by using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> from GWT.
 
 Just modify the view class to add relevant debug ids :
 
