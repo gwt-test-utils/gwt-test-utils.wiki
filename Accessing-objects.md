@@ -8,7 +8,7 @@ The most easy way to access a private field in a test is to make this field pack
 
 ### How it works
 
-Assuming you have some view with a private button field, just remove the `private` modifier on this field. 
+Assuming you have some view with a private button field, just remove the `private` modifier on this field :
 
 ```java
 package com.googlecode.gwt.test.sample.client;
@@ -21,26 +21,62 @@ public class SampleView extends Composite {
 }
 ```
 
-Write your unit test in the same package as the `SampleView`class and you will able to access like it's public :
+Write your unit test in the same package as the `SampleView`class and you will able to access like it was public :
+
+```java
+package com.googlecode.gwt.test.sample.client;
+
+@GwtModule("com.googlecode.gwt.test.sample.Sample")
+public class SampleViewTest extends GwtTest {
+
+   @Test
+   public void clickOnButtonShouldDisplayMessageInLabel() {
+      // Arrange
+      SampleView view = new SampleView();
+
+      // Act
+      Browser.click(view.button);
+```
 
 ### When to use it
 
-As often as possible !
+**As often as possible !** It's the simplest way of accessing a field. But sometimes, you just can't make a field package protected :
 
-## HTML IDs
+* When the class which declares the field you want an access to is in a third-party dependency.
 
-### How it works
+* When you're writing integration tests, which test a lot of components (like `SampleView`) coming from different packages.
 
-### When to use it
+* When for some design purpose, it's really important that this field stays `private`.
+
+* When the object you want to access is actually not referenced using a class field. For example, the button could have been instanciated and added to the DOM in `SampleView`'s constructor. 
 
 ## Reflection
 
-### How it works
 
-### When to use it
-
-## Introspection paths
 
 ### How it works
 
 ### When to use it
+
+# Introspection paths
+
+### How it works
+
+### When to use it
+
+## HTML IDs
+
+A natural way for identifying GWT's widgets is to set them an HTML idenfier. It's done this way :
+
+```java
+button.getElement().setId("my-button");
+```
+
+But usually, you don't need HTML id on production. That's why GWT comes with a nice <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> feature to be able to set HTML ids only when debugging.
+
+
+### How it works
+
+### When to use it
+
+#
