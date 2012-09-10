@@ -18,35 +18,35 @@ Here is a recap of the latest versions of the frameworks compatible with a given
   </tr>
   <tr>
     <td>GWT 2.3.0</td>
-    <td>gwt-test-utils-0.33.5</td>
+    <td>gwt-test-utils-0.33.4</td>
   </tr>
   <tr>
     <td>GWT 2.2.0</td>
-    <td>gwt-test-utils-0.28.12</td>
+    <td>gwt-test-utils-0.28.11</td>
   </tr>
   <tr>
     <td>GWT 2.1.1</td>
-    <td>gwt-test-utils-0.25.9</td>
+    <td>gwt-test-utils-0.25.8</td>
   </tr>
   <tr>
     <td>GWT 2.1.0</td>
-    <td>gwt-test-utils-0.25.9</td>
+    <td>gwt-test-utils-0.25.8</td>
   </tr>
    <tr>
     <td>GWT 2.0.4</td>
-    <td>gwt-test-utils-0.22.9</td>
+    <td>gwt-test-utils-0.22.8</td>
   </tr>
   <tr>
     <td>GWT 2.0.3</td>
-    <td>gwt-test-utils-0.22.9</td>
+    <td>gwt-test-utils-0.22.8</td>
   </tr>
   <tr>
     <td>GWT 2.0.2</td>
-    <td>gwt-test-utils-0.22.9</td>
+    <td>gwt-test-utils-0.22.8</td>
   </tr>
   <tr>
     <td>GWT 2.0.1</td>
-    <td>gwt-test-utils-0.22.9</td>
+    <td>gwt-test-utils-0.22.8</td>
   </tr>
   
 </table>
