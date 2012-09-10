@@ -36,6 +36,10 @@ public class SampleViewTest extends GwtTest {
 
       // Act
       Browser.click(view.button);
+      
+      ...
+  }
+}
 ```
 
 ### When to use it
@@ -52,9 +56,48 @@ public class SampleViewTest extends GwtTest {
 
 ## Reflection
 
-
+Accessing private field is possible using [Java Reflection API](http://java.sun.com/developer/technicalArticles/ALT/Reflection/). Classes from `java.lang.reflect` are not emulated by GWT's compiler, so they are not usable in a `GWTTestCase`subclass.<br/>
+By chance, you can use it with **gwt-test-utils** ;-)
 
 ### How it works
+
+Assuming you have some view with a private button field :
+
+```java
+package com.googlecode.gwt.test.sample.client;
+
+public class SampleView extends Composite {
+
+  private Button button;
+   
+   ...
+}
+```
+
+Since the Java Reflection API is not so userfriendly, **gwt-test-utils** provides some utilities to simplify it in the [GwtReflectionUtils](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/gwt-test-utils/src/main/java/com/googlecode/gwt/test/utils/GwtReflectionUtils.java) class. To access the button, just use :
+
+```java
+package com.googlecode.gwt.test.sample.client;
+
+@GwtModule("com.googlecode.gwt.test.sample.Sample")
+public class SampleViewTest extends GwtTest {
+
+   @Test
+   public void clickOnButtonShouldDisplayMessageInLabel() {
+      // Arrange
+      SampleView view = new SampleView();
+      Button button = GwtReflectionUtils.getPrivateFieldValue(view, "button");
+
+      // Act
+      Browser.click(button);
+    
+      ...
+  }
+}
+```
+
+As an alternative, you could use the great [fest-reflect](http://code.google.com/p/fest/) API, it would work to ;-)
+
 
 ### When to use it
 
