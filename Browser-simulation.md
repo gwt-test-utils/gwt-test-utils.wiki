@@ -85,6 +85,7 @@ But this 'synchronous' behavior is not relevant in some cases, where you explici
 
 * using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleDeferred(com.google.gwt.core.client.Scheduler.ScheduledCommand)">Scheduler.scheduleDeferred(ScheduledCommand)</a>
 * using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.RepeatingCommand)">Scheduler.scheduleFinally(RepeatingCommand)</a> or <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.ScheduledCommand)">scheduleFinally(ScheduledCommand)</a>
+* using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleEntry(com.google.gwt.core.client.Scheduler.RepeatingCommand)">Scheduler.scheduleEntry(RepeatingCommand)</a> or <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleEntry(com.google.gwt.core.client.Scheduler.ScheduledCommand)">Scheduler.scheduleEntry(ScheduledCommand)</a>
 * for remote services `AsynchCallback` execution, which should be done after each other synchronous code has been executed.
 
 
