@@ -9,7 +9,7 @@ To start writing integration tests with the CSV grammar, you will need to add th
 
 First, let's write a combinaison of browser actions on a simple UI, with no server call.
 
-The main ```EntryPoint``` for our simple GWT module : 
+The main `EntryPoint` for our simple GWT module : 
 
 ```java
 public class CsvSample implements EntryPoint {
@@ -99,7 +99,7 @@ As for standard **GwtTest**, a `META-INF/gwt-test-utils.properties` file is requ
 com.googlecode.gwt.test.sample.CsvSample = gwt-module
 ```
 
-Now, you can write your first CSV senario which will use ```GwtCsvTest``` fixtures. Create a `functional-tests/basic-test.csv` file : 
+Now, you can write your first CSV senario which will use `GwtCsvTest` fixtures. Create a `functional-tests/basic-test.csv` file : 
 
 ```
 A complete scenario to validate all RpcSampleView behaviors
@@ -132,7 +132,7 @@ assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It lo
 ```
 
 * First, the CSV scenario is launched with the `start` inscruction. Every line before this start would be considere as non exectuable.
-* Than, the ```@CsvMethod CsvSampleTest.initApp()``` fixture is invoked to instanciate the GWT application.
+* Than, the `@CsvMethod CsvSampleTest.initApp()` fixture is invoked to instanciate the GWT application.
 
 Since the application is initialized, you can write your action/assertions to validate the UI behaviors. Let's explain the first line :
 
@@ -140,7 +140,7 @@ Since the application is initialized, you can write your action/assertions to va
 isNotVisible;/rpcSampleView/label
 ```
 
-* The first CSV cell desribes the `@CsvMethod` fixture to invoke. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`  , `click`, `fillText` and so on.
+* The first CSV cell desribes the `@CsvMethod` fixture to invoke. `GwtCsvTest` provides a lot of default fixtures, such as `assertNotExist`, `assertExact` `assertText`, `isEnabled`, `click`, `fillText` and so on.
 
 * Other cells are the action arguments. In that case, the `GwtCsvTest.isNotVisible(String... identifier)` requiers the object identifier in the UI. You can read more on how to access widget [here](Accessing-objects).
 
@@ -157,9 +157,9 @@ Those 4 lines check exactly the same thing with 3 different prefix processors :
 
 * _**root**_ refers to the `RootPanel` itself. The corresponding `NodeObjectFinder` is registered by default in `GwtCsvTest`
  
-* _**app**_ refers to the custom ```EntryPoint``` instance initialized though the `CsvSampleTest.initApp()` method. Its `NodeObjectFinder` is registered in the setup phase of the test.
+* _**app**_ refers to the custom `EntryPoint` instance initialized though the `CsvSampleTest.initApp()` method. Its `NodeObjectFinder` is registered in the setup phase of the test.
         
-* _**rpcSampleView**_ refers to the ```SampleView``` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
+* _**rpcSampleView**_ refers to the `SampleView` instance added to the `RootPanel` in `CsvSample.onModuleLoad()`. Its `NodeObjectFinder` is registered in the setup phase of the test.
 
 The 4th assertion illustrates every text assertion fixtures can be used to validate `HasText.getText()`. You don't have to explicitly add the `/text` suffix for those.
 
