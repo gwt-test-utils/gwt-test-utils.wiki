@@ -101,11 +101,19 @@ As an alternative, you could use the great [fest-reflect](http://code.google.com
 
 ### When to use it
 
-# Introspection paths
+Reflection is usefull when you want to access a private field of a class you cannot modify.
+
+But you must be aware accessing private members violates the object encapsulation principle and make your test depending on implementation details that may change over time.
+
+## Introspection paths
 
 ### How it works
 
+TODO
+
 ### When to use it
+
+TODO
 
 ## HTML IDs
 
@@ -117,9 +125,10 @@ button.getElement().setId("my-button");
 
 But usually, you don't need HTML id on production. That's why GWT comes with a nice <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#ensureDebugId(java.lang.String)">UIObject.ensureDebugId()</a> feature to be able to set HTML ids only when debugging.
 
-
 ### How it works
+
+TODO
 
 ### When to use it
 
-#
+TODO
