@@ -1,4 +1,4 @@
-To be able to run client code in a JVM without any servlet container or browser plugin, **gwt-test-utils** requiers a `META-INF/gwt-test-utils.properties` configuration file at the root of your project test classpath.
+To be able to run client code in a JVM without any servlet container or browser plugin, **gwt-test-utils** requires a `META-INF/gwt-test-utils.properties` configuration file at the root of your project test classpath.
 
 Assuming your application consists of two GWT modules and you want to test both, you'll have to declare them in this `gwt-test-utils.properties`: 
 
@@ -10,7 +10,7 @@ com.example.mywebapp.YourModule2 = gwt-module
 Each declared module will be parsed by **gwt-test-utils** to build the set of classes which will be compiled in JavaScript and operated some magic modifications on them.
 
 Note that you won't have to declare modules which are inherited by the module you've declared in _gwt-test-utils.properties_ file. 
-So, if `YourModule2` was inheriting `YourModule1`, it would be useless to declare `YourModule1` in your configuration file.
+So, if `YourModule2` was inheriting `YourModule1`, there is no need to declare `YourModule1` in your configuration file.
 
 ## First view unit test
 
@@ -68,8 +68,8 @@ public class SampleView extends Composite {
 
 When user starts filling the textbox, the _"Say Hello"_ button is enabled and when it is clicked, the label is displayed with text _"Hello XXX"_. Couldn't be simpler !
 
-The first unit test we need to write will simply assert that filling some text will enabled the button, without displaying anything.<br/>
-Then, we'll need a second unit test to ensure that when the textbox is filled with _"Ben Linus"_, a click to the button would display _"Hello Ben Linus"_.
+The first unit test we need to write will simply assert that filling some text will enable the button, without displaying anything.<br/>
+Then, we'll need a second unit test to ensure that when the textbox is filled with _"Ben Linus"_, then a click to the button displays _"Hello Ben Linus"_.
 
 #### gwt-test-utils configuration:
 
@@ -120,9 +120,9 @@ public class SampleViewTest extends GwtTest {
 }
 ```
 
-* The test class *must* extends `GwtTest` or one of its subclasses instead of the standard `GWTTestCase`. It provides the mechanism to allow the instanciation of GWT components without any web server.
+* The test class *must* extend `GwtTest` or one of its subclasses instead of the standard `GWTTestCase`. It provides the mechanism to allow the instantiation of GWT components without any web server.
 
-* The test class **must** be annoted with `GwtModule`to tell _gwt-test-utils_ which module is under test in the current test class. **Be carefull to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
+* The test class **must** be annotated with `GwtModule` to tell _gwt-test-utils_ which module is under test in the current test class. **Be careful to use a module you've declared in your META-INF/gwt-test-utils.properties** with the `gwt-module` key/value pair. Otherwise, an exception would be thrown.
 
 * The `Browser` class provides some helpful methods to simulate user actions, such as click, blur, fillText, etc. More details [here](Using-events).
 
