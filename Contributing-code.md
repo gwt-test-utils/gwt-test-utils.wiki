@@ -1,4 +1,4 @@
-Submitting a GitHub pull request is the easiest way to contribute. We can never thank you enough for contributing, and there is no such thing as 'small contribution' ;-).
+Submitting a GitHub pull request is the easiest way to contribute. We can never thank you enough for any contribution !
 
 But to keep the source consistent, readable, diffable and easy to merge, we use a fairly rigid coding style, and all pull requests will be expected to conform to the style outlined here.
 
