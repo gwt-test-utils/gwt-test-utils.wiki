@@ -30,7 +30,7 @@ All methods should be sorted alphabetically. Sorting is also recommended for fie
 
 Using Eclipse, you can easily configure automatically sorting. Check the _"sort members"_ feature in _Preferences | Java > Editor > Save Actions | Additional save actions > Configure... > Sort members_. 
 
-Than, go to _Preferences | Java > Appearance > Members Sort Order_ and configure it like [that](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/code-style/gwt-test-utils-sort-order.png).
+Than, just go to _Preferences | Java > Appearance > Members Sort Order_ and configure it like [that](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/code-style/gwt-test-utils-sort-order.png).
  
  
 ### Unit Testing
