@@ -23,6 +23,6 @@
 
 - [[GWT compatibility]]
 - [[FAQ]]
-- [[ontributing code]]
+- [[Contributing code]]
 - [[Changelog]]
 - [[Migration to 0.40]]
