@@ -3,7 +3,7 @@
 * make gwt-user and gwt-servlet provided dependencies
 * Filter irrelevant error messages logged by GwtTreeLogger
 * Modify Browser's method signature, to take interface (IsWidget,
-HasText..) object instead of real Widgets as much as possible
+HasText..) objects instead of real Widgets as much as possible
 * CompilationStateClassLoader now relies on gwt-test-utils.properties
 'delegate' set
 * GwtAssertions now extends Assertions from fest-assert as advised
