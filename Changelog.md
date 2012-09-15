@@ -1,3 +1,26 @@
+### Version 0.41 (GWT 2.4) : _09/15/2012_
+
+* make gwt-user and gwt-servlet provided dependencies
+* Filter irrelevant error messages logged by GwtTreeLogger
+* Modify Browser's method signature, to take interface (IsWidget,
+HasText..) object instead of real Widgets as much as possible
+* CompilationStateClassLoader now relies on gwt-test-utils.properties
+'delegate' set
+* GwtAssertions now extends Assertions from fest-assert as advised
+[here](https://github.com/alexruiz/fest-assert-2.x/wiki/Creating-specific-assertions)
+* Improve GwtTestWithEasyMock
+* add ScrollPanelPatcher
+* Fix issue when trying to Mock NativePreviewEvent with Mockito
+* Fix BrowserSimulator.fireLoopEnd() when mixing scheduled commands and RPC
+callbacks
+* Fix Scheduler RepeatingCommand behavior
+* Fix [issue 161](http://code.google.com/p/gwt-test-utils/issues/detail?id=161) : fix support for gwt-guava which was broken since 0.40
+* Fix [issue 162](http://code.google.com/p/gwt-test-utils/issues/detail?id=162) : add support for @UiConstructor with non String arguments
+* Fix [issue
+164](http://code.google.com/p/gwt-test-utils/issues/detail?id=164) :
+remove parameter used in constructor to the map of parameter used to
+populate the widget (using BeanUtils)
+
 ### Version 0.40 (GWT 2.4) : _08/29/2012_
 
 * Migration to GitHub
