@@ -32,5 +32,6 @@ _The following documentation is based on many code samples available on the [gwt
 
 1. [[GWT compatibility]]
 2. [[FAQ]]
-3. [[Migration to 0.40]]
+3. [[Contributing code]]
 4. [[Changelog]]
+5. [[Migration to 0.40]]
