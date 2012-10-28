@@ -1,3 +1,20 @@
+### Version 0.42 (GWT 2.4) : _10/28/2012_
+* Fix [issue 11](https://github.com/gwt-test-utils/gwt-test-utils/issues/11) : browse
+workspace searching for java folders & fix maven module java class discovery
+* Improve not supported overlay type exception message
+* Fix PlaceHistoryMapper support (broken for empty @Tokenizer)
+* Remove PopupPanelPatcher which was wrong
+* Fix GIN binding support when dealing with dependencies managed by
+Providers
+* Fix GIN support with binded class with no target but with custom scope
+* delegate the loading of "org.apache.xerces." classes to the parent classloader
+* Improve TableRowElementPatcher
+* Fix fireLoopEnd() with mocked RPC services
+* Add CsvMethodInvocationHandler feature
+* Add enum convert to UiBinderBeanUtils
+* Improve @CsvMethod fixture execution: trigger a Browser eventLoop end
+before and better feedback on error
+
 ### Version 0.41 (GWT 2.4) : _09/15/2012_
 
 * make gwt-user and gwt-servlet provided dependencies
