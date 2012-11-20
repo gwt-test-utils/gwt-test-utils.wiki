@@ -1,3 +1,11 @@
+### Version 0.42 (GWT 2.5) : _11/20/2012_
+* Support for GWT 2.5
+* Mockito support improvement : Add the possibility to stub many time the
+same RPC method with different result
+* GwtAssertions can't extend Assertions because of possible ambiguous
+assertThat invokations
+* Fix ConstantWithLookup error management
+
 ### Version 0.42 (GWT 2.4) : _10/28/2012_
 * Fix [issue 11](https://github.com/gwt-test-utils/gwt-test-utils/issues/11) : browse
 workspace searching for java folders & fix maven module java class discovery
