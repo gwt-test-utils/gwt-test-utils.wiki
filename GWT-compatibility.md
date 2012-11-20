@@ -13,6 +13,10 @@ Here is a recap of the latest versions of the frameworks compatible with a given
     <th>Lastest gwt-test-utils-compatible version</th>
   </tr>
   <tr>
+    <td>GWT 2.5.0</td>
+    <td>gwt-test-utils-0.43</td>
+  </tr>
+  <tr>
     <td>GWT 2.4.0</td>
     <td>gwt-test-utils-0.42</td>
   </tr>
