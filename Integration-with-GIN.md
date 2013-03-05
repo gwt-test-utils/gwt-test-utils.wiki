@@ -49,7 +49,7 @@ public class MyJukitoGwtTest extends GwtTest {
    IsSuperButton someMockButton;
 
    @Test
-   public void shouldInjectBoundImplementation(@Real IsSuperButton someRealButton) throws Exception {
+   public void shouldInjectBoundImplementation(@Real IsSuperButton someRealButton) {
       assertThat(someRealButton, instanceOf(SupperButtonImpl.class));
    }
 }
