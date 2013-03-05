@@ -28,7 +28,6 @@ public MyGinTest extends GwtTest {
 ```java
 @RunWith(JukitoGwtTestRunner.class)
 @GwtModule("com.googlecode.gwt.test.sample.GINSample")
-@RunWith(JukitoGwtTestRunner.class)
 public class MyJukitoGwtTest extends GwtTest {
 
    public static class Module extends JukitoModule {
