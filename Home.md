@@ -1,10 +1,10 @@
-**gwt-test-utils** is a Java testing framework for GWT applications. It provides a simple way to test your GWT client code without `GWTTestCase` or any servlet container instance !<br/>
-It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html) available for GWT, letting you use any Java tool you want without restriction with almost no required configuration.
+**gwt-test-utils** is a Java testing framework for GWT applications. It provides a simple way to test your GWT client code without `GWTTestCase` or any servlet container instance!<br/>
+It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html) available for GWT, letting you use any Java tool you want without restriction with barely any required configuration.
 
 **gwt-test-utils** allows you to write Java tests of many natures:
-* strict component unit tests, where every other objects may be mocked (like RPC services, etc.).
-* complex application use cases, where you'll test a part of your UI's workflow.
-* automated acceptance tests, where you'll write fixtures with **gwt-test-utils** (for example, it suits well with [Concordion](http://www.concordion.org/)).
+* strict component unit tests, where every other object may be mocked (like RPC services, etc.).
+* complex application use cases, where you test a part of your UI's workflow.
+* automated acceptance tests, where you'll write fixtures with **gwt-test-utils** (for example, it works well with [Concordion](http://www.concordion.org/)).
 
 <br/>
 _The following documentation is based on many code samples available on the [gwt-test-utils-samples GitHub repository](https://github.com/gwt-test-utils/gwt-test-utils-samples)._
