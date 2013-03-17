@@ -7,8 +7,11 @@ If you want to test your [GXT](http://www.sencha.com/products/gxt) based compone
   <groupId>com.googlecode.gwt-test-utils</groupId>
   <artifactId>gwt-test-utils-gxt2</artifactId>
   <version>X</version>
+  <scope>test</scope>
 </dependency>
 ```
+
+That's it ;-)
 
 #### For GXT 3.0 :
 
