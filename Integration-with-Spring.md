@@ -4,6 +4,19 @@ But you also might want to test your entire stack. That's why **gwt-test-utils**
 
 ## How to use
 
+First of all, Spring support depends on spring-test.jar. You have to add it to your test classpath if it is not already included :
+
+```
+dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-test</artifactId>
+    <version>X</version>
+    <scope>test</scope>
+</dependency>
+```
+
+Then, you can write your first test class :
+
 ```java
 @ContextConfiguration(locations = {"classpath:applicationContext-test.xml"}, loader = GwtTestContextLoader.class)
 @GwtModule("com.googlecode.gwt.test.sample.SpringSample")
