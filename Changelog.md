@@ -1,4 +1,4 @@
-### Version 0.44 (GWT 2.5) : _03/11/2013_
+### Version 0.44 (GWT 2.5.x) : _03/11/2013_
 * Support [GWT-Bootstrap](http://gwtbootstrap.github.com/) thank to [Kenichiro Tanaka](https://github.com/kenichiro22)
 * Support for [Jukito](https://code.google.com/p/jukito/) thank to [Przemek Galazka](https://github.com/przemekgalazka)
 * Update GIN to version 2.0.0 and improve support (AsyncProvider...)
