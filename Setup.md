@@ -39,7 +39,7 @@ If you need to use one of them, you'll have to add the following repository :
 
 ### Without Maven 
 
-All artifacts are available in the [Download section](https://github.com/gwt-test-utils/gwt-test-utils/downloads).
+All artifacts are available in the [Download section](https://code.google.com/p/gwt-test-utils/downloads/list).
 
 The framework requiers some third-party librairies you should add to your project test classpath :
 
