@@ -49,6 +49,7 @@ The framework requiers some third-party librairies you should add to your projec
  * gwt-servlet-2.0.1+.jar
  * *gwt-dev-2.0.1+.jar*
  * javassist-3.12+.jar
+ * commons-beanutils-core-1.8.3+.jar
  * junit-4.5+.jar
  * fest-assert-core-2.0M7+.jar
  * fest-util-1.2.2+.jar
