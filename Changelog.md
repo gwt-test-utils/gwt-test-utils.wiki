@@ -1,4 +1,27 @@
-### Version 0.42 (GWT 2.5) : _11/20/2012_
+### Version 0.44 (GWT 2.5) : _03/11/2013_
+* Support [GWT-Bootstrap](http://gwtbootstrap.github.com/) thank to [Kenichiro Tanaka](https://github.com/kenichiro22)
+* Support for [Jukito](https://code.google.com/p/jukito/) thank to [Przemek Galazka](https://github.com/przemekgalazka)
+* Update GIN to version 2.0.0 and improve support (AsyncProvider...)
+* Update [Mockito](https://code.google.com/p/mockito/) to 1.9.5 with no backward compatibility
+* Add the possibility to tweak Mockito's default AnnotationEngine
+* Support for custom Generators
+* Support for Storage API
+* Support for StylesBuilder
+* Add new [fest-assert](https://github.com/alexruiz/fest-assert-2.x) assertions (Panel, TabPanel, Element..)
+* Add a JavaClassModifier to make all classes loaded by gwt-test-utils
+classloader public (to help mocking)
+* Add a new API to detect whenever a CSV file is launched
+* Fix [issue
+12](https://github.com/gwt-test-utils/gwt-test-utils/issues/12) :
+support for XML Document.toString() and Element.toString()
+* Fix [issue
+14](https://github.com/gwt-test-utils/gwt-test-utils/issues/14) :
+support for `<ui:text>` element
+* Fix [issue
+24](https://github.com/gwt-test-utils/gwt-test-utils/issues/24) : bug with DeferredReplaceWithCreateHandler
+
+
+### Version 0.43 (GWT 2.5) : _11/20/2012_
 * Support for GWT 2.5
 * Mockito support improvement : Add the possibility to stub many time the
 same RPC method with different result
