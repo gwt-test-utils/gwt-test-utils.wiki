@@ -27,6 +27,7 @@ _The following documentation is based on many code samples available on the [gwt
 2. [[Integration with spring-test | integration-with-spring]]
 3. [[Integration with Guice]]
 4. [[Integration with GIN]]
+5. [[Integration with GWT-Bootstrap]]
 
 ## Usefull readings
 
