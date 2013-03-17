@@ -18,6 +18,7 @@
 - [[Integration with spring-test | integration-with-spring]]
 - [[Integration with Guice]]
 - [[Integration with GIN]]
+- [[Integration with GWT-Boostrap]]
 
 ### Usefull readings
 
