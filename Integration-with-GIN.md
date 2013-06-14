@@ -19,7 +19,7 @@ public MyGinTest extends GwtTest {
 
 ## Integration with Jukito
 
-[Jukito](https://code.google.com/p/jukito/) is an awesome way to bring Guice / GIN support in your  tests. Thank to [Przemek Galazka](https://github.com/przemekgalazka), it is available in **gwt-test-utils** to !
+[Jukito](https://code.google.com/p/jukito/) is an awesome way to bring Guice / GIN support in your  tests. Thank to [Przemek Galazka](https://github.com/przemekgalazka), it is available in **gwt-test-utils** too !
 
  * You'll need to add the jukito jar in your classpath.
  * Then, just use the `JukitoGwtTestRunner` class runner like that :
