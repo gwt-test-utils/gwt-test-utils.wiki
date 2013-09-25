@@ -1,3 +1,11 @@
+### Version 0.45 (GWT 2.5.x) : _09/24/2013_
+* Update to GWT 2.5.1
+* Added support for JSONObject.containsKey(..)
+* Added WidgetUtils.getWidget(Element e)
+* Fix [issue 33](https://github.com/gwt-test-utils/gwt-test-utils/issues/33) : delegate the loading of org.dom4j.* classes to the default classloader
+* Fix issue reported in [pull request #38](https://github.com/gwt-test-utils/gwt-test-utils/pull/38) : Check gwtModules is non-empty after parsing all properties files
+
+
 ### Version 0.44 (GWT 2.5.x) : _03/11/2013_
 * Support [GWT-Bootstrap](http://gwtbootstrap.github.com/) thank to [Kenichiro Tanaka](https://github.com/kenichiro22)
 * Support for [Jukito](https://code.google.com/p/jukito/) thank to [Przemek Galazka](https://github.com/przemekgalazka)
