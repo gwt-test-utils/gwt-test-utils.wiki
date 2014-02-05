@@ -54,7 +54,7 @@ Here is you to setup a simple ServletMockProvider in the `RpcSampleViewMockingSe
 @Before
 public void before() {
 
-  /** Servlet API mock helpers from gwt-test-utils **/
+  /** Servlet API mock helpers from spring-test **/
   private MockServletConfig mockConfig;
   private MockHttpServletRequest mockRequest;
   
