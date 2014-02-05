@@ -1,3 +1,8 @@
+### Version 0.46 (GWT 2.5.x) : _02/05/2014_
+* Fix [issue 17](https://github.com/gwt-test-utils/gwt-test-utils/issues/17) : handles spaces encoded %20
+* Improve hostpage detection (by reading web.xml)
+* Internal refactoring / code cleaning
+
 ### Version 0.45 (GWT 2.5.x) : _09/24/2013_
 * Update to GWT 2.5.1
 * Added support for JSONObject.containsKey(..)
