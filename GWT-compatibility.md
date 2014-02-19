@@ -14,7 +14,7 @@ Here is a recap of the latest versions of the frameworks compatible with a given
   </tr>
   <tr>
     <td>GWT 2.5.1</td>
-    <td>gwt-test-utils-0.44</td>
+    <td>gwt-test-utils-0.46</td>
   </tr>
   <tr>
     <td>GWT 2.5.0</td>
