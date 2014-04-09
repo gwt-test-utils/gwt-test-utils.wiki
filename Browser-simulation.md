@@ -58,10 +58,10 @@ public void complexClickOnButtonShouldDisplayMessageInLabel() {
 In real life, your favorite web browser won't allow you to trigger any event on a _disabled_ or _display:none_ UI components, such as text boxes, buttons, etc.<br/>
 The `Browser` class does the same by checking the targeted widget state before dispatching any event on it.
 
-There is a special case for _attached / detached_ widgets. Real browsers won't let you trigger events on detached widgets, since they aren't displayed on screen. But `Browser` class by default will be able to dispatch any event on a detached widget.<br/>
+There is a special case for _attached / detached_ widgets. Real browsers won't let you trigger events on detached widgets, since they aren't displayed on screen. But by default the `Browser` class will be able to dispatch any event on a detached widget.<br/>
 Actually, we decided that having to add a widget we want to unit test to the GWT `RootPanel` (or `RootLayoutPanel`) so it will be attached to the fake DOM was an unnecessary constraint.
 
-This behavior can easily be overrided if you want `Browser` to check for a widget _attached / detached_ state before dispatching events on it. In your test class, just use the `GwtTest.setCanDispatchEventsOnDetachedWidgets(...)` protected method like that:
+This behavior can easily be overridden if you want `Browser` to check for a widget _attached / detached_ state before dispatching events on it. In your test class, just use the `GwtTest.setCanDispatchEventsOnDetachedWidgets(...)` protected method like that:
 
 ```java
 @Before
@@ -70,7 +70,7 @@ public void setupBrowser() {
 }
 ```
 
-Just keep in mind this feature is reseted to `true` between each tests.
+Just keep in mind this feature is reset to `true` between each tests.
 
 ## Browser's event loop simulation
 
@@ -78,10 +78,10 @@ With JavaScript, most events are asynchronous. When an asynchronous event occurs
 
 Real web browsers have an inner loop, called _Event Loop_, which checks the queue and processes events, executes functions etc.
 
-**gwt-test-utils** browser implementation doesn't have a real _Event Loop_, since your tests are executed in a thread without any pause to notify this loop it can processed queued events, DOM modifications, `ScheduledCommand`, async callbacks, etc.<br/>
-So, when you attach some Widget to the DOM, it's immediately attached.
+The **gwt-test-utils** browser implementation doesn't have a real _Event Loop_, since your tests are executed in a thread without any pause to notify this loop it can process queued events, DOM modifications, `ScheduledCommand`, async callbacks, etc.<br/>
+So, when you attach some Widget to the DOM it's immediately attached.
 
-But this 'synchronous' behavior is not relevant in some cases, where you explicitly want to invoke code with some delay :
+But this 'synchronous' behavior is not desirable in those cases where you explicitly want to invoke code with some delay :
 
 * using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleDeferred(com.google.gwt.core.client.Scheduler.ScheduledCommand)">Scheduler.scheduleDeferred(ScheduledCommand)</a>
 * using <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.RepeatingCommand)">Scheduler.scheduleFinally(RepeatingCommand)</a> or <a href="http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/core/client/Scheduler.html#scheduleFinally(com.google.gwt.core.client.Scheduler.ScheduledCommand)">scheduleFinally(ScheduledCommand)</a>
@@ -119,7 +119,7 @@ public class SampleViewTest extends GwtTest {
 }
 ```
 
-This unit test is pretty straightfoward. But running it, you'll get  a `GwtTestException` :
+This unit test is pretty straight foward. But running it you'll get  a `GwtTestException` :
 
 ```
 com.googlecode.gwt.test.exceptions.GwtTestException: One exception thrown during gwt-test-utils cleanup phase : 
@@ -132,7 +132,7 @@ Caused by: com.googlecode.gwt.test.exceptions.GwtTestException: 1 pending schedu
 	at com.googlecode.gwt.test.GwtTest.tearDownGwtTest(GwtTest.java:85)
 ```
 
-In fact, your test ran successfully. But after each `@Test` methods, **gwt-test-utils** verify there is no pending command command to be executed, and would throw an exception if it find one, telling you it must be triggered manually. Let's see how to do this !
+In fact, your test ran successfully. But after each `@Test` method **gwt-test-utils** verify there is no pending command to be executed, and would throw an exception if it find one, telling you it must be triggered manually. Let's see how to do this !
 
 ### The BrowserSimulator interface
 
@@ -168,7 +168,7 @@ public void deferredCommandShouldNotBeTriggerSynchronously() {
 ```
 
 
-You should never care about the **gwt-test-utils** internal implementation of the `BrowserSimulator`interface. But keep in mind it's there every commands and asyncCallbacks are queued. This implementation is used to fire an event loop end automatically whenever it seems relevant, like before and after you trigger an DOM event using `Browser` utilities.<br/>
+You should never care about the **gwt-test-utils**' internal implementation of the `BrowserSimulator`interface. But keep in mind it's there every command and asyncCallback is queued. This implementation is used to fire an event loop end automatically whenever it seems relevant, like before and after you trigger a DOM event using `Browser` utilities.<br/>
 There should be very few cases where you'll need to use `getBrowserSimulator().fireLoopEnd()` manually.
 
 
