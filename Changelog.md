@@ -1,4 +1,4 @@
-### Version 0.46 (GWT 2.6.x) : _03/09/2014_
+### Version 0.46 (GWT 2.6.0) : _03/09/2014_
 * Update to GWT 2.6.0 (*breaking changes in internal APIs*)
 * Fix GwtStringUtils.parseDouble implementation
 * Fix WebXmlUtils.getHostPagePath
