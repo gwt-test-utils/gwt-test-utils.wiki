@@ -3,7 +3,7 @@ An important thing to know about **gwt-test-utils** is that it relies on _GWT in
 So, when a new _GWT_ version is released, its compatibility with the current version of **gwt-test-utils** cannot be ensured. 
 In order to make them work together, we may have to apply some modifications on the framework internal APIs ; those changes could, in turn, break the framework's compatibility with older versions of _GWT_.
 
-We maintain a branch for each version since _GWT 2.0.1_.
+We maintain a branch for each version since _GWT 2.5.0_.
 
 Here is a recap of the latest versions of the frameworks compatible with a given _GWT_ version :
 
