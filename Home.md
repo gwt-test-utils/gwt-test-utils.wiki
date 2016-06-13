@@ -6,6 +6,8 @@ It's the most advanced [Test Double](http://xunitpatterns.com/Test%20Double.html
 * complex application use cases, where you test a part of your UI's workflow.
 * automated acceptance tests, where you'll write fixtures with **gwt-test-utils** (for example, it works well with [Concordion](http://www.concordion.org/)).
 
+**gwt-test-utils** requires Java 7+.
+ 
 <br/>
 _The following documentation is based on many code samples available on the [gwt-test-utils-samples GitHub repository](https://github.com/gwt-test-utils/gwt-test-utils-samples)._
 
