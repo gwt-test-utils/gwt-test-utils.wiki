@@ -4,7 +4,7 @@ But to keep the source consistent, readable, diffable and easy to merge, we use 
 
 ### Code Formatter
 
- To make it easier to format your code correctly, use the [gwt-test-utils style formatter](https://github.com/gwt-test-utils/gwt-test-utils/blob/master/code-style/gwt-test-utils-format.xml) for Eclipse _(Preferences | Java > Code Style > Formatter | Import...)_.
+We now use [IntelliJ IDEA](https://www.jetbrains.com/idea/) default code formatter.
 
 ### Class Structure and Member Sort Order
 
