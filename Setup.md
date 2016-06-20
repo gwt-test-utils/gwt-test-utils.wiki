@@ -49,7 +49,7 @@ The framework requiers some third-party librairies you should add to your projec
  * gwt-servlet-2.0.1+.jar
  * *gwt-dev-2.0.1+.jar*
  * junit-4.5+.jar
- * javassist-3.12+.jar
+ * javassist-3.20.0-GA+.jar
  * fest-assert-core-2.0M7+.jar
  * fest-util-1.2.2+.jar
  * commons-beanutils-core-1.8.3+.jar
@@ -61,7 +61,7 @@ The framework requiers some third-party librairies you should add to your projec
 If you are interested in using a java mocking framework, **gwt-test-utils** has been tested with :
 
  * easymock-3.0+.jar
- * mockito-core-1.8.5+.jar
+ * mockito-core-1.10.5+.jar
 
 If you are interested in testing a GWT + Spring application with **gwt-test-utils**, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
