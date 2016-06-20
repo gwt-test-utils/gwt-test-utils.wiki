@@ -1,3 +1,13 @@
+### Version 0.51 (GWT 2.7.0) : _12/06/2016_
+* Update to GWT 2.7.0 (*breaking changes in internal APIs*)
+* Update sources to Java 1.7
+* Can be build with both JDK7 or JDK8
+* Patch Node.removeAllChildren()
+* Patch GWT.runAsyncImpl()
+* Fix FormPanelPatcher implementation
+* Clear History.token after each test
+* New code formatter (IntelliJ's default)
+
 ### Version 0.46 (GWT 2.6.0) : _03/09/2014_
 * Update to GWT 2.6.0 (*breaking changes in internal APIs*)
 * Fix GwtStringUtils.parseDouble implementation
