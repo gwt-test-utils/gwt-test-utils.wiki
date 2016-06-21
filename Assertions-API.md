@@ -2,9 +2,9 @@ We believe that the most valuable part of a test are its assertions. Clear and c
 
 That's why **gwt-test-utils** has to provide an API to write understandable assertions on GWT component as easily as possible.
 
-## A fest-assert extension for Widgets
+## An assertj extension for Widgets
 
-[fest-assert](https://github.com/alexruiz/fest-assert-2.x) is an amazing library to substitute JUnit or TestNG assertions. Once you start using it, you can't go back. <br/>
+[assertj](https://github.com/joel-costigliola/assertj-core) is a great library to substitute JUnit or TestNG assertions. Once you start using it, you can't go back. <br/>
 That's why we decided implement a `GwtAssertions` utilities class based on `Assertions` to provide the same comfort for writing and the same level of feedback whenever an assertion fails. See by yourself :
 
 #### with JUnit assertions :

@@ -26,9 +26,9 @@ Fill the textbox with 'World', and click the button. The client calls the server
 
 Ok, you now have a very simple "Hello World!" application. The most logical way to test it would be something like:
 
- * **Arrange:** Fill the textbox
- * **Act:** Click the 'Send' button
- * **Assert:** Check the dialogbox is shown and its html is as expected
+ * **Given:** Fill the textbox
+ * **When:** Click the 'Send' button
+ * **Then:** Check the dialogbox is shown and its html is as expected
 
 But testing it with ``GWTTestCase`` would not be so simple. You would have to :
 
@@ -43,11 +43,10 @@ But testing it with ``GWTTestCase`` would not be so simple. You would have to :
 
 1. Add all librairies required by **gwt-test-utils** : 
   * _gwt-test-utils-X.jar_
- * _javassist-3.12.1.GA+.jar_
+ * _javassist-3.20.0-GA+.jar_
  * _junit-4.5+.jar_
  * _slf4j-api-1.6+.jar_
- * _fest-assert-core-2.0M7+.jar_
- * _fest-util-1.2.2+.jar_
+ * _assertj-core-3.4.1+.jar_
 
 2. Create a META-INF/gwt-test-utils.properties file in your test classpath, e.g., in "test" directory. Add this line in it :
 
@@ -123,7 +122,7 @@ public class GwtTestSampleTest extends GwtTest {
  * Before each test method, create and initialize a new app by calling the ``EntryPoint.onModuleLoad()`` method on it. The simple "pre assertions" demonstrate three important things:
   *  the DOM is automatically reinitialize between two tests :-)
   *  You can use the ```GwtFinder.object(...)``` API to retrieve Widget instances very easily, based on their DOM id for example.
-  * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the awesome [fest-assert](https://github.com/alexruiz/fest-assert-2.x) library).
+  * You can use the ```GwtAssertions.assertThat(...)``` API to make fluent assertions on GWT widgets (it's based on the [assertj](https://github.com/joel-costigliola/assertj-core) library).
    
 _**Note:** for a comfortable use of those APIs, we strongly recommend importing both `GwtFinder` and `GwtAssertions` utilities statically ([How to do this easily in Eclipse](http://piotrjagielski.com/blog/working-with-static-imports-in-eclipse/))._
               
@@ -133,13 +132,13 @@ Now it's time to write the unit test we were talking about:
 @Test
 public void clickOnSendMoreThan4chars() {
   
-  // Arrange: Fill the textbox
+  // Given: Fill the textbox
   Browser.fillText(nameField(), "World");
 
-  // Act: Click the 'Send' button
+  // When: Click the 'Send' button
   Browser.click(sendButton());
 
-  // Assert: Check the dialogbox is shown...
+  // Then: Check the dialogbox is shown...
   assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
   assertThat(errorLabel()).isVisible().textEquals("");
 }
@@ -197,23 +196,19 @@ public void before() {
   
     @Override
     public ServletConfig getMockedConfig(AbstractRemoteServiceServlet remoteService) {
-      // mock the serverInfo in ServerConfig
-      MockServletContext context = new MockServletContext();
-      context.setServerInfo("mocked-server-info");
-      
-      return new MockServletConfig(context);
+      // org.springframework.mock.web.MockServletConfig from spring-test
+      return new MockServletConfig();
     }
     
     @Override
     public HttpServletRequest getMockedRequest(AbstractRemoteServiceServlet rpcService, Method rpcMethod) {
-      // mock the user-agent header in HttpServletRequest
-      MockHttpServletRequest mock = new MockHttpServletRequest();
+      // mock the user-agent with org.springframework.mock.web.MockHttpServletRequest from spring-test
+      MockHttpServletRequest mock = MockHttpServletRequest();
       mock.addHeader("User-Agent", "mocked-user-agent");
-      
       return mock;
     }
   });
-  
+
   ...
   
 }
@@ -222,7 +217,7 @@ public void before() {
 With this configuration, you can safely expect that:
 
 ```java
-getServletContext().getServerInfo(); // always returns "mocked-server-info"
+getServletContext().getServerInfo(); // always returns "MockServletContext" (hardcoded in org.springframework.mock.web.MockServletConfig)
 getThreadLocalRequest().getHeader("User-Agent"); // always returns "mocked-user-agent"
 ```
 
@@ -233,7 +228,7 @@ Now that you have mocked _serverInfo_ and _userAgent_ data, you know exactly wha
 ```java
 // Assert: Check the dialogbox is shown and its html is like expected
 assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+assertThat(serverResponseLabel()).htmlEquals("Hello, World!<br><br>I am running MockServletContext.<br><br>It looks like you are using:<br>mocked-user-agent");
 assertThat(errorLabel()).isVisible().textEquals("");
 ```
 
@@ -248,13 +243,13 @@ Now that you have our first green test, you may want write some others, because 
 ```java
 @Test
 public void clickOnSendLessThan4chars() {
-  // Arrange
+  // Given
   Browser.fillText(nameField(), "123");
 
-  // Act
+  // When
   Browser.click(sendButton());
   
-  // Assert
+  // Then
   assertThat(dialogBox()).isNotShowing();
   assertThat(errorLabel()).isVisible().textEquals("Please enter at least four characters");
 }
@@ -270,16 +265,16 @@ You may have noticed that the generated sample code handles a "press enter" acti
 ```java
 @Test
 public void pressEnterMoreThan4chars() {
-  // Arrange
+  // Given
   Browser.fillText(nameField(), "Enter");
   Event keyUpEvent = EventBuilder.create(Event.ONKEYUP).setKeyCode(KeyCodes.KEY_ENTER).build();
   
-  // Act
+  // When
   Browser.dispatchEvent(nameField(), keyUpEvent);
   
-  // Assert
+  // Then
   assertThat(dialogBox()).isShowing().textEquals("Remote Procedure Call");
-  assertThat(serverResponseLabel()).htmlEquals("Hello, Enter!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+  assertThat(serverResponseLabel()).htmlEquals("Hello, Enter!<br><br>I am running MockServletContext.<br><br>It looks like you are using:<br>mocked-user-agent");
   assertThat(errorLabel()).isVisible().textEquals("");
 }
 ```

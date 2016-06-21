@@ -96,9 +96,6 @@ public class SampleViewTest extends GwtTest {
 }
 ```
 
-As an alternative, you could use the great [fest-reflect](http://code.google.com/p/fest/) API, it would work to ;-)
-
-
 ### When to use it
 
 Reflection is usefull when you want to access a private field of a class you cannot modify.

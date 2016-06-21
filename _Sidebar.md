@@ -14,7 +14,6 @@
 
 ### 3rd party integrations
 
-- [[Integration with GXT]]
 - [[Integration with spring-test | integration-with-spring]]
 - [[Integration with Guice]]
 - [[Integration with GIN]]

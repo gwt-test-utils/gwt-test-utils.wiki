@@ -10,9 +10,9 @@ We were aware of the fact that supporting overlays would include some changes in
 More important, it would introduce some overhead at the loading of your custom classloader, since overlay types emulation in the JVM is not possible without an iteration through every class in the GWT frontend and in your module(s), searching for `JavaScriptObject` subtypes and `SingleJsoImpl` annotated classes in order to make the necessary (and heavy) bytecode modifications.
 **For us, it was not acceptable to wait 4-5 secondes to launch our tests.**
 
-But today, we realized avoiding overlay types support is not possible anymore : a lot of coming features, such as [Elemental](https://developers.google.com/web-toolkit/articles/elemental) (GWT 2.5) or [XElement](http://dev.sencha.com/deploy/gxt-3.0.0/javadoc/gxt/com/sencha/gxt/core/client/dom/XElement.html) (GXT 3.0) directly rely on overlays and we can't use our existing ugly hacks to make them work.
+But today, we realized avoiding overlay types support is not possible anymore : a lot of coming features, such as [Elemental](https://developers.google.com/web-toolkit/articles/elemental) (GWT 2.5) directly rely on overlays and we can't use our existing ugly hacks to make them work.
 
-While we continue to focus on achieving great test performances, we don't want you to be stuck on using some old GWT or GXT version because of **gwt-test-utils**.<br/> 
+While we continue to focus on achieving great test performances, we don't want you to be stuck on using some old GWT version because of **gwt-test-utils**.<br/> 
 Don't be afraid, **gwt-test-utils still remains about 10 times faster than ```GWTTestCase``` !** It still doesn't need to run the entire GWT stack.
 
 If you realize the new latency won't be acceptable (because you're doing TDD for example), you definitely should considere using [Infinitest](http://infinitest.github.com/) in addition to **gwt-test-utils**, it would solve the problem :-)

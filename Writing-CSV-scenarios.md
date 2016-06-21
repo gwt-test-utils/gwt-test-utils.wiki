@@ -41,9 +41,8 @@ public class CsvSampleTest extends GwtCsvTest {
   
   @Before
   public void before() {
-    // create the ServletConfig object using gwt-test-utils web mock helper
+    // create the ServletConfig object using spring-test mocks
     MockServletContext context = new MockServletContext();
-    context.setServerInfo("mocked-server-info");
     this.mockConfig = new MockServletConfig(context);
     
     // same thing for HttpServletRequest
@@ -128,7 +127,7 @@ click;/rpcSampleView/button
 
 ** assertions 2
 isVisible;/rpcSampleView/label
-assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;/rpcSampleView/label
+assertText;Hello, test CSV!<br><br>I am running MockServletContext.<br><br>It looks like you are using:<br>mocked-user-agent;/rpcSampleView/label
 ```
 
 * First, the CSV scenario is launched with the `start` inscruction. Every line before this start would be considere as non exectuable.
@@ -246,7 +245,7 @@ click;gwt-debug-rpcSampleView-button
 
 ** assertions 2
 isVisible;gwt-debug-rpcSampleView-label
-assertText;Hello, test CSV!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent;gwt-debug-rpcSampleView-label
+assertText;Hello, test CSV!<br><br>I am running MockServletContext.<br><br>It looks like you are using:<br>mocked-user-agent;gwt-debug-rpcSampleView-label
 ```
 
 ## Using macros

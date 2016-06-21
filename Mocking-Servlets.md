@@ -62,7 +62,6 @@ public void before() {
   public void before() {
     // create the ServletConfig object using gwt-test-utils web mock helper
     MockServletContext context = new MockServletContext();
-    context.setServerInfo("mocked-server-info");
     this.mockConfig = new MockServletConfig(context);
     
     // same thing for HttpServletRequest
@@ -90,7 +89,7 @@ public void before() {
 With this configuration, you can safely expect that:
 
 ```java
-getServletContext().getServerInfo(); // always returns "mocked-server-info"
+getServletContext().getServerInfo(); // always returns "MockServletContext" (hardcoded in org.springframework.mock.web.MockServletConfig)
 getThreadLocalRequest().getHeader("User-Agent"); // always returns "mocked-user-agent"
 ```
 
@@ -103,7 +102,7 @@ assertThat(view.label).isVisible().textContains("Hello, Ben Linus!");
 to :
 
 ```java
-assertThat(view.label).isVisible().textEquals("Hello, Ben Linus!<br><br>I am running mocked-server-info.<br><br>It looks like you are using:<br>mocked-user-agent");
+assertThat(view.label).isVisible().textEquals("Hello, Ben Linus!<br><br>I am running MockServletContext.<br><br>It looks like you are using:<br>mocked-user-agent");
 ```
 
 **_Sources of this sample are available [here](https://github.com/gwt-test-utils/gwt-test-utils-samples/tree/master/sample-mock)._**
