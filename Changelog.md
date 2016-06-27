@@ -1,3 +1,8 @@
+### Version 0.52 (GWT 2.7.0) : _21/06/2016_
+* Switch from [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which is not maintained anymore to [assertj](https://github.com/joel-costigliola/assertj-core)
+* Update all thirdparty dependencies
+* Fix [issue 54](https://github.com/gwt-test-utils/gwt-test-utils/issues/54) : Implementation for com.google.gwt.http.client.URL native methods
+
 ### Version 0.51 (GWT 2.7.0) : _12/06/2016_
 * Update to GWT 2.7.0 (*breaking changes in internal APIs*)
 * Update sources to Java 1.7
