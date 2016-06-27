@@ -25,11 +25,10 @@ _The following documentation is based on many code samples available on the [gwt
 
 ## 3rd party integrations
 
-1. [[Integration with GXT]]
-2. [[Integration with spring-test | integration-with-spring]]
-3. [[Integration with Guice]]
-4. [[Integration with GIN]]
-5. [[Integration with GWT-Bootstrap]]
+1. [[Integration with spring-test | integration-with-spring]]
+2. [[Integration with Guice]]
+3. [[Integration with GIN]]
+4. [[Integration with GWT-Bootstrap]]
 
 ## Usefull readings
 
