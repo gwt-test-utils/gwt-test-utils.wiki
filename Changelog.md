@@ -1,3 +1,14 @@
+### Version 0.56 (GWT 2.8.0 & GWT 2.8.1) : _23/09/2018_
+* Update to JDK 8
+* Support for GWT 2.8.0 & GWT 2.8.1 completed
+* Fix assertions errors activated while launching unit tests in intellij idea
+* Update minor thirdparty dependencies
+* Drop support for gwt-bootstrap & GXT
+
+### Version 0.53 (GWT 2.8.0) : _03/04/2017_
+* Fix [issue 79](https://github.com/gwt-test-utils/gwt-test-utils/issues/79) : Basic support of GWT 2.8.0 thanks to [Norbert Bartels](https://github.com/nbartels)
+* Merge [pull request 82](https://github.com/gwt-test-utils/gwt-test-utils/pull/82) : Added support for JSONArrays
+
 ### Version 0.52 (GWT 2.7.0) : _21/06/2016_
 * Switch from [fest-assert](https://github.com/alexruiz/fest-assert-2.x) which is not maintained anymore to [assertj](https://github.com/joel-costigliola/assertj-core)
 * Update all thirdparty dependencies
