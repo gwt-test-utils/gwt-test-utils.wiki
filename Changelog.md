@@ -1,3 +1,7 @@
+### Version 0.57 (GWT 2.8.0 & GWT 2.8.1) : _24/09/2018_
+* Rewrite support for Mockito using **Mockito 2**
+* Start cleaning codebase to JDK8
+
 ### Version 0.56 (GWT 2.8.0 & GWT 2.8.1) : _23/09/2018_
 * Update to JDK 8
 * Support for GWT 2.8.0 & GWT 2.8.1 completed
