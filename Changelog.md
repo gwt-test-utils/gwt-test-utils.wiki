@@ -1,3 +1,6 @@
+### Version 0.58 (GWT 2.8.0 & GWT 2.8.1) : _26/09/2018_
+* Improve startup performance : GWTTestCase cached UnitCache system is now used
+
 ### Version 0.57 (GWT 2.8.0 & GWT 2.8.1) : _24/09/2018_
 * Rewrite support for Mockito using **Mockito 2**
 * Start cleaning codebase to JDK8

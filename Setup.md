@@ -42,7 +42,7 @@ All artifacts can be downloaded manually through [Maven Central](http://repo1.ma
 If you are interested in using a java mocking framework, **gwt-test-utils** has been tested with :
 
  * easymock-3.0+.jar
- * mockito-core-1.10.5+.jar
+ * mockito-core-2.22.0+.jar
 
 If you are interested in testing a GWT + Spring application with **gwt-test-utils**, you'll need to add **spring-test-2.5+** and all its related dependencies in your test classpath.
 
@@ -72,7 +72,7 @@ In your pom.xml, configure the [maven-surefire-plugin](http://maven.apache.org/p
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-surefire-plugin</artifactId>
     <configuration>
-      <argLine>-Xmx512M -XX:MaxPermSize=128M</argLine>
+      <argLine>-Xmx512M</argLine>
     </configuration>
   </plugin>
 ```

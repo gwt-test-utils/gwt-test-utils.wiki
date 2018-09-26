@@ -15,12 +15,12 @@ Here is a recap of the latest versions of the frameworks compatible with a given
     </tr>
     <tr>
         <td>GWT 2.8.1</td>
-        <td>gwt-test-utils-0.56</td>
+        <td>gwt-test-utils-0.58</td>
         <td>JDK8+</td>
     </tr>
     <tr>
         <td>GWT 2.8.0</td>
-        <td>gwt-test-utils-0.56</td>
+        <td>gwt-test-utils-0.58</td>
         <td>JDK8+</td>
     </tr>
     <tr>
