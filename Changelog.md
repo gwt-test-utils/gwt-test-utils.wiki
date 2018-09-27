@@ -1,3 +1,6 @@
+### Version 0.59 (GWT 2.8.2) : _27/09/2018_
+* Update to GWT 2.8.2
+
 ### Version 0.58 (GWT 2.8.0 & GWT 2.8.1) : _26/09/2018_
 * Improve startup performance : GWTTestCase cached UnitCache system is now used
 
