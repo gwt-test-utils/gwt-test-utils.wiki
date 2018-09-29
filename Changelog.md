@@ -1,3 +1,7 @@
+### Version 0.60 (GWT 2.8.2) : _29/09/2018_
+* Remove Guava from runtime dependencies
+* Update gwt-test-utils.properties delegates
+
 ### Version 0.59 (GWT 2.8.2) : _27/09/2018_
 * Update to GWT 2.8.2
 
