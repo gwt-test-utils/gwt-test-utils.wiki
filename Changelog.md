@@ -1,3 +1,6 @@
+### Version 0.61 (GWT 2.8.2) : _04/10/2018_
+* Fix [issue #77](https://github.com/gwt-test-utils/gwt-test-utils/issues/77) : update to the newest javaparser dependency
+
 ### Version 0.60 (GWT 2.8.2) : _29/09/2018_
 * Remove Guava from runtime dependencies
 * Update gwt-test-utils.properties delegates
